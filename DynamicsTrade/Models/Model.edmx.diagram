@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5f06a2a5c8774b769d14294b72415bd4" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="DynamicsTradeModel.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.AspNetRole" Width="1.5" PointX="0.75" PointY="31.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.AspNetUserClaim" Width="1.5" PointX="5.25" PointY="26.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.AspNetUserLogin" Width="1.5" PointX="5.25" PointY="48.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_ACCOUNTTYPE" Width="1.5" PointX="5.25" PointY="42" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_CUSTOMERTYPE" Width="1.5" PointX="5.25" PointY="54.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_INVOICES" Width="1.5" PointX="9.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_ITEMS" Width="1.5" PointX="5.25" PointY="45" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_LOGINLOGS" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_ROLLS" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_TRADEORDERTYPE" Width="1.5" PointX="3" PointY="25.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_USERS" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_Users_Rolls" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS1" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.AspNetUser" Width="1.5" PointX="3" PointY="29" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTTYPE_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMERTYPE_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ITEMS_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.AspNetUserRoles" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_WSTRANCACTION" Width="1.5" PointX="7.5" PointY="33.5" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WSTRANCACTION_AspNetUsers" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_ACCOUNTS" Width="1.5" PointX="7.5" PointY="38.125" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTS_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTS_TBL_ACCOUNTTYPE" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_DAMAGETYPE" Width="1.5" PointX="5.25" PointY="51.125" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_DAMAGETYPE_AspNetUsers" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_DAMAGE" Width="1.5" PointX="18" PointY="39.5" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_DAMAGE_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_DAMAGETYPE" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_CUSTOMERSHARE" Width="2.375" PointX="13.75" PointY="34.625" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_AspNetUsers" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_CUSTOMER" Width="1.5" PointX="7.5" PointY="42.125" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_INCOMINGGAS" Width="1.875" PointX="10.5" PointY="33.125" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_AspNetUsers" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_WS" Width="1.5" PointX="5.25" PointY="38.125" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_TRADEORDER" Width="1.5" PointX="5.25" PointY="30.375" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_TRADEORDER_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_TRADEORDER" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_TRADEORDER_TBL_TRADEORDERTYPE" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_PAYMENT" Width="1.5" PointX="9.75" PointY="38.625" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_PAYMENT_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_ACCOUNTS" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_ACCOUNTSTRANSACTION" Width="1.5" PointX="12.75" PointY="38.625" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_EXTRAFEES" Width="1.5" PointX="7.5" PointY="49.625" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_SHIPMENT" Width="1.5" PointX="15.75" PointY="39.125" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_ACCOUNTS" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_SHIPMENT" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_ITEMS" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_SHIPMENT" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_ITEMS" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_GazStore" Width="1.5" PointX="5.375" PointY="3.75" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_Temperature" Width="1.5" PointX="3.125" PointY="7.375" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

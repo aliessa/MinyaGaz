@@ -1,0 +1,139 @@
+﻿@model DynamicsTrade.Models.TBL_CUSTOMERSHARE
+@using DynamicsTrade.Models
+@using DynamicsTrade.Resources
+@{
+    ViewBag.Title = Resource.CreateNew;
+    List<TBL_CUSTOMERSHARE> _customers = ViewBag.CUSTOMERSHARE;
+}
+
+<h2>@Resource.CreateNew</h2>
+<h2 style="color:red;">@ViewBag.Error</h2>
+
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    <h4>@Resource.CustomerShare</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.TradeOrder_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownList("TradeOrder_ID", null, htmlAttributes: new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.TradeOrder_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Customer_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownList("Customer_ID", null, "--- Select ---", htmlAttributes: new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Customer_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.QuantityS, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.QuantityS, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.QuantityS, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.QuantityL, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.QuantityL, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.QuantityL, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    @*<div class="form-group">
+        @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+
+
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Create" class="btn btn-default" />
+        </div>
+    </div>
+</div>
+}
+
+<div>
+    @Html.ActionLink(Resource.BacktoList, "Index")
+</div>
+<div>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TradeOrder_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QuantityS)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QuantityL)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreateDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.User_ID)
+            </th>
+
+            <th></th>
+        </tr>
+
+        @foreach (var item in _customers)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TBL_CUSTOMER.Customer)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TBL_TRADEORDER.Data)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.QuantityS)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.QuantityL)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Date)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreateDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
+                </td>
+
+                <td>
+                    
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,380 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+using DynamicsTrade.Models;
+using Microsoft.AspNet.Identity;
+using System.Text;
+using System.Data.Entity.Migrations;
+using Microsoft.Reporting.WebForms;
+using System.IO;
+
+namespace DynamicsTrade.Controllers
+{
+    [Authorize(Roles = "Roll")]
+    public class ShipmentController : Controller
+    {
+        private DynamicsTradeEntities db = new DynamicsTradeEntities();
+
+        // GET: Shipment
+        public async Task<ActionResult> Index()
+        {
+            var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(x => x.Completed == false && x.Deleted == false).Include(t => t.AspNetUser).Include(t => t.TBL_ITEMS).Include(t => t.TBL_CUSTOMER);
+            return View(await tBL_SHIPMENT.ToListAsync());
+        }
+
+        // GET: Shipment/Details/5
+        public async Task<ActionResult> Details(long? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            if (tBL_SHIPMENT == null)
+            {
+                return HttpNotFound();
+            }
+            return View(tBL_SHIPMENT);
+        }
+        public async Task<ActionResult> Send(long? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            if (tBL_SHIPMENT == null)
+            {
+                return HttpNotFound();
+            }
+
+            TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.FindAsync(tBL_SHIPMENT.Customer_ID);
+            if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value)
+            {
+                ViewBag.Error = Resources.Resource.AreSorry;
+                ViewBag.Message = Resources.Resource.NotHaveBalance;
+                return View("ErrorData");
+            }
+            TBL_WS tBL_WS = db.TBL_WS.AsNoTracking().FirstOrDefault();
+            if (tBL_WS.EquationRate == null)
+            {
+                ViewBag.Error = Resources.Resource.AreSorry;
+                ViewBag.Message = Resources.Resource.NotHaveGazRate;
+                return View("ErrorData");
+            }
+            if (tBL_WS.Quantity < tBL_SHIPMENT.Quantity / tBL_WS.EquationRate)
+            {
+                ViewBag.Error = Resources.Resource.AreSorry;
+                ViewBag.Message = Resources.Resource.NotHaveGazInStation;
+                return View("ErrorData");
+            }
+            tBL_WS.Quantity -= tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value;
+            db.TBL_WS.AddOrUpdate(tBL_WS);
+            tBL_SHIPMENT.Completed = true;
+            tBL_CUSTOMER.Balance -= tBL_SHIPMENT.TotalAmount.Value;
+
+            if (tBL_SHIPMENT.Item_ID == 1)
+            {
+                tBL_CUSTOMER.StockS -= tBL_SHIPMENT.Quantity;
+            }
+            else if (tBL_SHIPMENT.Item_ID == 2)
+            {
+                tBL_CUSTOMER.StockL -= tBL_SHIPMENT.Quantity;
+            }
+
+            await db.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
+
+        // GET: Shipment/Create
+        public ActionResult Create(long id)
+        {
+            ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Name");
+            ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item");
+            ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER.Where(x => x.ID == id), "ID", "Customer");
+            return View();
+        }
+
+        // POST: Shipment/Create
+        // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
+        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Create([Bind(Include = "ID,Date,Quantity,CarID,Driver,Customer_ID,Item_ID")] TBL_SHIPMENT tBL_SHIPMENT)
+        {
+            if (ModelState.IsValid)
+            {
+                var _price = db.TBL_ITEMS.Where(x => x.ID == tBL_SHIPMENT.Item_ID).FirstOrDefaultAsync().Result.Price;
+                var _customer = db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).AsNoTracking().FirstOrDefault();
+                //var dd = db.TBL_SHIPMENT.Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID).Sum(x => x.TotalAmount).GetValueOrDefault();
+
+                if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+                {
+                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == 1))
+                    {
+                        _price += tBL_EXTRAFEES.Amount;
+                    }
+                }
+
+                if ((tBL_SHIPMENT.Quantity * _price) <= _customer.Balance - db.TBL_SHIPMENT.Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID && x.Completed == false && x.Deleted == false).Sum(x => x.TotalAmount).GetValueOrDefault() || _customer.CreditMode)
+                {
+                    if (tBL_SHIPMENT.Item_ID == 1)
+                    {
+
+                        if (tBL_SHIPMENT.Quantity <= _customer.StockS || DateTime.Now.Day < 15)
+                        {
+                            //if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+                            //{
+                            //    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x=>x.Item_ID==1))
+                            //    {
+                            //        _price += tBL_EXTRAFEES.Amount;
+                            //    }
+                            //}
+                            tBL_SHIPMENT.TotalAmount = tBL_SHIPMENT.Quantity * _price;
+                            tBL_SHIPMENT.CreateDate = DateTime.Now.Date;
+                            tBL_SHIPMENT.User_ID = User.Identity.GetUserId();
+                            tBL_SHIPMENT.ActQuantity = tBL_SHIPMENT.Quantity;
+                            db.TBL_CUSTOMER.Where(_x => _x.ID == tBL_SHIPMENT.Customer_ID).FirstOrDefault().StockS -= tBL_SHIPMENT.Quantity;
+                            db.TBL_SHIPMENT.Add(tBL_SHIPMENT);
+                            await db.SaveChangesAsync();
+                            return RedirectToAction("Index");
+                        }
+                        else
+                        {
+                            ViewBag.Error = Resources.Resource.AreSorry;
+                            ViewBag.Message = Resources.Resource.NotHaveStock;
+                            return View("ErrorData");
+                        }
+                    }
+                    else if (tBL_SHIPMENT.Item_ID == 2)
+                    {
+                        if (tBL_SHIPMENT.Quantity <= _customer.StockL || DateTime.Now.Day < 15)
+                        {
+                            //if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+                            //{
+                            //    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == 2))
+                            //    {
+                            //        _price += tBL_EXTRAFEES.Amount;
+                            //    }
+                            //}
+                            tBL_SHIPMENT.TotalAmount = tBL_SHIPMENT.Quantity * _price;
+                            tBL_SHIPMENT.CreateDate = DateTime.Now;
+                            tBL_SHIPMENT.User_ID = User.Identity.GetUserId();
+                            tBL_SHIPMENT.ActQuantity = tBL_SHIPMENT.Quantity;
+                            db.TBL_CUSTOMER.Where(_x => _x.ID == tBL_SHIPMENT.Customer_ID).FirstOrDefault().StockL -= tBL_SHIPMENT.Quantity;
+                            db.TBL_SHIPMENT.Add(tBL_SHIPMENT);
+                            try { await db.SaveChangesAsync(); }
+                            catch (Exception ex)
+                            {
+                                var ss = ex.ToString();
+                            }
+
+                            return RedirectToAction("Index");
+                        }
+                        else
+                        {
+                            ViewBag.Error = Resources.Resource.AreSorry;
+                            ViewBag.Message = Resources.Resource.NotHaveStock;
+                            return View("ErrorData");
+                        }
+                    }
+
+
+                }
+                else
+                {
+                    ViewBag.Error = Resources.Resource.AreSorry;
+                    ViewBag.Message = Resources.Resource.NotHaveBalance;
+                    return View("ErrorData");
+                }
+            }
+            ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_SHIPMENT.User_ID);
+            ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item", tBL_SHIPMENT.Item_ID);
+            ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID), "ID", "Customer");
+            return View(tBL_SHIPMENT);
+        }
+
+        // GET: Shipment/Edit/5
+        public async Task<ActionResult> Edit(long? id)
+        {
+            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            if (tBL_SHIPMENT == null)
+            {
+                return HttpNotFound();
+            }
+            if (tBL_SHIPMENT.Completed)
+            {
+                ViewBag.Error = Resources.Resource.AreSorry;
+                ViewBag.Message = "تم الحفظ";
+                return View("ErrorData");
+            }
+            //ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_SHIPMENT.User_ID);
+            ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item", tBL_SHIPMENT.Item_ID);
+            ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_SHIPMENT.Customer_ID);
+            return View(tBL_SHIPMENT);
+        }
+
+        // POST: Shipment/Edit/5
+        // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
+        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Date,Quantity,ActQuantity,CarID,Driver,Customer_ID,Item_ID,Completed,Deleted")] TBL_SHIPMENT tBL_SHIPMENT)
+        {
+            if (ModelState.IsValid)
+            {
+                tBL_SHIPMENT.CreateDate = DateTime.Now.Date;
+                tBL_SHIPMENT.User_ID = User.Identity.GetUserId();
+                db.Entry(tBL_SHIPMENT).State = EntityState.Modified;
+                await db.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+            //ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_SHIPMENT.User_ID);
+            ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item", tBL_SHIPMENT.Item_ID);
+            ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_SHIPMENT.Customer_ID);
+            return View(tBL_SHIPMENT);
+        }
+
+        // GET: Shipment/Delete/5
+        public async Task<ActionResult> Delete(long? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            if (tBL_SHIPMENT == null)
+            {
+                return HttpNotFound();
+            }
+            return View(tBL_SHIPMENT);
+        }
+
+        // POST: Shipment/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> DeleteConfirmed(long id)
+        {
+            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            tBL_SHIPMENT.Deleted = true;
+            db.TBL_SHIPMENT.AddOrUpdate(tBL_SHIPMENT);
+            await db.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+
+        public ActionResult Report(int id, string type)
+        {
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "Shipment.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<TBL_SHIPMENT> cm = new List<TBL_SHIPMENT>();
+            TBL_SHIPMENT tBL_SHIPMENTS = db.TBL_SHIPMENT.Where(x => x.ID == id).FirstOrDefault();
+            //if (tBL_SHIPMENTS.TBL_PORTS != null)
+            //{
+            //    cm.Add(new TBL_SalesReport()
+            //    {
+            //        ID = tBL_SHIPMENTS.ID.ToString(),
+            //        Num = tBL_SHIPMENTS.ID.ToString(),
+            //        Company = tBL_SHIPMENTS.TBL_XCOMPANY.Name,
+            //        Date = tBL_SHIPMENTS.Date.ToString(),
+            //        Delivery = tBL_SHIPMENTS.TBL_DELIVERYTYPE.Name,
+            //        DeliveryPlace = tBL_SHIPMENTS.DeliveryPlace,
+            //        Quantity = tBL_SHIPMENTS.Quantity.ToString(),
+            //        Rate = tBL_SHIPMENTS.TBL_RATES.Name,
+            //        Size = tBL_SHIPMENTS.TBL_Sizes.Name,
+            //        WS = tBL_SHIPMENTS.TBL_WS.Name,
+            //        Port = tBL_SHIPMENTS.TBL_PORTS.Name,
+            //        IsSigned = !tBL_SHIPMENTS.Signed,
+            //        UserName = tBL_SHIPMENTS.TBL_Users.Name,
+            //        Note = tBL_SHIPMENTS.DeliveryPlace
+            //    });
+            //}
+            //else
+            //{
+                cm.Add(new TBL_SHIPMENT()
+                {
+                    ID = tBL_SHIPMENTS.ID,
+                    ActQuantity=tBL_SHIPMENTS.ActQuantity,
+                    CarID =tBL_SHIPMENTS.CarID,
+                    Driver=tBL_SHIPMENTS.Driver,
+                    TotalAmount = tBL_SHIPMENTS.TotalAmount,
+                    Date = tBL_SHIPMENTS.Date,
+                    Quantity = tBL_SHIPMENTS.Quantity,
+                    Completed = tBL_SHIPMENTS.Completed,
+                    CreateDate = tBL_SHIPMENTS.CreateDate
+                });
+            //}
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetShipment", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+    }
+}

@@ -1,0 +1,42 @@
+﻿@model DynamicsTrade.Models.TBL_EXTRAFEES
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TBL_EXTRAFEES</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.ExtraFees)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ExtraFees)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Amount)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Amount)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TBL_CUSTOMER.Customer)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TBL_CUSTOMER.Customer)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

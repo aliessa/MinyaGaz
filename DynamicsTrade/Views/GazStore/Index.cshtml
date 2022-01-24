@@ -1,0 +1,198 @@
+﻿@model IEnumerable<DynamicsTrade.Models.TBL_GazStore>
+@using DynamicsTrade.Resources
+@{
+    ViewBag.Title = Resource.GazStore;
+}
+
+<h2>ViewBag.Title</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Total)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.WSQuantity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DiffQuantity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Diffpercent)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Note)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TankTotal)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TankReadX)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PressureX)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LeqM2X)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LeqTonX)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GazQuantityX)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TotalX)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TankReadY)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PressureY)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LeqM2Y)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LeqTonY)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GazQuantityY)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TotalY)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TankReadZ)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PressureZ)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LeqM2Z)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LeqTonZ)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GazQuantityZ)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TotalZ)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.TBL_Temperature.ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TBL_Temperature1.ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TBL_Temperature2.ID)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+<tr>
+    <td>
+        @Html.DisplayFor(modelItem => item.Total)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.WSQuantity)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.DiffQuantity)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Diffpercent)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Date)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Note)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TankTotal)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TankReadX)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.PressureX)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.LeqM2X)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.LeqTonX)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.GazQuantityX)
+    </td>
+    <td style="background-color:darkgrey">
+        @Html.DisplayFor(modelItem => item.TotalX)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TankReadY)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.PressureY)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.LeqM2Y)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.LeqTonY)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.GazQuantityY)
+    </td>
+    <td style="background-color:burlywood">
+        @Html.DisplayFor(modelItem => item.TotalY)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TankReadZ)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.PressureZ)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.LeqM2Z)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.LeqTonZ)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.GazQuantityZ)
+    </td>
+    <td style="background-color:darkgrey">
+        @Html.DisplayFor(modelItem => item.TotalZ)
+    </td>
+
+    <td>
+        @Html.DisplayFor(modelItem => item.TemperatureX)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TemperatureY)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TemperatureZ)
+    </td>
+    <td>
+        @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+        @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+        @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+    </td>
+</tr>
+}
+
+</table>

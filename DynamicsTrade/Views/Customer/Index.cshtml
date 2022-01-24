@@ -1,0 +1,115 @@
+﻿@model IEnumerable<DynamicsTrade.Models.TBL_CUSTOMER>
+@using DynamicsTrade.Resources
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>@Resource.Customer_ID</h2>
+
+<p>
+    @Html.ActionLink(Resource.CreateNew, "Create")
+</p>
+
+<div class="container-fluid">
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 form-inline">
+            <div style="width:85%;"> <h6 class="m-0 font-weight-bold text-primary">  </h6></div>
+            <div> <h6 class="m-0 font-weight-bold text-primary">      </h6></div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Customer)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Balance)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.StockS)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.StockL)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreditMode)
+                            </th><th>
+    @Html.DisplayNameFor(model => model.Deleted)
+</th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Type_ID)
+                            </th>
+
+                            
+                            @*   <th>
+            @Html.DisplayNameFor(model => model.TBL_CUSTOMERTYPE.CusType)
+        </th>*@
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                        <tr>
+                            <td>@Html.ActionLink(Resource.CreateNew, "Create", "Shipment", new { id = item.ID }, null)</td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Customer)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Balance)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.StockS)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.StockL)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreditMode)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Deleted)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TBL_CUSTOMERTYPE.CusType)
+                            </td>
+
+                            @*  <td>
+            @Html.DisplayFor(modelItem => item.TBL_CUSTOMERTYPE.CusType)
+        </td>*@
+                            <td>
+                                <ul class="navbar-top-links">
+                                    <li class="dropdown">
+                                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                            <i class="fa fa-bars "></i> <i class="fa fa-caret-down"></i>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-user">
+                                            <li>
+                                                <a href="@Url.Action( "Create","Shipment", new { id = item.ID })"><i class="fa fa-archive fa-fw"></i> @Resource.Shipment</a>
+                                            </li>
+                                            <li>
+                                                <a href="@Url.Action( "Edit", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Edit</a>
+                                            </li>
+                                            <li>
+                                                <a href="@Url.Action( "Delete", new { id = item.ID })"><i class="fa fa-trash fa-fw"></i> @Resource.Delete</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                @*@Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+            @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                            </td>
+                        </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

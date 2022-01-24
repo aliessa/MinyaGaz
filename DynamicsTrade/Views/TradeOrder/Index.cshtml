@@ -1,0 +1,130 @@
+﻿@model IEnumerable<DynamicsTrade.Models.TBL_TRADEORDER>
+@using DynamicsTrade.Resources
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2> @Resource.TradeOrder</h2>
+
+<p>
+    @Html.ActionLink(@Resource.CreateNew, "Create")
+</p>
+<div class="container-fluid">
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 form-inline">
+            <div style="width:85%;"> <h6 class="m-0 font-weight-bold text-primary"> </h6></div>
+            <div> <h6 class="m-0 font-weight-bold text-primary">     </h6></div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Data)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.OrderType_ID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Date)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CustomerShareS)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CustomerShareL)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FactoryShare)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CustomerUsedShareS)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CustomerUsedShareL)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FactoryUsedShare)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Archive)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.User_ID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreateDate)
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Data)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.TBL_TRADEORDERTYPE.TOType)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Date)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CustomerShareS)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CustomerShareL)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FactoryShare)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CustomerUsedShareS)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CustomerUsedShareL)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FactoryUsedShare)
+                                </td>
+                                <td>
+                                    @Html.ActionLink("View", "GetTradeOrder", new { url = item.Archive })
+                                    @*@Html.DisplayFor(modelItem => item.Archive)*@
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreateDate)
+                                </td>
+                                <td>
+                                    <ul class="navbar-top-links">
+                                        <li class="dropdown">
+                                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                                <i class="fa fa-bars "></i> <i class="fa fa-caret-down"></i>
+                                            </a>
+                                            <ul class="dropdown-menu dropdown-user">
+                                                <li>
+                                                    <a href="@Url.Action( "Edit", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Edit</a>
+                                                    <a href="@Url.Action( "Create","CustomerShare", new { id = item.ID })"><i class="fa fa-users fa-fw"></i> @Resource.CustomerShare</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                    @*@Html.ActionLink(Resource.Edit, "Edit", new { id = item.ID }) |
+                                        @Html.ActionLink(Resource.CustomerShare, "Create", "CustomerShare", new { id = item.ID }, null)*@
+                                    @* @Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

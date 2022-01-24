@@ -1,0 +1,124 @@
+﻿@model IEnumerable<DynamicsTrade.Models.TBL_SHIPMENT>
+@using DynamicsTrade.Resources
+@{
+    ViewBag.Title = Resource.Shipment;
+}
+
+<h2>@Resource.Shipment</h2>
+
+@*<p>
+    @Html.ActionLink(Resource.CreateNew, "Create")
+</p>*@
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TBL_CUSTOMER.Customer)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TBL_ITEMS.Item)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ActQuantity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TotalAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CarID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Driver)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.CreateDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.User_ID)
+        </th>
+
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+<tr>
+
+    <td>
+        @Html.DisplayFor(modelItem => item.ID)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Date)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TBL_CUSTOMER.Customer)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TBL_ITEMS.Item)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Quantity)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.ActQuantity)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.TotalAmount)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.CarID)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Driver)
+    </td>
+  
+    <td>
+        @Html.DisplayFor(modelItem => item.CreateDate)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
+    </td>
+
+
+    <td>
+        <ul class="navbar-top-links">
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-bars "></i> <i class="fa fa-caret-down"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-user">
+                    <li>
+                        <a href="@Url.Action( "Delete", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Delete</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action( "Send", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Save</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action( "Create","Damage", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.AddDamage</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action( "Report", new { id = item.ID,type="pdf" })"><i class="fa fa-edit fa-fw"></i> @Resource.Print</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+
+        @*@Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+            @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+    </td>
+</tr>
+    }
+
+</table>
