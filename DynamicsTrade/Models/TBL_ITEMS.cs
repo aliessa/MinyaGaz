@@ -17,8 +17,8 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TBL_ITEMS()
         {
-            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
             this.TBL_EXTRAFEES = new HashSet<TBL_EXTRAFEES>();
+            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
             this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
         }
     
@@ -29,11 +29,11 @@ namespace DynamicsTrade.Models
         public Nullable<System.DateTime> CreateDate { get; set; }
         public string User_ID { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
         public virtual AspNetUser AspNetUser { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_EXTRAFEES> TBL_EXTRAFEES { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
     }

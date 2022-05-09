@@ -745,6 +745,15 @@ namespace DynamicsTrade.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to إصدار فواتير.
+        /// </summary>
+        public static string SendInvoice {
+            get {
+                return ResourceManager.GetString("SendInvoice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to إذن شحن.
         /// </summary>
         public static string Shipment {

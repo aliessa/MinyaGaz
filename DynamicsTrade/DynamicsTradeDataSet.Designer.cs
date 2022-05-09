@@ -307,6 +307,16 @@ namespace DynamicsTrade {
             
             private global::System.Data.DataColumn columnUser_ID;
             
+            private global::System.Data.DataColumn columncustomerName;
+            
+            private global::System.Data.DataColumn columnitemName;
+            
+            private global::System.Data.DataColumn columnprice;
+            
+            private global::System.Data.DataColumn columnamount;
+            
+            private global::System.Data.DataColumn columnInvoice_ID;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public TBL_SHIPMENTDataTable() {
@@ -454,6 +464,46 @@ namespace DynamicsTrade {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn customerNameColumn {
+                get {
+                    return this.columncustomerName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn itemNameColumn {
+                get {
+                    return this.columnitemName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn priceColumn {
+                get {
+                    return this.columnprice;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn amountColumn {
+                get {
+                    return this.columnamount;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn Invoice_IDColumn {
+                get {
+                    return this.columnInvoice_ID;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -489,7 +539,25 @@ namespace DynamicsTrade {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public TBL_SHIPMENTRow AddTBL_SHIPMENTRow(System.DateTime Date, int Quantity, int ActQuantity, decimal TotalAmount, string CarID, string Driver, long Customer_ID, long Item_ID, bool Completed, bool Invoiced, bool Deleted, System.DateTime CreateDate, string User_ID) {
+            public TBL_SHIPMENTRow AddTBL_SHIPMENTRow(
+                        System.DateTime Date, 
+                        int Quantity, 
+                        int ActQuantity, 
+                        decimal TotalAmount, 
+                        string CarID, 
+                        string Driver, 
+                        long Customer_ID, 
+                        long Item_ID, 
+                        bool Completed, 
+                        bool Invoiced, 
+                        bool Deleted, 
+                        System.DateTime CreateDate, 
+                        string User_ID, 
+                        string customerName, 
+                        string itemName, 
+                        string price, 
+                        string amount, 
+                        long Invoice_ID) {
                 TBL_SHIPMENTRow rowTBL_SHIPMENTRow = ((TBL_SHIPMENTRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -505,7 +573,12 @@ namespace DynamicsTrade {
                         Invoiced,
                         Deleted,
                         CreateDate,
-                        User_ID};
+                        User_ID,
+                        customerName,
+                        itemName,
+                        price,
+                        amount,
+                        Invoice_ID};
                 rowTBL_SHIPMENTRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowTBL_SHIPMENTRow);
                 return rowTBL_SHIPMENTRow;
@@ -549,6 +622,11 @@ namespace DynamicsTrade {
                 this.columnDeleted = base.Columns["Deleted"];
                 this.columnCreateDate = base.Columns["CreateDate"];
                 this.columnUser_ID = base.Columns["User_ID"];
+                this.columncustomerName = base.Columns["customerName"];
+                this.columnitemName = base.Columns["itemName"];
+                this.columnprice = base.Columns["price"];
+                this.columnamount = base.Columns["amount"];
+                this.columnInvoice_ID = base.Columns["Invoice_ID"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -582,6 +660,16 @@ namespace DynamicsTrade {
                 base.Columns.Add(this.columnCreateDate);
                 this.columnUser_ID = new global::System.Data.DataColumn("User_ID", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUser_ID);
+                this.columncustomerName = new global::System.Data.DataColumn("customerName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columncustomerName);
+                this.columnitemName = new global::System.Data.DataColumn("itemName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnitemName);
+                this.columnprice = new global::System.Data.DataColumn("price", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnprice);
+                this.columnamount = new global::System.Data.DataColumn("amount", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnamount);
+                this.columnInvoice_ID = new global::System.Data.DataColumn("Invoice_ID", typeof(long), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnInvoice_ID);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID}, true));
                 this.columnID.AutoIncrement = true;
@@ -918,6 +1006,86 @@ namespace DynamicsTrade {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string customerName {
+                get {
+                    try {
+                        return ((string)(this[this.tableTBL_SHIPMENT.customerNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'customerName\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.customerNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string itemName {
+                get {
+                    try {
+                        return ((string)(this[this.tableTBL_SHIPMENT.itemNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'itemName\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.itemNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string price {
+                get {
+                    try {
+                        return ((string)(this[this.tableTBL_SHIPMENT.priceColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'price\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.priceColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string amount {
+                get {
+                    try {
+                        return ((string)(this[this.tableTBL_SHIPMENT.amountColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'amount\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.amountColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public long Invoice_ID {
+                get {
+                    try {
+                        return ((long)(this[this.tableTBL_SHIPMENT.Invoice_IDColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Invoice_ID\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.Invoice_IDColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsActQuantityNull() {
                 return this.IsNull(this.tableTBL_SHIPMENT.ActQuantityColumn);
             }
@@ -962,6 +1130,66 @@ namespace DynamicsTrade {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetUser_IDNull() {
                 this[this.tableTBL_SHIPMENT.User_IDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IscustomerNameNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.customerNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetcustomerNameNull() {
+                this[this.tableTBL_SHIPMENT.customerNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsitemNameNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.itemNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetitemNameNull() {
+                this[this.tableTBL_SHIPMENT.itemNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IspriceNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.priceColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetpriceNull() {
+                this[this.tableTBL_SHIPMENT.priceColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsamountNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.amountColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetamountNull() {
+                this[this.tableTBL_SHIPMENT.amountColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsInvoice_IDNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.Invoice_IDColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetInvoice_IDNull() {
+                this[this.tableTBL_SHIPMENT.Invoice_IDColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -1138,15 +1366,17 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
             tableMapping.ColumnMappings.Add("Deleted", "Deleted");
             tableMapping.ColumnMappings.Add("CreateDate", "CreateDate");
             tableMapping.ColumnMappings.Add("User_ID", "User_ID");
+            tableMapping.ColumnMappings.Add("Invoice_ID", "Invoice_ID");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = "DELETE FROM [dbo].[TBL_SHIPMENT] WHERE (([ID] = @Original_ID))";
+            this._adapter.DeleteCommand.CommandText = "DELETE FROM [TBL_SHIPMENT] WHERE (([ID] = @Original_ID))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ID", global::System.Data.SqlDbType.BigInt, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[TBL_SHIPMENT] ([Date], [Quantity], [ActQuantity], [TotalAmount], [CarID], [Driver], [Customer_ID], [Item_ID], [Completed], [Invoiced], [Deleted], [CreateDate], [User_ID]) VALUES (@Date, @Quantity, @ActQuantity, @TotalAmount, @CarID, @Driver, @Customer_ID, @Item_ID, @Completed, @Invoiced, @Deleted, @CreateDate, @User_ID)";
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [TBL_SHIPMENT] ([Date], [Quantity], [ActQuantity], [TotalAmount], [CarID], [Driver], [Customer_ID], [Item_ID], [Completed], [Invoiced], [Deleted], [CreateDate], [User_ID], [Invoice_ID]) VALUES (@Date, @Quantity, @ActQuantity, @TotalAmount, @CarID, @Driver, @Customer_ID, @Item_ID, @Completed, @Invoiced, @Deleted, @CreateDate, @User_ID, @Invoice_ID);
+SELECT ID, Date, Quantity, ActQuantity, TotalAmount, CarID, Driver, Customer_ID, Item_ID, Completed, Invoiced, Deleted, CreateDate, User_ID, Invoice_ID FROM TBL_SHIPMENT WHERE (ID = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Quantity", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Quantity", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -1161,9 +1391,11 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Deleted", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Deleted", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreateDate", global::System.Data.SqlDbType.DateTime, 0, global::System.Data.ParameterDirection.Input, 0, 0, "CreateDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@User_ID", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "User_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Invoice_ID", global::System.Data.SqlDbType.BigInt, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Invoice_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[TBL_SHIPMENT] SET [Date] = @Date, [Quantity] = @Quantity, [ActQuantity] = @ActQuantity, [TotalAmount] = @TotalAmount, [CarID] = @CarID, [Driver] = @Driver, [Customer_ID] = @Customer_ID, [Item_ID] = @Item_ID, [Completed] = @Completed, [Invoiced] = @Invoiced, [Deleted] = @Deleted, [CreateDate] = @CreateDate, [User_ID] = @User_ID WHERE (([ID] = @Original_ID))";
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [TBL_SHIPMENT] SET [Date] = @Date, [Quantity] = @Quantity, [ActQuantity] = @ActQuantity, [TotalAmount] = @TotalAmount, [CarID] = @CarID, [Driver] = @Driver, [Customer_ID] = @Customer_ID, [Item_ID] = @Item_ID, [Completed] = @Completed, [Invoiced] = @Invoiced, [Deleted] = @Deleted, [CreateDate] = @CreateDate, [User_ID] = @User_ID, [Invoice_ID] = @Invoice_ID WHERE (([ID] = @Original_ID));
+SELECT ID, Date, Quantity, ActQuantity, TotalAmount, CarID, Driver, Customer_ID, Item_ID, Completed, Invoiced, Deleted, CreateDate, User_ID, Invoice_ID FROM TBL_SHIPMENT WHERE (ID = @ID)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Quantity", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Quantity", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -1178,7 +1410,9 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Deleted", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Deleted", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@CreateDate", global::System.Data.SqlDbType.DateTime, 0, global::System.Data.ParameterDirection.Input, 0, 0, "CreateDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@User_ID", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "User_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Invoice_ID", global::System.Data.SqlDbType.BigInt, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Invoice_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ID", global::System.Data.SqlDbType.BigInt, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ID", global::System.Data.SqlDbType.BigInt, 8, global::System.Data.ParameterDirection.Input, 0, 0, "ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1194,9 +1428,9 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT ID, Date, Quantity, ActQuantity, TotalAmount, CarID, Driver, Customer_ID, " +
-                "Item_ID, Completed, Invoiced, Deleted, CreateDate, User_ID FROM dbo.TBL_SHIPMENT" +
-                "";
+            this._commandCollection[0].CommandText = "SELECT        ID, Date, Quantity, ActQuantity, TotalAmount, CarID, Driver, Custom" +
+                "er_ID, Item_ID, Completed, Invoiced, Deleted, CreateDate, User_ID, Invoice_ID\r\nF" +
+                "ROM            TBL_SHIPMENT";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
         }
         
@@ -1279,7 +1513,7 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(System.DateTime Date, int Quantity, global::System.Nullable<int> ActQuantity, global::System.Nullable<decimal> TotalAmount, string CarID, string Driver, long Customer_ID, long Item_ID, bool Completed, global::System.Nullable<bool> Invoiced, bool Deleted, System.DateTime CreateDate, string User_ID) {
+        public virtual int Insert(System.DateTime Date, int Quantity, global::System.Nullable<int> ActQuantity, global::System.Nullable<decimal> TotalAmount, string CarID, string Driver, long Customer_ID, long Item_ID, bool Completed, global::System.Nullable<bool> Invoiced, bool Deleted, System.DateTime CreateDate, string User_ID, global::System.Nullable<long> Invoice_ID) {
             this.Adapter.InsertCommand.Parameters[0].Value = ((System.DateTime)(Date));
             this.Adapter.InsertCommand.Parameters[1].Value = ((int)(Quantity));
             if ((ActQuantity.HasValue == true)) {
@@ -1323,6 +1557,12 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
             else {
                 this.Adapter.InsertCommand.Parameters[12].Value = ((string)(User_ID));
             }
+            if ((Invoice_ID.HasValue == true)) {
+                this.Adapter.InsertCommand.Parameters[13].Value = ((long)(Invoice_ID.Value));
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[13].Value = global::System.DBNull.Value;
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -1343,7 +1583,23 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(System.DateTime Date, int Quantity, global::System.Nullable<int> ActQuantity, global::System.Nullable<decimal> TotalAmount, string CarID, string Driver, long Customer_ID, long Item_ID, bool Completed, global::System.Nullable<bool> Invoiced, bool Deleted, System.DateTime CreateDate, string User_ID, long Original_ID) {
+        public virtual int Update(
+                    System.DateTime Date, 
+                    int Quantity, 
+                    global::System.Nullable<int> ActQuantity, 
+                    global::System.Nullable<decimal> TotalAmount, 
+                    string CarID, 
+                    string Driver, 
+                    long Customer_ID, 
+                    long Item_ID, 
+                    bool Completed, 
+                    global::System.Nullable<bool> Invoiced, 
+                    bool Deleted, 
+                    System.DateTime CreateDate, 
+                    string User_ID, 
+                    global::System.Nullable<long> Invoice_ID, 
+                    long Original_ID, 
+                    long ID) {
             this.Adapter.UpdateCommand.Parameters[0].Value = ((System.DateTime)(Date));
             this.Adapter.UpdateCommand.Parameters[1].Value = ((int)(Quantity));
             if ((ActQuantity.HasValue == true)) {
@@ -1387,7 +1643,14 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
             else {
                 this.Adapter.UpdateCommand.Parameters[12].Value = ((string)(User_ID));
             }
-            this.Adapter.UpdateCommand.Parameters[13].Value = ((long)(Original_ID));
+            if ((Invoice_ID.HasValue == true)) {
+                this.Adapter.UpdateCommand.Parameters[13].Value = ((long)(Invoice_ID.Value));
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[13].Value = global::System.DBNull.Value;
+            }
+            this.Adapter.UpdateCommand.Parameters[14].Value = ((long)(Original_ID));
+            this.Adapter.UpdateCommand.Parameters[15].Value = ((long)(ID));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -1402,6 +1665,14 @@ namespace DynamicsTrade.DynamicsTradeDataSetTableAdapters {
                     this.Adapter.UpdateCommand.Connection.Close();
                 }
             }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
+        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
+        public virtual int Update(System.DateTime Date, int Quantity, global::System.Nullable<int> ActQuantity, global::System.Nullable<decimal> TotalAmount, string CarID, string Driver, long Customer_ID, long Item_ID, bool Completed, global::System.Nullable<bool> Invoiced, bool Deleted, System.DateTime CreateDate, string User_ID, global::System.Nullable<long> Invoice_ID, long Original_ID) {
+            return this.Update(Date, Quantity, ActQuantity, TotalAmount, CarID, Driver, Customer_ID, Item_ID, Completed, Invoiced, Deleted, CreateDate, User_ID, Invoice_ID, Original_ID, Original_ID);
         }
     }
     

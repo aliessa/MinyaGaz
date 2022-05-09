@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<table>
+    <thead>
+        <tr>
+            <td>التقرير </td>
+            <td>من</td>
+            <td>الى</td>
+            <td>تنفيذ</td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            @using (Html.BeginForm("Customer", "Report", FormMethod.Get))
+            {
+                <td>المنفذ للمتعهدين</td>
+                <td>@Html.Editor("from", new { @type = "date" })</td>
+                <td>@Html.Editor("to", new { @type = "date" })</td>
+                <td><input type="submit" value="Create" class="btn btn-default" /></td>
+
+            }
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </tbody>
+
+
+</table>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+
+<script>
+    $("#from").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
+    $("#to").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
+ @*$("#dailycompanydate-btn").click(function (event) {
+        event.preventDefault();
+     window.location.href = "@Url.Action("DateCrachersReport", "Reporter")" + "?fdid=" + $("#dailycompanydatefrom").val() + "&tdid=" + $("#dailycompanydateto").val();
+        });*@
+</script>

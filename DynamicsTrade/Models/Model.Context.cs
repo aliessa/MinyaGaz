@@ -31,7 +31,6 @@ namespace DynamicsTrade.Models
         public virtual DbSet<AspNetUserLogin> AspNetUserLogins { get; set; }
         public virtual DbSet<TBL_ACCOUNTTYPE> TBL_ACCOUNTTYPE { get; set; }
         public virtual DbSet<TBL_CUSTOMERTYPE> TBL_CUSTOMERTYPE { get; set; }
-        public virtual DbSet<TBL_INVOICES> TBL_INVOICES { get; set; }
         public virtual DbSet<TBL_ITEMS> TBL_ITEMS { get; set; }
         public virtual DbSet<TBL_LOGINLOGS> TBL_LOGINLOGS { get; set; }
         public virtual DbSet<TBL_ROLLS> TBL_ROLLS { get; set; }
@@ -51,8 +50,11 @@ namespace DynamicsTrade.Models
         public virtual DbSet<TBL_PAYMENT> TBL_PAYMENT { get; set; }
         public virtual DbSet<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
         public virtual DbSet<TBL_EXTRAFEES> TBL_EXTRAFEES { get; set; }
-        public virtual DbSet<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
         public virtual DbSet<TBL_GazStore> TBL_GazStore { get; set; }
         public virtual DbSet<TBL_Temperature> TBL_Temperature { get; set; }
+        public virtual DbSet<TBL_INVOICES> TBL_INVOICES { get; set; }
+        public virtual DbSet<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
+        public virtual DbSet<TBL_CLOSING> TBL_CLOSING { get; set; }
+        public virtual DbSet<TBL_CUSTOMERCLOSING> TBL_CUSTOMERCLOSING { get; set; }
     }
 }

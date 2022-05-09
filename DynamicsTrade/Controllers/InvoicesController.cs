@@ -25,7 +25,9 @@ namespace DynamicsTrade.Controllers
 
         public async Task<ActionResult> WaitingOrder()
         {
-            var tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x=>x.Completed).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
+            ViewBag.Error = TempData["Error"];
+            ViewBag.Message = TempData["Message"];
+            var tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x=>x.Completed&&x.Invoiced!=true).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_SHIPMENTs.ToListAsync());
         }
 
@@ -43,7 +45,61 @@ namespace DynamicsTrade.Controllers
             }
             return View(tBL_INVOICES);
         }
+        public ActionResult Creates()
+        {
+            ModelState.Clear();
+            var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(t => t.Completed == true&&t.Invoiced==false&&t.TBL_CUSTOMER.Type_ID==4)
+                .Include(t => t.TBL_CUSTOMER).Include(t => t.TBL_ITEMS).ToList();
+            //var tBL_INVOICE = db.TBL_INVOICE.Include(t => t.TBL_AGREEMENT).Include(t => t.TBL_USER);
+            
+            return View(tBL_SHIPMENT);
+        }
+        [HttpPost]
+        public async Task<ActionResult> Creates(List<TBL_SHIPMENT> model)
+        {
+            var ss = model;
+            var kk = model;
+            if (ModelState.IsValid)
+            {
+                //"ID,Quantity,Total,Customer_ID,Item_ID,Shipment_ID"
+                TBL_INVOICES tBL_INVOICES = new TBL_INVOICES();
+                tBL_INVOICES.Quantity=model.Sum(x=>x.ActQuantity).ToString();
+                tBL_INVOICES.Total = model.Sum(x=>x.TotalAmount).GetValueOrDefault();
+                tBL_INVOICES.Customer_ID = 2;
+                tBL_INVOICES.Item_ID = model.FirstOrDefault().Item_ID;
+                tBL_INVOICES.User_ID = User.Identity.GetUserId();
+                tBL_INVOICES.CreateDate = DateTime.Now;
+                db.TBL_INVOICES.Add(tBL_INVOICES);
+                var id = await db.SaveChangesAsync();
+                foreach (TBL_SHIPMENT tBL_SHIPMENT in model)
+                {
+                    
+                    
+                    
+                    
+                    
+                    if (tBL_SHIPMENT.Invoiced )
+                    {
+                        db.TBL_SHIPMENT.Find(tBL_SHIPMENT.ID).Invoiced = true;
+                        db.TBL_SHIPMENT.Find(tBL_SHIPMENT.ID).Invoice_ID = tBL_INVOICES.ID;
+                        await db.SaveChangesAsync();
+                        
 
+                    }
+                    db.SaveChanges();
+
+                }
+
+
+                //db.TBL_INVOICE.AddOrUpdate(tBL_INVOICE);
+                //await db.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+
+            //ViewBag.Agremant_ID = new SelectList(db.TBL_AGREEMENT, "ID", "Name", tBL_INVOICE.Agremant_ID);
+            //ViewBag.User_ID = new SelectList(db.TBL_USER, "ID", "Name", tBL_INVOICE.User_ID);
+            return View(model);
+        }
         // GET: Invoices/Create
         public ActionResult Create(long id)
         {
@@ -51,9 +107,18 @@ namespace DynamicsTrade.Controllers
             TBL_SHIPMENT tBL_SHIPMENT = db.TBL_SHIPMENT.Find(id);
             if (tBL_SHIPMENT.TBL_CUSTOMER.Type_ID == 4)
             {
-                ViewBag.Error = Resources.Resource.AreSorry;
-                ViewBag.Message = Resources.Resource.CustomerCantInvoice;
+                TempData["Error"]   = Resources.Resource.AreSorry;
+                TempData["Message"] = Resources.Resource.CustomerCantInvoice;
+
+                return RedirectToAction("WaitingOrder");
                 return View("ErrorData");
+            }
+            if (tBL_SHIPMENT.Invoiced == true)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم انشاء فاتوره مسبقاً";
+
+                return RedirectToAction("WaitingOrder");
             }
             ViewBag.Item_ID = new SelectList(db.TBL_ITEMS.Where(x=>x.ID== tBL_SHIPMENT.Item_ID), "ID", "Item");
             ViewBag.Shipment_ID = new SelectList(db.TBL_SHIPMENT.Where(x => x.ID == tBL_SHIPMENT.ID), "ID", "ID");
@@ -62,7 +127,7 @@ namespace DynamicsTrade.Controllers
             ViewBag.Quantity=tBL_SHIPMENT.ActQuantity;
             return View();
         }
-
+      
         // POST: Invoices/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to, for 
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
@@ -75,8 +140,13 @@ namespace DynamicsTrade.Controllers
                 tBL_INVOICES.User_ID = User.Identity.GetUserId();
                 tBL_INVOICES.CreateDate = DateTime.Now;
                 db.TBL_INVOICES.Add(tBL_INVOICES);
+                var id =await db.SaveChangesAsync();
+                db.TBL_SHIPMENT.Find(tBL_INVOICES.Shipment_ID).Invoiced = true;
+                db.TBL_SHIPMENT.Find(tBL_INVOICES.Shipment_ID).Invoice_ID = tBL_INVOICES.ID;
                 await db.SaveChangesAsync();
-                return RedirectToAction("Index");
+
+
+                return RedirectToAction("Invoice", "Shipment", new { id = tBL_INVOICES.ID, type = "pdf" });
             }
 
             ViewBag.Item_ID = new SelectList(db.TBL_ITEMS.Where(x => x.ID == tBL_INVOICES.Item_ID), "ID", "Item");

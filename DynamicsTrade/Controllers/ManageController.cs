@@ -15,11 +15,25 @@ namespace DynamicsTrade.Controllers
     {
         private ApplicationSignInManager _signInManager;
         private ApplicationUserManager _userManager;
+        private DynamicsTradeEntities db = new DynamicsTradeEntities();
+        
 
         public ManageController()
         {
         }
+        public  ActionResult Rolls()
+        {
+            UserManager.GetRoles(User.Identity.GetUserId()).ToList();
+            var tBL_SHIPMENT = db.AspNetRoles.ToList();
+            return View( tBL_SHIPMENT);
+        }
+        public ActionResult Users()
+        {
 
+            var tBL_SHIPMENT = db.AspNetUsers.ToList();
+            return View(tBL_SHIPMENT);
+        }
+        
         public ManageController(ApplicationUserManager userManager, ApplicationSignInManager signInManager)
         {
             UserManager = userManager;

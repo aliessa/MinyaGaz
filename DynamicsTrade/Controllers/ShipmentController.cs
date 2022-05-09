@@ -24,6 +24,8 @@ namespace DynamicsTrade.Controllers
         // GET: Shipment
         public async Task<ActionResult> Index()
         {
+            ViewBag.Error = TempData["Error"];
+            ViewBag.Message = TempData["Message"];
             var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(x => x.Completed == false && x.Deleted == false).Include(t => t.AspNetUser).Include(t => t.TBL_ITEMS).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_SHIPMENT.ToListAsync());
         }
@@ -57,22 +59,25 @@ namespace DynamicsTrade.Controllers
             TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.FindAsync(tBL_SHIPMENT.Customer_ID);
             if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value)
             {
-                ViewBag.Error = Resources.Resource.AreSorry;
-                ViewBag.Message = Resources.Resource.NotHaveBalance;
-                return View("ErrorData");
+                TempData["Error"] = Resources.Resource.AreSorry +"   ["+tBL_SHIPMENT.ID+"]   ";
+                TempData["Message"] = Resources.Resource.NotHaveBalance;
+                return RedirectToAction("Index");
+                //return View("Index");
             }
             TBL_WS tBL_WS = db.TBL_WS.AsNoTracking().FirstOrDefault();
             if (tBL_WS.EquationRate == null)
             {
-                ViewBag.Error = Resources.Resource.AreSorry;
-                ViewBag.Message = Resources.Resource.NotHaveGazRate;
-                return View("ErrorData");
+                TempData["Error"]   = Resources.Resource.AreSorry;
+                TempData["Message"] = Resources.Resource.NotHaveGazRate;
+                return RedirectToAction("Index");
+                //return View("ErrorData");
             }
             if (tBL_WS.Quantity < tBL_SHIPMENT.Quantity / tBL_WS.EquationRate)
             {
-                ViewBag.Error = Resources.Resource.AreSorry;
-                ViewBag.Message = Resources.Resource.NotHaveGazInStation;
-                return View("ErrorData");
+                TempData["Error"]   =  Resources.Resource.AreSorry;
+                TempData["Message"] = Resources.Resource.NotHaveGazInStation;
+                return RedirectToAction("Index");
+                //return View("ErrorData");
             }
             tBL_WS.Quantity -= tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value;
             db.TBL_WS.AddOrUpdate(tBL_WS);
@@ -89,7 +94,8 @@ namespace DynamicsTrade.Controllers
             }
 
             await db.SaveChangesAsync();
-            return RedirectToAction("Index");
+
+            return RedirectToAction("Create","Invoices", new { id = tBL_SHIPMENT.ID});
         }
 
         // GET: Shipment/Create
@@ -297,7 +303,7 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<TBL_SHIPMENT> cm = new List<TBL_SHIPMENT>();
-            TBL_SHIPMENT tBL_SHIPMENTS = db.TBL_SHIPMENT.Where(x => x.ID == id).FirstOrDefault();
+            TBL_SHIPMENT tBL_SHIPMENTS = db.TBL_SHIPMENT.Where(x => x.ID == id).Include(x=>x.TBL_ITEMS).FirstOrDefault();
             //if (tBL_SHIPMENTS.TBL_PORTS != null)
             //{
             //    cm.Add(new TBL_SalesReport()
@@ -330,8 +336,190 @@ namespace DynamicsTrade.Controllers
                     Date = tBL_SHIPMENTS.Date,
                     Quantity = tBL_SHIPMENTS.Quantity,
                     Completed = tBL_SHIPMENTS.Completed,
-                    CreateDate = tBL_SHIPMENTS.CreateDate
+                    CreateDate = tBL_SHIPMENTS.CreateDate,
+                    customerName = tBL_SHIPMENTS.TBL_CUSTOMER.Customer,
+                    itemName = tBL_SHIPMENTS.TBL_ITEMS.Item
+                    
                 });
+            //}
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetShipment", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+        public ActionResult Invoice(int id, string type)
+        {
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "Invoice.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<TBL_SHIPMENT> cm = new List<TBL_SHIPMENT>();
+            TBL_INVOICES tBL_INVOICES = db.TBL_INVOICES.Find(id);
+            List<TBL_SHIPMENT> tBL_SHIPMENTS = tBL_INVOICES.TBL_SHIPMENT.ToList();
+            //List<TBL_SHIPMENT> tBL_SHIPMENTS = db.TBL_INVOICES.Where(x => x.ID == id).FirstOrDefault().TBL_SHIPMENT.ToList();
+            if (tBL_INVOICES.Shipment_ID == 0)
+            {
+                cm.Add(new TBL_SHIPMENT()
+                {
+                    ID = id,
+                    ActQuantity = tBL_SHIPMENTS.Sum(x => x.ActQuantity),
+                    CarID = "",
+                    Driver = "",
+                    TotalAmount = tBL_SHIPMENTS.Sum(x => x.TotalAmount),
+                    Date = tBL_INVOICES.CreateDate.Value.Date,
+                    Quantity = tBL_SHIPMENTS.Sum(x => x.Quantity),
+                    price = tBL_SHIPMENTS.FirstOrDefault().TBL_ITEMS.Price,
+                    amount = tBL_SHIPMENTS.Sum(x => x.Quantity) * tBL_INVOICES.TBL_ITEMS.Price,
+                    Completed = tBL_SHIPMENTS.FirstOrDefault().Completed,
+                    CreateDate = tBL_INVOICES.CreateDate.Value,
+                    customerName = tBL_INVOICES.TBL_CUSTOMER.Customer,
+                    itemName = tBL_INVOICES.TBL_ITEMS.Item,
+                    Customer_ID = tBL_INVOICES.Customer_ID,
+                    Invoice_ID = tBL_INVOICES.ID
+
+
+                });
+                foreach (TBL_EXTRAFEES tBL_EXTRAFEES in tBL_INVOICES.TBL_CUSTOMER.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == tBL_INVOICES.Item_ID))
+                {
+                    cm.Add(new TBL_SHIPMENT()
+                    {
+                        ID = id,
+                        ActQuantity = tBL_SHIPMENTS.Sum(x => x.ActQuantity),
+                        CarID = "",
+                        Driver = "",
+                        TotalAmount = tBL_SHIPMENTS.Sum(x => x.TotalAmount),
+                        Date = tBL_INVOICES.CreateDate.Value.Date,
+                        Quantity = tBL_SHIPMENTS.Sum(x => x.Quantity),
+                        price = tBL_EXTRAFEES.Amount,
+                        amount = tBL_SHIPMENTS.Sum(x => x.Quantity) * tBL_EXTRAFEES.Amount,
+                        Completed = tBL_SHIPMENTS.FirstOrDefault().Completed,
+                        CreateDate = tBL_INVOICES.CreateDate.Value,
+                        customerName = tBL_INVOICES.TBL_CUSTOMER.Customer,
+                        itemName = tBL_EXTRAFEES.ExtraFees,
+
+
+                    });
+                }
+            }
+            else
+            {
+
+                foreach (TBL_SHIPMENT tBL_SHIPMENT in tBL_SHIPMENTS)
+                {
+                    TBL_CUSTOMER _customer = tBL_SHIPMENT.TBL_CUSTOMER;
+                    cm.Add(new TBL_SHIPMENT()
+                    {
+                        ID = tBL_SHIPMENT.ID,
+                        ActQuantity = tBL_SHIPMENT.ActQuantity,
+                        CarID = tBL_SHIPMENT.CarID,
+                        Driver = tBL_SHIPMENT.Driver,
+                        TotalAmount = tBL_SHIPMENT.TotalAmount,
+                        Date = tBL_INVOICES.CreateDate.Value.Date,
+                        Quantity = tBL_SHIPMENT.Quantity,
+                        price = tBL_SHIPMENT.TBL_ITEMS.Price,
+                        amount = tBL_SHIPMENT.Quantity * tBL_SHIPMENT.TBL_ITEMS.Price,
+                        Completed = tBL_SHIPMENT.Completed,
+                        CreateDate = tBL_INVOICES.CreateDate.Value,
+                        customerName = tBL_SHIPMENT.TBL_CUSTOMER.Customer,
+                        itemName = tBL_SHIPMENT.TBL_ITEMS.Item,
+                        Customer_ID = _customer.ID,
+                        Invoice_ID = tBL_INVOICES.ID
+
+
+                    });
+                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == tBL_SHIPMENT.Item_ID))
+                    {
+                        cm.Add(new TBL_SHIPMENT()
+                        {
+                            ID = tBL_SHIPMENT.ID,
+                            ActQuantity = tBL_SHIPMENT.ActQuantity,
+                            CarID = tBL_SHIPMENT.CarID,
+                            Driver = tBL_SHIPMENT.Driver,
+                            TotalAmount = tBL_SHIPMENT.TotalAmount,
+                            Date = tBL_INVOICES.CreateDate.Value.Date,
+                            Quantity = tBL_SHIPMENT.Quantity,
+                            price = tBL_EXTRAFEES.Amount,
+                            amount = tBL_SHIPMENT.Quantity * tBL_EXTRAFEES.Amount,
+                            Completed = tBL_SHIPMENT.Completed,
+                            CreateDate = tBL_INVOICES.CreateDate.Value,
+                            customerName = tBL_SHIPMENT.TBL_CUSTOMER.Customer,
+                            itemName = tBL_EXTRAFEES.ExtraFees,
+
+
+                        });
+                    }
+                }
+            } 
+            
+            //TBL_SHIPMENT tBL_SHIPMENTS = db.TBL_SHIPMENT.Where(x => x.ID == id).FirstOrDefault();
+            //if (tBL_SHIPMENTS.TBL_PORTS != null)
+            //{
+            //    cm.Add(new TBL_SalesReport()
+            //    {
+            //        ID = tBL_SHIPMENTS.ID.ToString(),
+            //        Num = tBL_SHIPMENTS.ID.ToString(),
+            //        Company = tBL_SHIPMENTS.TBL_XCOMPANY.Name,
+            //        Date = tBL_SHIPMENTS.Date.ToString(),
+            //        Delivery = tBL_SHIPMENTS.TBL_DELIVERYTYPE.Name,
+            //        DeliveryPlace = tBL_SHIPMENTS.DeliveryPlace,
+            //        Quantity = tBL_SHIPMENTS.Quantity.ToString(),
+            //        Rate = tBL_SHIPMENTS.TBL_RATES.Name,
+            //        Size = tBL_SHIPMENTS.TBL_Sizes.Name,
+            //        WS = tBL_SHIPMENTS.TBL_WS.Name,
+            //        Port = tBL_SHIPMENTS.TBL_PORTS.Name,
+            //        IsSigned = !tBL_SHIPMENTS.Signed,
+            //        UserName = tBL_SHIPMENTS.TBL_Users.Name,
+            //        Note = tBL_SHIPMENTS.DeliveryPlace
+            //    });
+            //}
+            //else
+            //{
+
             //}
 
 

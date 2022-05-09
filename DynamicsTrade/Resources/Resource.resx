@@ -417,4 +417,7 @@
   <data name="Print" xml:space="preserve">
     <value>طباعة</value>
   </data>
+  <data name="SendInvoice" xml:space="preserve">
+    <value>إصدار فواتير</value>
+  </data>
 </root>

@@ -185,6 +185,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AccountsController.cs" />
     <Compile Include="Controllers\AccountTypeController.cs" />
+    <Compile Include="Controllers\ClosingController.cs" />
     <Compile Include="Controllers\CustomerController.cs" />
     <Compile Include="Controllers\CustomerShareController.cs" />
     <Compile Include="Controllers\DamageController.cs" />
@@ -197,6 +198,7 @@
     <Compile Include="Controllers\ItemsController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\ShipmentController.cs" />
     <Compile Include="Controllers\TradeOrderController.cs" />
     <Compile Include="Controllers\UsersController.cs" />
@@ -262,7 +264,13 @@
     <Compile Include="Models\TBL_ACCOUNTTYPE.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TBL_CLOSING.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\TBL_CUSTOMER.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_CUSTOMERCLOSING.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_CUSTOMERSHARE.cs">
@@ -401,6 +409,8 @@
     </Content>
     <None Include="Properties\PublishProfiles\CustomProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
+    <None Include="Properties\PublishProfiles\FTPProfile.pubxml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\datatables\buttons.colVis.min.js" />
     <Content Include="Scripts\datatables\buttons.dataTables.min.css" />
@@ -570,6 +580,17 @@
     <Content Include="Views\GazStore\Details.cshtml" />
     <Content Include="Views\GazStore\Edit.cshtml" />
     <Content Include="Views\GazStore\Index.cshtml" />
+    <Content Include="Views\Manage\Users.cshtml" />
+    <Content Include="Views\Users\SetPassword.cshtml" />
+    <Content Include="Views\Users\SetRoll.cshtml" />
+    <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\Invoices\Creates.cshtml" />
+    <Content Include="Views\Closing\Create.cshtml" />
+    <Content Include="Views\Closing\Delete.cshtml" />
+    <Content Include="Views\Closing\Details.cshtml" />
+    <Content Include="Views\Closing\Edit.cshtml" />
+    <Content Include="Views\Closing\Index.cshtml" />
+    <Content Include="Views\Closing\Customer.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -592,6 +613,7 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\Invoice.rdlc" />
     <EmbeddedResource Include="Reports\Shipment.rdlc" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

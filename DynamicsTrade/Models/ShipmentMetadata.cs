@@ -9,6 +9,11 @@ namespace DynamicsTrade.Models
     [MetadataType(typeof(ShipmentMetadata))]
     public partial class TBL_SHIPMENT
     {
+
+        public string customerName { get; set; }
+        public string itemName { get; set; }
+        public Nullable<decimal> price { get; set; }
+        public Nullable<decimal> amount { get; set; }
     }
     public class ShipmentMetadata
     {

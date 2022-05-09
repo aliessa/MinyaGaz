@@ -14,6 +14,12 @@ namespace DynamicsTrade.Models
     
     public partial class TBL_INVOICES
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TBL_INVOICES()
+        {
+            this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
+        }
+    
         public long ID { get; set; }
         public string Quantity { get; set; }
         public decimal Total { get; set; }
@@ -23,9 +29,10 @@ namespace DynamicsTrade.Models
         public Nullable<System.DateTime> CreateDate { get; set; }
         public string User_ID { get; set; }
     
-        public virtual TBL_ITEMS TBL_ITEMS { get; set; }
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
-        public virtual TBL_SHIPMENT TBL_SHIPMENT { get; set; }
+        public virtual TBL_ITEMS TBL_ITEMS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
     }
 }

@@ -8,21 +8,146 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using DynamicsTrade.Models;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.Owin;
 
 namespace DynamicsTrade.Controllers
 {
     public class UsersController : Controller
     {
+        private ApplicationSignInManager _signInManager;
+        private ApplicationUserManager _userManager;
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
 
+        public ApplicationUserManager UserManager
+        {
+            get
+            {
+                return _userManager ?? HttpContext.GetOwinContext().GetUserManager<ApplicationUserManager>();
+            }
+            private set
+            {
+                _userManager = value;
+            }
+        }
+        public ApplicationSignInManager SignInManager
+        {
+            get
+            {
+                return _signInManager ?? HttpContext.GetOwinContext().Get<ApplicationSignInManager>();
+            }
+            private set
+            {
+                _signInManager = value;
+            }
+        }
+        //
+        // GET: /Manage/SetPassword
+        public ActionResult SetPassword(string UserId)
+        {
+            if (UserId == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            ViewBag.UserId = UserId;
+            return View();
+        }
+
+        //
+        // POST: /Manage/SetPassword
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> SetPassword(SetPasswordViewModel model,String userId)
+        {
+            if (ModelState.IsValid)
+            {
+                var resultt = await UserManager.RemovePasswordAsync(userId);
+                if (resultt.Succeeded)
+                {
+
+                    var result = await UserManager.AddPasswordAsync(userId, model.NewPassword);
+                    if (result.Succeeded)
+                    {
+                        //var user = await UserManager.FindByIdAsync(userId);
+                        //if (user != null)
+                        //{
+                        //    await SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
+                        //}
+                        return RedirectToAction("Index");
+                    }
+                }
+            }
+
+            // If we got this far, something failed, redisplay form
+            return View(model);
+        }
+
+        public ActionResult SetRoll(string UserId)
+        {
+            if (UserId == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            ViewBag.UserId = UserId;
+            ViewBag.Rolls = new SelectList(db.AspNetRoles, "Name", "Name");
+            return View();
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> SetRoll(string Rolls, String userId)
+        {
+
+            if (ModelState.IsValid)
+            {
+                //var resultt = await UserManager.RemovePasswordAsync(userId);
+                //if (resultt.Succeeded)
+                //{
+
+                    var result = await UserManager.AddToRoleAsync(userId, Rolls);
+                    if (result.Succeeded)
+                    {
+                        //var user = await UserManager.FindByIdAsync(userId);
+                        //if (user != null)
+                        //{
+                        //    await SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
+                        //}
+                        
+                        return RedirectToAction("roll", new { UserId=userId });
+                }
+                else
+                {
+                    ViewBag.error = result.Errors.First();
+                    ViewBag.UserId = userId;
+                    ViewBag.Rolls = new SelectList(db.AspNetRoles, "Id", "Name");
+                    return View();
+                }
+                //}
+            }
+            
+            ViewBag.UserId = userId;
+            ViewBag.Rolls = new SelectList(db.AspNetRoles, "Id", "Name");
+            return View();
+        }
+        public ActionResult RemoveRoll(string UserId, string Rolls)
+        {
+            if (UserId == null||Rolls == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            var result =  UserManager.RemoveFromRole(UserId, Rolls);
+
+            return RedirectToAction("Roll", new { userId =UserId});
+        }
+        
         // GET: Users
         public async Task<ActionResult> Index()
         {
             return View(await db.AspNetUsers.ToListAsync());
         }
-        public async Task<ActionResult> Roll()
+        public async Task<ActionResult> Roll(string userId)
         {
-            return View(await db.AspNetRoles.ToListAsync());
+            ViewBag.UserId = userId;
+            return View(await UserManager.GetRolesAsync(userId));
         }
         // GET: Users/Details/5
         public async Task<ActionResult> Details(string id)

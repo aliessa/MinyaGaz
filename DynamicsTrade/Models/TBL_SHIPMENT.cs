@@ -18,7 +18,6 @@ namespace DynamicsTrade.Models
         public TBL_SHIPMENT()
         {
             this.TBL_DAMAGE = new HashSet<TBL_DAMAGE>();
-            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
         }
     
         public long ID { get; set; }
@@ -31,17 +30,17 @@ namespace DynamicsTrade.Models
         public long Customer_ID { get; set; }
         public long Item_ID { get; set; }
         public bool Completed { get; set; }
-        public Nullable<bool> Invoiced { get; set; }
+        public bool Invoiced { get; set; }
         public bool Deleted { get; set; }
         public System.DateTime CreateDate { get; set; }
         public string User_ID { get; set; }
+        public Nullable<long> Invoice_ID { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_DAMAGE> TBL_DAMAGE { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
+        public virtual TBL_INVOICES TBL_INVOICES { get; set; }
         public virtual TBL_ITEMS TBL_ITEMS { get; set; }
     }
 }

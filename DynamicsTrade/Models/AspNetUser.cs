@@ -21,7 +21,6 @@ namespace DynamicsTrade.Models
             this.AspNetUserLogins = new HashSet<AspNetUserLogin>();
             this.TBL_ACCOUNTTYPE = new HashSet<TBL_ACCOUNTTYPE>();
             this.TBL_CUSTOMERTYPE = new HashSet<TBL_CUSTOMERTYPE>();
-            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
             this.TBL_ITEMS = new HashSet<TBL_ITEMS>();
             this.AspNetRoles = new HashSet<AspNetRole>();
             this.TBL_WSTRANCACTION = new HashSet<TBL_WSTRANCACTION>();
@@ -35,7 +34,10 @@ namespace DynamicsTrade.Models
             this.TBL_TRADEORDER = new HashSet<TBL_TRADEORDER>();
             this.TBL_PAYMENT = new HashSet<TBL_PAYMENT>();
             this.TBL_ACCOUNTSTRANSACTION = new HashSet<TBL_ACCOUNTSTRANSACTION>();
+            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
             this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
+            this.TBL_CLOSING = new HashSet<TBL_CLOSING>();
+            this.TBL_CUSTOMERCLOSING = new HashSet<TBL_CUSTOMERCLOSING>();
         }
     
         public string Id { get; set; }
@@ -59,8 +61,6 @@ namespace DynamicsTrade.Models
         public virtual ICollection<TBL_ACCOUNTTYPE> TBL_ACCOUNTTYPE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_CUSTOMERTYPE> TBL_CUSTOMERTYPE { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_ITEMS> TBL_ITEMS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -88,6 +88,12 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_CLOSING> TBL_CLOSING { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_CUSTOMERCLOSING> TBL_CUSTOMERCLOSING { get; set; }
     }
 }

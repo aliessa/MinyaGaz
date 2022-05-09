@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>SB Admin 2 - Bootstrap Admin Theme</title>
+    <title>Sales Application</title>
     <!-- Bootstrap Core CSS -->
     <link href="~/Content/rtl/bootstrap.min.css" rel="stylesheet">
 
@@ -363,9 +363,14 @@
                                 <a href="@Url.Action("Index", "Damage")"><i class="fa fa-edit fa-fw"></i> @Resource.Damage</a>
                             </li>
                             <li>
-                                <a href="@Url.Action("WaitingOrder", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.Invoice </a>
+                                <a href="@Url.Action("WaitingOrder", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.SendInvoice </a>
                             </li>
-
+                            <li>
+                                <a href="@Url.Action("Creates", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.SendInvoice </a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Index", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.Invoice </a>
+                            </li>
                             <li>
                                 <a href="@Url.Action("Create", "GazStore")"><i class="fa fa-edit fa-fw"></i> @Resource.GazStore </a>
                             </li>

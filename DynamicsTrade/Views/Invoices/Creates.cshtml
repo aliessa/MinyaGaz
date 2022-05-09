@@ -1,0 +1,95 @@
+﻿@using DynamicsTrade.Models
+@using DynamicsTrade.Resources
+@model List<TBL_SHIPMENT>
+@{
+    ViewBag.Title = "Creates";
+}
+
+<h2>Creates</h2>
+
+@using (Html.BeginForm("Creates", "Invoices", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+
+    <div class="panel-container show">
+        <div class="panel-content  table-responsive">
+            @*<div class="panel-tag">
+                    This example demonstrates FixedHeader being used with individual column filters, placed into a second row of the table's header (using <code>$().clone()</code>).
+                </div>*@
+            <!-- datatable start -->
+            <table id="dt-basic-example" class="table table-bordered table-hover table-striped w-100">
+                <thead class="bg-highlight">
+                    <tr>
+                        <th>
+                            @Html.DisplayName("ID")
+                        </th>
+                        <th>
+                            @Html.DisplayName(Resource.Customers)
+                        </th>
+                        <th>
+                            @Html.DisplayName(Resource.Date)
+                        </th>
+                        <th>
+                            @Html.DisplayName(Resource.ActQuantity)
+                        </th>
+                        <th>
+                            @Html.DisplayName(Resource.TotalAmount)
+                        </th>
+
+                        <th>
+                            @Html.DisplayName(Resource.Item_ID)
+                        </th>
+                        <th />
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        @Html.HiddenFor(model => Model[i].ID);
+                        @Html.HiddenFor(model => Model[i].TotalAmount);
+                        @Html.HiddenFor(model => Model[i].Item_ID);
+                        @Html.HiddenFor(model => Model[i].ActQuantity);
+
+                        <tr>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].ID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].TBL_CUSTOMER.Customer)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].Date)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].ActQuantity)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].TotalAmount)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].TBL_ITEMS.Item)
+                            </td>
+                            <td>
+                                @Html.CheckBoxFor(modelItem => Model[i].Invoiced)
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <input type="submit" value="Create" class="btn btn-default" />
+
+
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
