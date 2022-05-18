@@ -9,12 +9,14 @@ using System.Web;
 using System.Web.Mvc;
 using DynamicsTrade.Models;
 using Microsoft.AspNet.Identity;
+using System.IO;
 
 namespace DynamicsTrade.Controllers
 {
     public class InvoicesController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
+        private TaxEntities Taxdb = new TaxEntities();
 
         // GET: Invoices
         public async Task<ActionResult> Index()
@@ -63,8 +65,8 @@ namespace DynamicsTrade.Controllers
             {
                 //"ID,Quantity,Total,Customer_ID,Item_ID,Shipment_ID"
                 TBL_INVOICES tBL_INVOICES = new TBL_INVOICES();
-                tBL_INVOICES.Quantity=model.Sum(x=>x.ActQuantity).ToString();
-                tBL_INVOICES.Total = model.Sum(x=>x.TotalAmount).GetValueOrDefault();
+                tBL_INVOICES.Quantity=model.Where(x=>x.Invoiced==true).Sum(x=>x.ActQuantity).Value;
+                tBL_INVOICES.Total = model.Where(x => x.Invoiced == true).Sum(x=>x.TotalAmount).GetValueOrDefault();
                 tBL_INVOICES.Customer_ID = 2;
                 tBL_INVOICES.Item_ID = model.FirstOrDefault().Item_ID;
                 tBL_INVOICES.User_ID = User.Identity.GetUserId();
@@ -143,7 +145,30 @@ namespace DynamicsTrade.Controllers
                 var id =await db.SaveChangesAsync();
                 db.TBL_SHIPMENT.Find(tBL_INVOICES.Shipment_ID).Invoiced = true;
                 db.TBL_SHIPMENT.Find(tBL_INVOICES.Shipment_ID).Invoice_ID = tBL_INVOICES.ID;
+                
+                    await db.SaveChangesAsync();
+                tBL_INVOICES = db.TBL_INVOICES.Include(x=>x.TBL_CUSTOMER).Where(z=>z.ID==tBL_INVOICES.ID).FirstOrDefault();
+                List<TBL_EXTRATOTAL> tBL_ExtraTable = new List<TBL_EXTRATOTAL>();
+
+                foreach (TBL_EXTRAFEES tBL_EXTRAFEES in tBL_INVOICES.TBL_CUSTOMER.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == tBL_INVOICES.Item_ID))
+                {
+                    tBL_ExtraTable.Add(new TBL_EXTRATOTAL()
+                    {
+
+                        ExtraFeesType_ID = tBL_EXTRAFEES.ExtraFeesType_ID,
+                        ExtraFees_ID = tBL_EXTRAFEES.ID,
+                        Quantity = tBL_INVOICES.Quantity,
+                        Invoice_ID = tBL_INVOICES.ID,
+                        Amount = tBL_EXTRAFEES.Amount,
+                        Total = tBL_EXTRAFEES.Amount * tBL_INVOICES.Quantity,
+                        CreateDate = DateTime.Now,Customer_ID = tBL_INVOICES.Customer_ID
+
+                    });
+
+                }
+                db.TBL_EXTRATOTAL.AddRange(tBL_ExtraTable);
                 await db.SaveChangesAsync();
+
 
 
                 return RedirectToAction("Invoice", "Shipment", new { id = tBL_INVOICES.ID, type = "pdf" });
@@ -217,6 +242,54 @@ namespace DynamicsTrade.Controllers
             TBL_INVOICES tBL_INVOICES = await db.TBL_INVOICES.FindAsync(id);
             db.TBL_INVOICES.Remove(tBL_INVOICES);
             await db.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
+
+        public async Task<ActionResult> SendTax(long? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            TBL_INVOICES tBL_INVOICES = await db.TBL_INVOICES.FindAsync(id);
+            if (tBL_INVOICES == null)
+            {
+                return HttpNotFound();
+            }
+            return View(tBL_INVOICES);
+        }
+
+        // POST: Invoices/Delete/5
+        [HttpPost, ActionName("SendTax")]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> SendTaxConfirmed(long id)
+        {
+            TBL_INVOICES tBL_INVOICES = await db.TBL_INVOICES.Include(x=>x.TBL_SHIPMENT).Include(z=>z.TBL_CUSTOMER)
+                .Include(x=>x.TBL_ITEMS).Where(x=>x.ID==id).FirstOrDefaultAsync();
+            List<TBL_TempDocument> tBL_TempDocuments = new List<TBL_TempDocument>();
+            foreach(TBL_SHIPMENT tBL_SHIPMENT in tBL_INVOICES.TBL_SHIPMENT)
+            {
+                tBL_TempDocuments.Add(new TBL_TempDocument() {
+                dateTimeIssued = tBL_INVOICES.CreateDate.Value,
+                internalID = tBL_INVOICES.ID.ToString(),
+                issuer_id ="327781874" ,
+                itemCode = tBL_INVOICES.TBL_ITEMS.ItemCode,
+                quantity = tBL_SHIPMENT.Quantity,
+                receiver_id= tBL_INVOICES.TBL_CUSTOMER.TaxID
+                });
+            }
+            Taxdb.TBL_TempDocument.AddRange(tBL_TempDocuments);
+            await Taxdb.SaveChangesAsync();
+
+            //string messageToCallInPatient = "The doctor is ready to see you in 5 minutes. Please wait outside room " + roomName;
+            //string url = "http://google.com" ;
+            //HttpWebRequest webReq = (HttpWebRequest)WebRequest.Create(string.Format(url));
+            //webReq.Method = "GET";
+            //HttpWebResponse webResponse = (HttpWebResponse)webReq.GetResponse();
+
+            ////I don't use the response for anything right now. But I might log the response answer later on.   
+            //Stream answer = webResponse.GetResponseStream();
+            //StreamReader _recivedAnswer = new StreamReader(answer);
             return RedirectToAction("Index");
         }
 

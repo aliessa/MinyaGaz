@@ -82,7 +82,7 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Note" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="128" Nullable="false" />
           <Property Name="Quantity" Type="money" Nullable="false" />
           <Property Name="QAfter" Type="money" Nullable="false" />
           <Property Name="QBefore" Type="money" Nullable="false" />
@@ -155,6 +155,21 @@
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" />
           <Property Name="CreateDate" Type="datetime" Nullable="false" />
         </EntityType>
+        <EntityType Name="TBL_CUSTOMERTRANSACTION">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="ActionID" Type="bigint" Nullable="false" />
+          <Property Name="QBefore" Type="money" Nullable="false" />
+          <Property Name="Quantity" Type="money" Nullable="false" />
+          <Property Name="QAfter" Type="money" Nullable="false" />
+          <Property Name="Customer_ID" Type="bigint" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="User_ID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="ActionType" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="TBL_CUSTOMERTYPE">
           <Key>
             <PropertyRef Name="ID" />
@@ -188,6 +203,26 @@
           <Property Name="CreateDate" Type="datetime" Nullable="false" />
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" Nullable="false" />
         </EntityType>
+        <EntityType Name="TBL_EXPENSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+          <Property Name="Date" Type="date" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="50" />
+          <Property Name="Account_ID" Type="bigint" Nullable="false" />
+          <Property Name="ExpensesType_ID" Type="bigint" Nullable="false" />
+          <Property Name="User_ID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_EXPENSESTYPE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ExpensesType" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="TBL_EXTRAFEES">
           <Key>
             <PropertyRef Name="ID" />
@@ -197,6 +232,21 @@
           <Property Name="Amount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
           <Property Name="CustomerType_ID" Type="bigint" Nullable="false" />
           <Property Name="Item_ID" Type="bigint" Nullable="false" />
+          <Property Name="ExtraFeesType_ID" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_EXTRATOTAL">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+          <Property Name="Total" Type="money" Nullable="false" />
+          <Property Name="Invoice_ID" Type="bigint" Nullable="false" />
+          <Property Name="ExtraFees_ID" Type="bigint" Nullable="false" />
+          <Property Name="ExtraFeesType_ID" Type="bigint" Nullable="false" />
+          <Property Name="Customer_ID" Type="bigint" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="TBL_GazStore">
           <Key>
@@ -255,11 +305,12 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Quantity" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
           <Property Name="Total" Type="money" Nullable="false" />
           <Property Name="Customer_ID" Type="bigint" Nullable="false" />
           <Property Name="Item_ID" Type="bigint" Nullable="false" />
           <Property Name="Shipment_ID" Type="bigint" Nullable="false" />
+          <Property Name="Send" Type="bit" Nullable="false" />
           <Property Name="CreateDate" Type="datetime" />
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" />
         </EntityType>
@@ -290,7 +341,7 @@
           </Key>
           <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Amount" Type="money" Nullable="false" />
-          <Property Name="Date" Type="date" />
+          <Property Name="Date" Type="date" Nullable="false" />
           <Property Name="Note" Type="nvarchar" MaxLength="50" />
           <Property Name="Account_ID" Type="bigint" Nullable="false" />
           <Property Name="Customer_ID" Type="bigint" Nullable="false" />
@@ -645,6 +696,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TBL_CUSTOMERTRANSACTION_AspNetUsers">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
+          <End Role="TBL_CUSTOMERTRANSACTION" Type="Self.TBL_CUSTOMERTRANSACTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMERTRANSACTION">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER">
+          <End Role="TBL_CUSTOMER" Type="Self.TBL_CUSTOMER" Multiplicity="1" />
+          <End Role="TBL_CUSTOMERTRANSACTION" Type="Self.TBL_CUSTOMERTRANSACTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMERTRANSACTION">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TBL_CUSTOMERTYPE_AspNetUsers">
           <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="0..1" />
           <End Role="TBL_CUSTOMERTYPE" Type="Self.TBL_CUSTOMERTYPE" Multiplicity="*" />
@@ -717,6 +792,42 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TBL_EXPENSES_AspNetUsers1">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
+          <End Role="TBL_EXPENSES" Type="Self.TBL_EXPENSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_EXPENSES">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXPENSES_TBL_ACCOUNTS1">
+          <End Role="TBL_ACCOUNTS" Type="Self.TBL_ACCOUNTS" Multiplicity="1" />
+          <End Role="TBL_EXPENSES" Type="Self.TBL_EXPENSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ACCOUNTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXPENSES">
+              <PropertyRef Name="Account_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXPENSES_TBL_EXPENSESTYPE">
+          <End Role="TBL_EXPENSESTYPE" Type="Self.TBL_EXPENSESTYPE" Multiplicity="1" />
+          <End Role="TBL_EXPENSES" Type="Self.TBL_EXPENSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_EXPENSESTYPE">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXPENSES">
+              <PropertyRef Name="ExpensesType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE">
           <End Role="TBL_CUSTOMERTYPE" Type="Self.TBL_CUSTOMERTYPE" Multiplicity="1" />
           <End Role="TBL_EXTRAFEES" Type="Self.TBL_EXTRAFEES" Multiplicity="*" />
@@ -738,6 +849,42 @@
             </Principal>
             <Dependent Role="TBL_EXTRAFEES">
               <PropertyRef Name="Item_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXTRATOTAL_TBL_CUSTOMER">
+          <End Role="TBL_CUSTOMER" Type="Self.TBL_CUSTOMER" Multiplicity="1" />
+          <End Role="TBL_EXTRATOTAL" Type="Self.TBL_EXTRATOTAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXTRATOTAL">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXTRATOTAL_TBL_EXTRAFEES">
+          <End Role="TBL_EXTRAFEES" Type="Self.TBL_EXTRAFEES" Multiplicity="1" />
+          <End Role="TBL_EXTRATOTAL" Type="Self.TBL_EXTRATOTAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_EXTRAFEES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXTRATOTAL">
+              <PropertyRef Name="ExtraFees_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXTRATOTAL_TBL_INVOICES">
+          <End Role="TBL_INVOICES" Type="Self.TBL_INVOICES" Multiplicity="1" />
+          <End Role="TBL_EXTRATOTAL" Type="Self.TBL_EXTRATOTAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_INVOICES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXTRATOTAL">
+              <PropertyRef Name="Invoice_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1007,10 +1154,14 @@
           <EntitySet Name="TBL_CUSTOMER" EntityType="Self.TBL_CUSTOMER" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_CUSTOMERCLOSING" EntityType="Self.TBL_CUSTOMERCLOSING" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_CUSTOMERSHARE" EntityType="Self.TBL_CUSTOMERSHARE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_CUSTOMERTRANSACTION" EntityType="Self.TBL_CUSTOMERTRANSACTION" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_CUSTOMERTYPE" EntityType="Self.TBL_CUSTOMERTYPE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_DAMAGE" EntityType="Self.TBL_DAMAGE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_DAMAGETYPE" EntityType="Self.TBL_DAMAGETYPE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_EXPENSES" EntityType="Self.TBL_EXPENSES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_EXPENSESTYPE" EntityType="Self.TBL_EXPENSESTYPE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_EXTRAFEES" EntityType="Self.TBL_EXTRAFEES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_EXTRATOTAL" EntityType="Self.TBL_EXTRATOTAL" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_GazStore" EntityType="Self.TBL_GazStore" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_INCOMINGGAS" EntityType="Self.TBL_INCOMINGGAS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_INVOICES" EntityType="Self.TBL_INVOICES" Schema="dbo" store:Type="Tables" />
@@ -1102,6 +1253,14 @@
             <End Role="TBL_TRADEORDER" EntitySet="TBL_TRADEORDER" />
             <End Role="TBL_CUSTOMERSHARE" EntitySet="TBL_CUSTOMERSHARE" />
           </AssociationSet>
+          <AssociationSet Name="FK_TBL_CUSTOMERTRANSACTION_AspNetUsers" Association="Self.FK_TBL_CUSTOMERTRANSACTION_AspNetUsers">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="TBL_CUSTOMERTRANSACTION" EntitySet="TBL_CUSTOMERTRANSACTION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER" Association="Self.FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_CUSTOMERTRANSACTION" EntitySet="TBL_CUSTOMERTRANSACTION" />
+          </AssociationSet>
           <AssociationSet Name="FK_TBL_CUSTOMERTYPE_AspNetUsers" Association="Self.FK_TBL_CUSTOMERTYPE_AspNetUsers">
             <End Role="AspNetUsers" EntitySet="AspNetUsers" />
             <End Role="TBL_CUSTOMERTYPE" EntitySet="TBL_CUSTOMERTYPE" />
@@ -1126,6 +1285,18 @@
             <End Role="AspNetUsers" EntitySet="AspNetUsers" />
             <End Role="TBL_DAMAGETYPE" EntitySet="TBL_DAMAGETYPE" />
           </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXPENSES_AspNetUsers1" Association="Self.FK_TBL_EXPENSES_AspNetUsers1">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="TBL_EXPENSES" EntitySet="TBL_EXPENSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXPENSES_TBL_ACCOUNTS1" Association="Self.FK_TBL_EXPENSES_TBL_ACCOUNTS1">
+            <End Role="TBL_ACCOUNTS" EntitySet="TBL_ACCOUNTS" />
+            <End Role="TBL_EXPENSES" EntitySet="TBL_EXPENSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXPENSES_TBL_EXPENSESTYPE" Association="Self.FK_TBL_EXPENSES_TBL_EXPENSESTYPE">
+            <End Role="TBL_EXPENSESTYPE" EntitySet="TBL_EXPENSESTYPE" />
+            <End Role="TBL_EXPENSES" EntitySet="TBL_EXPENSES" />
+          </AssociationSet>
           <AssociationSet Name="FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE" Association="Self.FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE">
             <End Role="TBL_CUSTOMERTYPE" EntitySet="TBL_CUSTOMERTYPE" />
             <End Role="TBL_EXTRAFEES" EntitySet="TBL_EXTRAFEES" />
@@ -1133,6 +1304,18 @@
           <AssociationSet Name="FK_TBL_EXTRAFEES_TBL_ITEMS" Association="Self.FK_TBL_EXTRAFEES_TBL_ITEMS">
             <End Role="TBL_ITEMS" EntitySet="TBL_ITEMS" />
             <End Role="TBL_EXTRAFEES" EntitySet="TBL_EXTRAFEES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXTRATOTAL_TBL_CUSTOMER" Association="Self.FK_TBL_EXTRATOTAL_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_EXTRATOTAL" EntitySet="TBL_EXTRATOTAL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXTRATOTAL_TBL_EXTRAFEES" Association="Self.FK_TBL_EXTRATOTAL_TBL_EXTRAFEES">
+            <End Role="TBL_EXTRAFEES" EntitySet="TBL_EXTRAFEES" />
+            <End Role="TBL_EXTRATOTAL" EntitySet="TBL_EXTRATOTAL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXTRATOTAL_TBL_INVOICES" Association="Self.FK_TBL_EXTRATOTAL_TBL_INVOICES">
+            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
+            <End Role="TBL_EXTRATOTAL" EntitySet="TBL_EXTRATOTAL" />
           </AssociationSet>
           <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureX" Association="Self.FK_TBL_GazStore_TBL_TemperatureX">
             <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
@@ -1282,8 +1465,8 @@
           <Property Name="CreateDate" Type="DateTime" Precision="3" />
           <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTYPE_AspNetUsers" FromRole="TBL_CUSTOMERTYPE" ToRole="AspNetUser" />
-          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" FromRole="TBL_CUSTOMERTYPE" ToRole="TBL_CUSTOMER" />
           <NavigationProperty Name="TBL_EXTRAFEES" Relationship="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE" FromRole="TBL_CUSTOMERTYPE" ToRole="TBL_EXTRAFEES" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" FromRole="TBL_CUSTOMERTYPE" ToRole="TBL_CUSTOMER" />
         </EntityType>
         <EntityType Name="TBL_ITEMS">
           <Key>
@@ -1297,8 +1480,8 @@
           <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_ITEMS_AspNetUsers" FromRole="TBL_ITEMS" ToRole="AspNetUser" />
           <NavigationProperty Name="TBL_EXTRAFEES" Relationship="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_ITEMS" FromRole="TBL_ITEMS" ToRole="TBL_EXTRAFEES" />
-          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS" FromRole="TBL_ITEMS" ToRole="TBL_INVOICES" />
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_ITEMS" FromRole="TBL_ITEMS" ToRole="TBL_SHIPMENT" />
+          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS" FromRole="TBL_ITEMS" ToRole="TBL_INVOICES" />
         </EntityType>
         <EntityType Name="TBL_LOGINLOGS">
           <Key>
@@ -1421,23 +1604,6 @@
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
             <End Role="TBL_CUSTOMERSHARE" EntitySet="TBL_CUSTOMERSHARE" />
           </AssociationSet>
-          <EntitySet Name="TBL_CUSTOMER" EntityType="DynamicsTradeModel.TBL_CUSTOMER" />
-          <AssociationSet Name="FK_TBL_CUSTOMER_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers">
-            <End Role="AspNetUser" EntitySet="AspNetUsers" />
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" Association="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE">
-            <End Role="TBL_CUSTOMERTYPE" EntitySet="TBL_CUSTOMERTYPE" />
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER">
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
-            <End Role="TBL_CUSTOMERSHARE" EntitySet="TBL_CUSTOMERSHARE" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_DAMAGE_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER">
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
-            <End Role="TBL_DAMAGE" EntitySet="TBL_DAMAGE" />
-          </AssociationSet>
           <EntitySet Name="TBL_INCOMINGGAS" EntityType="DynamicsTradeModel.TBL_INCOMINGGAS" />
           <AssociationSet Name="FK_TBL_INCOMINGGAS_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_AspNetUsers">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
@@ -1478,10 +1644,6 @@
             <End Role="TBL_ACCOUNTS" EntitySet="TBL_ACCOUNTS" />
             <End Role="TBL_PAYMENT" EntitySet="TBL_PAYMENT" />
           </AssociationSet>
-          <AssociationSet Name="FK_TBL_PAYMENT_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER">
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
-            <End Role="TBL_PAYMENT" EntitySet="TBL_PAYMENT" />
-          </AssociationSet>
           <EntitySet Name="TBL_ACCOUNTSTRANSACTION" EntityType="DynamicsTradeModel.TBL_ACCOUNTSTRANSACTION" />
           <EntitySet Name="TBL_EXTRAFEES" EntityType="DynamicsTradeModel.TBL_EXTRAFEES" />
           <AssociationSet Name="FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers">
@@ -1490,10 +1652,6 @@
           </AssociationSet>
           <AssociationSet Name="FK_TBL_ACCOUNTSTRANSACTION_TBL_ACCOUNTS" Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_ACCOUNTS">
             <End Role="TBL_ACCOUNTS" EntitySet="TBL_ACCOUNTS" />
-            <End Role="TBL_ACCOUNTSTRANSACTION" EntitySet="TBL_ACCOUNTSTRANSACTION" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER">
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
             <End Role="TBL_ACCOUNTSTRANSACTION" EntitySet="TBL_ACCOUNTSTRANSACTION" />
           </AssociationSet>
           <AssociationSet Name="FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE" Association="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE">
@@ -1518,35 +1676,14 @@
             <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
             <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
           </AssociationSet>
-          <EntitySet Name="TBL_INVOICES" EntityType="DynamicsTradeModel.TBL_INVOICES" />
           <EntitySet Name="TBL_SHIPMENT" EntityType="DynamicsTradeModel.TBL_SHIPMENT" />
-          <AssociationSet Name="FK_TBL_INVOICES_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers">
-            <End Role="AspNetUser" EntitySet="AspNetUsers" />
-            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
-          </AssociationSet>
           <AssociationSet Name="FK_TBL_SHIPMENT_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
-            <End Role="TBL_SHIPMENT" EntitySet="TBL_SHIPMENT" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_INVOICES_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER">
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
-            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_SHIPMENT_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER">
-            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
             <End Role="TBL_SHIPMENT" EntitySet="TBL_SHIPMENT" />
           </AssociationSet>
           <AssociationSet Name="FK_TBL_DAMAGE_TBL_SHIPMENT" Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_SHIPMENT">
             <End Role="TBL_SHIPMENT" EntitySet="TBL_SHIPMENT" />
             <End Role="TBL_DAMAGE" EntitySet="TBL_DAMAGE" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_INVOICES_TBL_ITEMS" Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS">
-            <End Role="TBL_ITEMS" EntitySet="TBL_ITEMS" />
-            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_SHIPMENT_TBL_INVOICES" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES">
-            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
-            <End Role="TBL_SHIPMENT" EntitySet="TBL_SHIPMENT" />
           </AssociationSet>
           <AssociationSet Name="FK_TBL_SHIPMENT_TBL_ITEMS" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_ITEMS">
             <End Role="TBL_ITEMS" EntitySet="TBL_ITEMS" />
@@ -1566,9 +1703,91 @@
             <End Role="TBL_CLOSING" EntitySet="TBL_CLOSING" />
             <End Role="TBL_CUSTOMERCLOSING" EntitySet="TBL_CUSTOMERCLOSING" />
           </AssociationSet>
+          <EntitySet Name="TBL_EXTRATOTAL" EntityType="DynamicsTradeModel.TBL_EXTRATOTAL" />
+          <AssociationSet Name="FK_TBL_EXTRATOTAL_TBL_EXTRAFEES" Association="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_EXTRAFEES">
+            <End Role="TBL_EXTRAFEES" EntitySet="TBL_EXTRAFEES" />
+            <End Role="TBL_EXTRATOTAL" EntitySet="TBL_EXTRATOTAL" />
+          </AssociationSet>
+          <EntitySet Name="TBL_INVOICES" EntityType="DynamicsTradeModel.TBL_INVOICES" />
+          <AssociationSet Name="FK_TBL_INVOICES_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXTRATOTAL_TBL_INVOICES" Association="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_INVOICES">
+            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
+            <End Role="TBL_EXTRATOTAL" EntitySet="TBL_EXTRATOTAL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_INVOICES_TBL_ITEMS" Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS">
+            <End Role="TBL_ITEMS" EntitySet="TBL_ITEMS" />
+            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_SHIPMENT_TBL_INVOICES" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES">
+            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
+            <End Role="TBL_SHIPMENT" EntitySet="TBL_SHIPMENT" />
+          </AssociationSet>
+          <EntitySet Name="TBL_EXPENSESTYPE" EntityType="DynamicsTradeModel.TBL_EXPENSESTYPE" />
+          <EntitySet Name="TBL_CUSTOMER" EntityType="DynamicsTradeModel.TBL_CUSTOMER" />
+          <AssociationSet Name="FK_TBL_CUSTOMER_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_ACCOUNTSTRANSACTION" EntitySet="TBL_ACCOUNTSTRANSACTION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" Association="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE">
+            <End Role="TBL_CUSTOMERTYPE" EntitySet="TBL_CUSTOMERTYPE" />
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+          </AssociationSet>
           <AssociationSet Name="FK_TBL_CUSTOMERCLOSING_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_CUSTOMERCLOSING_TBL_CUSTOMER">
             <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
             <End Role="TBL_CUSTOMERCLOSING" EntitySet="TBL_CUSTOMERCLOSING" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_CUSTOMERSHARE" EntitySet="TBL_CUSTOMERSHARE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_DAMAGE_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_DAMAGE" EntitySet="TBL_DAMAGE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXTRATOTAL_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_EXTRATOTAL" EntitySet="TBL_EXTRATOTAL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_INVOICES_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_INVOICES" EntitySet="TBL_INVOICES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_PAYMENT_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_PAYMENT" EntitySet="TBL_PAYMENT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_SHIPMENT_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_SHIPMENT" EntitySet="TBL_SHIPMENT" />
+          </AssociationSet>
+          <EntitySet Name="TBL_EXPENSES" EntityType="DynamicsTradeModel.TBL_EXPENSES" />
+          <AssociationSet Name="FK_TBL_EXPENSES_AspNetUsers1" Association="DynamicsTradeModel.FK_TBL_EXPENSES_AspNetUsers1">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="TBL_EXPENSES" EntitySet="TBL_EXPENSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXPENSES_TBL_ACCOUNTS1" Association="DynamicsTradeModel.FK_TBL_EXPENSES_TBL_ACCOUNTS1">
+            <End Role="TBL_ACCOUNTS" EntitySet="TBL_ACCOUNTS" />
+            <End Role="TBL_EXPENSES" EntitySet="TBL_EXPENSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_EXPENSES_TBL_EXPENSESTYPE" Association="DynamicsTradeModel.FK_TBL_EXPENSES_TBL_EXPENSESTYPE">
+            <End Role="TBL_EXPENSESTYPE" EntitySet="TBL_EXPENSESTYPE" />
+            <End Role="TBL_EXPENSES" EntitySet="TBL_EXPENSES" />
+          </AssociationSet>
+          <EntitySet Name="TBL_CUSTOMERTRANSACTION" EntityType="DynamicsTradeModel.TBL_CUSTOMERTRANSACTION" />
+          <AssociationSet Name="FK_TBL_CUSTOMERTRANSACTION_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_AspNetUsers">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="TBL_CUSTOMERTRANSACTION" EntitySet="TBL_CUSTOMERTRANSACTION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER" Association="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER">
+            <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
+            <End Role="TBL_CUSTOMERTRANSACTION" EntitySet="TBL_CUSTOMERTRANSACTION" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AspNetUser">
@@ -1598,16 +1817,18 @@
           <NavigationProperty Name="TBL_DAMAGETYPE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGETYPE_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_DAMAGETYPE" />
           <NavigationProperty Name="TBL_DAMAGE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_DAMAGE" />
           <NavigationProperty Name="TBL_CUSTOMERSHARE" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMERSHARE" />
-          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMER" />
           <NavigationProperty Name="TBL_INCOMINGGAS" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_INCOMINGGAS" />
           <NavigationProperty Name="TBL_WS" Relationship="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_WS" />
           <NavigationProperty Name="TBL_TRADEORDER" Relationship="DynamicsTradeModel.FK_TBL_TRADEORDER_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_TRADEORDER" />
           <NavigationProperty Name="TBL_PAYMENT" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_PAYMENT" />
           <NavigationProperty Name="TBL_ACCOUNTSTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_ACCOUNTSTRANSACTION" />
-          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_INVOICES" />
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_SHIPMENT" />
           <NavigationProperty Name="TBL_CLOSING" Relationship="DynamicsTradeModel.FK_TBL_CLOSING_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CLOSING" />
           <NavigationProperty Name="TBL_CUSTOMERCLOSING" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERCLOSING_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMERCLOSING" />
+          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_INVOICES" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMER" />
+          <NavigationProperty Name="TBL_EXPENSES" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_AspNetUsers1" FromRole="AspNetUser" ToRole="TBL_EXPENSES" />
+          <NavigationProperty Name="TBL_CUSTOMERTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMERTRANSACTION" />
         </EntityType>
         <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
@@ -1720,6 +1941,7 @@
           <NavigationProperty Name="TBL_ACCOUNTTYPE" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTS_TBL_ACCOUNTTYPE" FromRole="TBL_ACCOUNTS" ToRole="TBL_ACCOUNTTYPE" />
           <NavigationProperty Name="TBL_PAYMENT" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_ACCOUNTS" FromRole="TBL_ACCOUNTS" ToRole="TBL_PAYMENT" />
           <NavigationProperty Name="TBL_ACCOUNTSTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_ACCOUNTS" FromRole="TBL_ACCOUNTS" ToRole="TBL_ACCOUNTSTRANSACTION" />
+          <NavigationProperty Name="TBL_EXPENSES" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_TBL_ACCOUNTS1" FromRole="TBL_ACCOUNTS" ToRole="TBL_EXPENSES" />
         </EntityType>
         <Association Name="FK_TBL_ACCOUNTS_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
@@ -1784,8 +2006,8 @@
           <Property Name="User_ID" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_AspNetUsers" FromRole="TBL_DAMAGE" ToRole="AspNetUser" />
           <NavigationProperty Name="TBL_DAMAGETYPE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_DAMAGETYPE" FromRole="TBL_DAMAGE" ToRole="TBL_DAMAGETYPE" />
-          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER" FromRole="TBL_DAMAGE" ToRole="TBL_CUSTOMER" />
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_SHIPMENT" FromRole="TBL_DAMAGE" ToRole="TBL_SHIPMENT" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER" FromRole="TBL_DAMAGE" ToRole="TBL_CUSTOMER" />
         </EntityType>
         <Association Name="FK_TBL_DAMAGE_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
@@ -1824,8 +2046,8 @@
           <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_AspNetUsers" FromRole="TBL_CUSTOMERSHARE" ToRole="AspNetUser" />
-          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" FromRole="TBL_CUSTOMERSHARE" ToRole="TBL_CUSTOMER" />
           <NavigationProperty Name="TBL_TRADEORDER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_TRADEORDER" FromRole="TBL_CUSTOMERSHARE" ToRole="TBL_TRADEORDER" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" FromRole="TBL_CUSTOMERSHARE" ToRole="TBL_CUSTOMER" />
         </EntityType>
         <Association Name="FK_TBL_CUSTOMERSHARE_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
@@ -1836,83 +2058,6 @@
             </Principal>
             <Dependent Role="TBL_CUSTOMERSHARE">
               <PropertyRef Name="User_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="TBL_CUSTOMER">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Customer" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Balance" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
-          <Property Name="StockS" Type="Int32" Nullable="false" />
-          <Property Name="StockL" Type="Int32" Nullable="false" />
-          <Property Name="Type_ID" Type="Int64" Nullable="false" />
-          <Property Name="CreateDate" Type="DateTime" Precision="3" />
-          <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
-          <Property Name="CreditMode" Type="Boolean" Nullable="false" />
-          <Property Name="Deleted" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers" FromRole="TBL_CUSTOMER" ToRole="AspNetUser" />
-          <NavigationProperty Name="TBL_CUSTOMERTYPE" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERTYPE" />
-          <NavigationProperty Name="TBL_CUSTOMERSHARE" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERSHARE" />
-          <NavigationProperty Name="TBL_DAMAGE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_DAMAGE" />
-          <Property Name="TaxID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
-          <Property Name="country" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="governate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="regionCity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="street" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="TBL_PAYMENT" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_PAYMENT" />
-          <NavigationProperty Name="TBL_ACCOUNTSTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_ACCOUNTSTRANSACTION" />
-          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_INVOICES" />
-          <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_SHIPMENT" />
-          <NavigationProperty Name="TBL_CUSTOMERCLOSING" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERCLOSING_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERCLOSING" />
-        </EntityType>
-        <Association Name="FK_TBL_CUSTOMER_AspNetUsers">
-          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AspNetUser">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="TBL_CUSTOMER">
-              <PropertyRef Name="User_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMERTYPE" Role="TBL_CUSTOMERTYPE" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMERTYPE">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_CUSTOMER">
-              <PropertyRef Name="Type_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_CUSTOMERSHARE" Role="TBL_CUSTOMERSHARE" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_CUSTOMERSHARE">
-              <PropertyRef Name="Customer_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_DAMAGE_TBL_CUSTOMER">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_DAMAGE" Role="TBL_DAMAGE" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_DAMAGE">
-              <PropertyRef Name="Customer_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2070,8 +2215,8 @@
           <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_AspNetUsers" FromRole="TBL_PAYMENT" ToRole="AspNetUser" />
           <NavigationProperty Name="TBL_ACCOUNTS" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_ACCOUNTS" FromRole="TBL_PAYMENT" ToRole="TBL_ACCOUNTS" />
+          <Property Name="Date" Type="DateTime" Precision="0" Nullable="false" />
           <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER" FromRole="TBL_PAYMENT" ToRole="TBL_CUSTOMER" />
-          <Property Name="Date" Type="DateTime" Precision="0" />
         </EntityType>
         <Association Name="FK_TBL_PAYMENT_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
@@ -2097,24 +2242,12 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TBL_PAYMENT_TBL_CUSTOMER">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_PAYMENT" Role="TBL_PAYMENT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_PAYMENT">
-              <PropertyRef Name="Customer_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="TBL_ACCOUNTSTRANSACTION">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Note" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Note" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
           <Property Name="QAfter" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
           <Property Name="QBefore" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
@@ -2137,6 +2270,8 @@
           <Property Name="Item_ID" Type="Int64" Nullable="false" />
           <NavigationProperty Name="TBL_CUSTOMERTYPE" Relationship="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE" FromRole="TBL_EXTRAFEES" ToRole="TBL_CUSTOMERTYPE" />
           <NavigationProperty Name="TBL_ITEMS" Relationship="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_ITEMS" FromRole="TBL_EXTRAFEES" ToRole="TBL_ITEMS" />
+          <Property Name="ExtraFeesType_ID" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="TBL_EXTRATOTAL" Relationship="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_EXTRAFEES" FromRole="TBL_EXTRAFEES" ToRole="TBL_EXTRATOTAL" />
         </EntityType>
         <Association Name="FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
@@ -2159,18 +2294,6 @@
             </Principal>
             <Dependent Role="TBL_ACCOUNTSTRANSACTION">
               <PropertyRef Name="Account_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="0..1" />
-          <End Type="DynamicsTradeModel.TBL_ACCOUNTSTRANSACTION" Role="TBL_ACCOUNTSTRANSACTION" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_ACCOUNTSTRANSACTION">
-              <PropertyRef Name="Coustomer_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2281,23 +2404,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="TBL_INVOICES">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Quantity" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Total" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
-          <Property Name="Customer_ID" Type="Int64" Nullable="false" />
-          <Property Name="Item_ID" Type="Int64" Nullable="false" />
-          <Property Name="Shipment_ID" Type="Int64" Nullable="false" />
-          <Property Name="CreateDate" Type="DateTime" Precision="3" />
-          <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers" FromRole="TBL_INVOICES" ToRole="AspNetUser" />
-          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER" FromRole="TBL_INVOICES" ToRole="TBL_CUSTOMER" />
-          <NavigationProperty Name="TBL_ITEMS" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS" FromRole="TBL_INVOICES" ToRole="TBL_ITEMS" />
-          <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES" FromRole="TBL_INVOICES" ToRole="TBL_SHIPMENT" />
-        </EntityType>
         <EntityType Name="TBL_SHIPMENT">
           <Key>
             <PropertyRef Name="ID" />
@@ -2318,23 +2424,11 @@
           <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="Invoice_ID" Type="Int64" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers" FromRole="TBL_SHIPMENT" ToRole="AspNetUser" />
-          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER" FromRole="TBL_SHIPMENT" ToRole="TBL_CUSTOMER" />
           <NavigationProperty Name="TBL_DAMAGE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_SHIPMENT" FromRole="TBL_SHIPMENT" ToRole="TBL_DAMAGE" />
-          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES" FromRole="TBL_SHIPMENT" ToRole="TBL_INVOICES" />
           <NavigationProperty Name="TBL_ITEMS" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_ITEMS" FromRole="TBL_SHIPMENT" ToRole="TBL_ITEMS" />
+          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES" FromRole="TBL_SHIPMENT" ToRole="TBL_INVOICES" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER" FromRole="TBL_SHIPMENT" ToRole="TBL_CUSTOMER" />
         </EntityType>
-        <Association Name="FK_TBL_INVOICES_AspNetUsers">
-          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
-          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AspNetUser">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="TBL_INVOICES">
-              <PropertyRef Name="User_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TBL_SHIPMENT_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
           <End Type="DynamicsTradeModel.TBL_SHIPMENT" Role="TBL_SHIPMENT" Multiplicity="*" />
@@ -2347,30 +2441,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TBL_INVOICES_TBL_CUSTOMER">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_INVOICES">
-              <PropertyRef Name="Customer_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_SHIPMENT_TBL_CUSTOMER">
-          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_SHIPMENT" Role="TBL_SHIPMENT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_CUSTOMER">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_SHIPMENT">
-              <PropertyRef Name="Customer_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TBL_DAMAGE_TBL_SHIPMENT">
           <End Type="DynamicsTradeModel.TBL_SHIPMENT" Role="TBL_SHIPMENT" Multiplicity="1" />
           <End Type="DynamicsTradeModel.TBL_DAMAGE" Role="TBL_DAMAGE" Multiplicity="*" />
@@ -2380,30 +2450,6 @@
             </Principal>
             <Dependent Role="TBL_DAMAGE">
               <PropertyRef Name="Shipment_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_INVOICES_TBL_ITEMS">
-          <End Type="DynamicsTradeModel.TBL_ITEMS" Role="TBL_ITEMS" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_ITEMS">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_INVOICES">
-              <PropertyRef Name="Item_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_SHIPMENT_TBL_INVOICES">
-          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="0..1" />
-          <End Type="DynamicsTradeModel.TBL_SHIPMENT" Role="TBL_SHIPMENT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_INVOICES">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_SHIPMENT">
-              <PropertyRef Name="Invoice_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2482,6 +2528,177 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="TBL_EXTRATOTAL">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Total" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Invoice_ID" Type="Int64" Nullable="false" />
+          <Property Name="ExtraFees_ID" Type="Int64" Nullable="false" />
+          <Property Name="ExtraFeesType_ID" Type="Int64" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="TBL_EXTRAFEES" Relationship="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_EXTRAFEES" FromRole="TBL_EXTRATOTAL" ToRole="TBL_EXTRAFEES" />
+          <Property Name="Customer_ID" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_INVOICES" FromRole="TBL_EXTRATOTAL" ToRole="TBL_INVOICES" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_CUSTOMER" FromRole="TBL_EXTRATOTAL" ToRole="TBL_CUSTOMER" />
+        </EntityType>
+        <Association Name="FK_TBL_EXTRATOTAL_TBL_EXTRAFEES">
+          <End Type="DynamicsTradeModel.TBL_EXTRAFEES" Role="TBL_EXTRAFEES" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_EXTRATOTAL" Role="TBL_EXTRATOTAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_EXTRAFEES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXTRATOTAL">
+              <PropertyRef Name="ExtraFees_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBL_INVOICES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="Total" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Customer_ID" Type="Int64" Nullable="false" />
+          <Property Name="Item_ID" Type="Int64" Nullable="false" />
+          <Property Name="Shipment_ID" Type="Int64" Nullable="false" />
+          <Property Name="Send" Type="Boolean" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_AspNetUsers" FromRole="TBL_INVOICES" ToRole="AspNetUser" />
+          <NavigationProperty Name="TBL_EXTRATOTAL" Relationship="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_INVOICES" FromRole="TBL_INVOICES" ToRole="TBL_EXTRATOTAL" />
+          <NavigationProperty Name="TBL_ITEMS" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS" FromRole="TBL_INVOICES" ToRole="TBL_ITEMS" />
+          <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES" FromRole="TBL_INVOICES" ToRole="TBL_SHIPMENT" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER" FromRole="TBL_INVOICES" ToRole="TBL_CUSTOMER" />
+        </EntityType>
+        <Association Name="FK_TBL_INVOICES_AspNetUsers">
+          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
+          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_INVOICES">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXTRATOTAL_TBL_INVOICES">
+          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_EXTRATOTAL" Role="TBL_EXTRATOTAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_INVOICES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXTRATOTAL">
+              <PropertyRef Name="Invoice_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_INVOICES_TBL_ITEMS">
+          <End Type="DynamicsTradeModel.TBL_ITEMS" Role="TBL_ITEMS" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ITEMS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_INVOICES">
+              <PropertyRef Name="Item_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_SHIPMENT_TBL_INVOICES">
+          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="0..1" />
+          <End Type="DynamicsTradeModel.TBL_SHIPMENT" Role="TBL_SHIPMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_INVOICES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_SHIPMENT">
+              <PropertyRef Name="Invoice_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBL_EXPENSESTYPE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ExpensesType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBL_EXPENSES" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_TBL_EXPENSESTYPE" FromRole="TBL_EXPENSESTYPE" ToRole="TBL_EXPENSES" />
+        </EntityType>
+        <EntityType Name="TBL_CUSTOMER">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Customer" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TaxID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Balance" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="StockS" Type="Int32" Nullable="false" />
+          <Property Name="StockL" Type="Int32" Nullable="false" />
+          <Property Name="Type_ID" Type="Int64" Nullable="false" />
+          <Property Name="country" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="governate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="regionCity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="street" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreditMode" Type="Boolean" Nullable="false" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_AspNetUsers" FromRole="TBL_CUSTOMER" ToRole="AspNetUser" />
+          <NavigationProperty Name="TBL_ACCOUNTSTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_ACCOUNTSTRANSACTION" />
+          <NavigationProperty Name="TBL_CUSTOMERTYPE" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERTYPE" />
+          <NavigationProperty Name="TBL_CUSTOMERCLOSING" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERCLOSING_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERCLOSING" />
+          <NavigationProperty Name="TBL_CUSTOMERSHARE" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERSHARE" />
+          <NavigationProperty Name="TBL_DAMAGE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_DAMAGE" />
+          <NavigationProperty Name="TBL_EXTRATOTAL" Relationship="DynamicsTradeModel.FK_TBL_EXTRATOTAL_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_EXTRATOTAL" />
+          <NavigationProperty Name="TBL_INVOICES" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_INVOICES" />
+          <NavigationProperty Name="TBL_PAYMENT" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_PAYMENT" />
+          <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_SHIPMENT" />
+          <NavigationProperty Name="TBL_CUSTOMERTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERTRANSACTION" />
+        </EntityType>
+        <Association Name="FK_TBL_CUSTOMER_AspNetUsers">
+          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMER">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="0..1" />
+          <End Type="DynamicsTradeModel.TBL_ACCOUNTSTRANSACTION" Role="TBL_ACCOUNTSTRANSACTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ACCOUNTSTRANSACTION">
+              <PropertyRef Name="Coustomer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_CUSTOMER_TBL_CUSTOMERTYPE">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMERTYPE" Role="TBL_CUSTOMERTYPE" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMERTYPE">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMER">
+              <PropertyRef Name="Type_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TBL_CUSTOMERCLOSING_TBL_CUSTOMER">
           <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
           <End Type="DynamicsTradeModel.TBL_CUSTOMERCLOSING" Role="TBL_CUSTOMERCLOSING" Multiplicity="*" />
@@ -2490,6 +2707,171 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="TBL_CUSTOMERCLOSING">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_CUSTOMERSHARE_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_CUSTOMERSHARE" Role="TBL_CUSTOMERSHARE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMERSHARE">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_DAMAGE_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_DAMAGE" Role="TBL_DAMAGE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_DAMAGE">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXTRATOTAL_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_EXTRATOTAL" Role="TBL_EXTRATOTAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXTRATOTAL">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_INVOICES_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_INVOICES" Role="TBL_INVOICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_INVOICES">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_PAYMENT_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_PAYMENT" Role="TBL_PAYMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_PAYMENT">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_SHIPMENT_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_SHIPMENT" Role="TBL_SHIPMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_SHIPMENT">
+              <PropertyRef Name="Customer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBL_EXPENSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Note" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Account_ID" Type="Int64" Nullable="false" />
+          <Property Name="ExpensesType_ID" Type="Int64" Nullable="false" />
+          <Property Name="User_ID" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_AspNetUsers1" FromRole="TBL_EXPENSES" ToRole="AspNetUser" />
+          <NavigationProperty Name="TBL_ACCOUNTS" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_TBL_ACCOUNTS1" FromRole="TBL_EXPENSES" ToRole="TBL_ACCOUNTS" />
+          <NavigationProperty Name="TBL_EXPENSESTYPE" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_TBL_EXPENSESTYPE" FromRole="TBL_EXPENSES" ToRole="TBL_EXPENSESTYPE" />
+        </EntityType>
+        <Association Name="FK_TBL_EXPENSES_AspNetUsers1">
+          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_EXPENSES" Role="TBL_EXPENSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_EXPENSES">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXPENSES_TBL_ACCOUNTS1">
+          <End Type="DynamicsTradeModel.TBL_ACCOUNTS" Role="TBL_ACCOUNTS" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_EXPENSES" Role="TBL_EXPENSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ACCOUNTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXPENSES">
+              <PropertyRef Name="Account_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_EXPENSES_TBL_EXPENSESTYPE">
+          <End Type="DynamicsTradeModel.TBL_EXPENSESTYPE" Role="TBL_EXPENSESTYPE" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_EXPENSES" Role="TBL_EXPENSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_EXPENSESTYPE">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_EXPENSES">
+              <PropertyRef Name="ExpensesType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBL_CUSTOMERTRANSACTION">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Note" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="ActionID" Type="Int64" Nullable="false" />
+          <Property Name="QBefore" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="QAfter" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Customer_ID" Type="Int64" Nullable="false" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="User_ID" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="ActionType" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_AspNetUsers" FromRole="TBL_CUSTOMERTRANSACTION" ToRole="AspNetUser" />
+          <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMERTRANSACTION" ToRole="TBL_CUSTOMER" />
+        </EntityType>
+        <Association Name="FK_TBL_CUSTOMERTRANSACTION_AspNetUsers">
+          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_CUSTOMERTRANSACTION" Role="TBL_CUSTOMERTRANSACTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMERTRANSACTION">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER">
+          <End Type="DynamicsTradeModel.TBL_CUSTOMER" Role="TBL_CUSTOMER" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_CUSTOMERTRANSACTION" Role="TBL_CUSTOMERTRANSACTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_CUSTOMER">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_CUSTOMERTRANSACTION">
               <PropertyRef Name="Customer_ID" />
             </Dependent>
           </ReferentialConstraint>
@@ -2716,27 +3098,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TBL_CUSTOMER">
-            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_CUSTOMER">
-              <MappingFragment StoreEntitySet="TBL_CUSTOMER">
-                <ScalarProperty Name="street" ColumnName="street" />
-                <ScalarProperty Name="regionCity" ColumnName="regionCity" />
-                <ScalarProperty Name="governate" ColumnName="governate" />
-                <ScalarProperty Name="country" ColumnName="country" />
-                <ScalarProperty Name="TaxID" ColumnName="TaxID" />
-                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
-                <ScalarProperty Name="CreditMode" ColumnName="CreditMode" />
-                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
-                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
-                <ScalarProperty Name="Type_ID" ColumnName="Type_ID" />
-                <ScalarProperty Name="StockL" ColumnName="StockL" />
-                <ScalarProperty Name="StockS" ColumnName="StockS" />
-                <ScalarProperty Name="Balance" ColumnName="Balance" />
-                <ScalarProperty Name="Customer" ColumnName="Customer" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TBL_INCOMINGGAS">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_INCOMINGGAS">
               <MappingFragment StoreEntitySet="TBL_INCOMINGGAS">
@@ -2821,6 +3182,7 @@
           <EntitySetMapping Name="TBL_EXTRAFEES">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_EXTRAFEES">
               <MappingFragment StoreEntitySet="TBL_EXTRAFEES">
+                <ScalarProperty Name="ExtraFeesType_ID" ColumnName="ExtraFeesType_ID" />
                 <ScalarProperty Name="Item_ID" ColumnName="Item_ID" />
                 <ScalarProperty Name="CustomerType_ID" ColumnName="CustomerType_ID" />
                 <ScalarProperty Name="Amount" ColumnName="Amount" />
@@ -2872,20 +3234,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TBL_INVOICES">
-            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_INVOICES">
-              <MappingFragment StoreEntitySet="TBL_INVOICES">
-                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
-                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
-                <ScalarProperty Name="Shipment_ID" ColumnName="Shipment_ID" />
-                <ScalarProperty Name="Item_ID" ColumnName="Item_ID" />
-                <ScalarProperty Name="Customer_ID" ColumnName="Customer_ID" />
-                <ScalarProperty Name="Total" ColumnName="Total" />
-                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TBL_SHIPMENT">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_SHIPMENT">
               <MappingFragment StoreEntitySet="TBL_SHIPMENT">
@@ -2927,6 +3275,95 @@
                 <ScalarProperty Name="ReminingL" ColumnName="ReminingL" />
                 <ScalarProperty Name="ReminingS" ColumnName="ReminingS" />
                 <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_EXTRATOTAL">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_EXTRATOTAL">
+              <MappingFragment StoreEntitySet="TBL_EXTRATOTAL">
+                <ScalarProperty Name="Customer_ID" ColumnName="Customer_ID" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ExtraFeesType_ID" ColumnName="ExtraFeesType_ID" />
+                <ScalarProperty Name="ExtraFees_ID" ColumnName="ExtraFees_ID" />
+                <ScalarProperty Name="Invoice_ID" ColumnName="Invoice_ID" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_INVOICES">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_INVOICES">
+              <MappingFragment StoreEntitySet="TBL_INVOICES">
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Send" ColumnName="Send" />
+                <ScalarProperty Name="Shipment_ID" ColumnName="Shipment_ID" />
+                <ScalarProperty Name="Item_ID" ColumnName="Item_ID" />
+                <ScalarProperty Name="Customer_ID" ColumnName="Customer_ID" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_EXPENSESTYPE">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_EXPENSESTYPE">
+              <MappingFragment StoreEntitySet="TBL_EXPENSESTYPE">
+                <ScalarProperty Name="ExpensesType" ColumnName="ExpensesType" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_CUSTOMER">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_CUSTOMER">
+              <MappingFragment StoreEntitySet="TBL_CUSTOMER">
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="CreditMode" ColumnName="CreditMode" />
+                <ScalarProperty Name="street" ColumnName="street" />
+                <ScalarProperty Name="regionCity" ColumnName="regionCity" />
+                <ScalarProperty Name="governate" ColumnName="governate" />
+                <ScalarProperty Name="country" ColumnName="country" />
+                <ScalarProperty Name="Type_ID" ColumnName="Type_ID" />
+                <ScalarProperty Name="StockL" ColumnName="StockL" />
+                <ScalarProperty Name="StockS" ColumnName="StockS" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="TaxID" ColumnName="TaxID" />
+                <ScalarProperty Name="Customer" ColumnName="Customer" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_EXPENSES">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_EXPENSES">
+              <MappingFragment StoreEntitySet="TBL_EXPENSES">
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+                <ScalarProperty Name="ExpensesType_ID" ColumnName="ExpensesType_ID" />
+                <ScalarProperty Name="Account_ID" ColumnName="Account_ID" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_CUSTOMERTRANSACTION">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_CUSTOMERTRANSACTION">
+              <MappingFragment StoreEntitySet="TBL_CUSTOMERTRANSACTION">
+                <ScalarProperty Name="ActionType" ColumnName="ActionType" />
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Customer_ID" ColumnName="Customer_ID" />
+                <ScalarProperty Name="QAfter" ColumnName="QAfter" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="QBefore" ColumnName="QBefore" />
+                <ScalarProperty Name="ActionID" ColumnName="ActionID" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

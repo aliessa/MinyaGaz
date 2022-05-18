@@ -24,7 +24,7 @@ namespace DynamicsTrade.Models
         public System.DateTime CreateDate { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
-        public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
         public virtual TBL_TRADEORDER TBL_TRADEORDER { get; set; }
+        public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
     }
 }

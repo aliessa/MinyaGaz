@@ -14,13 +14,22 @@ namespace DynamicsTrade.Models
     
     public partial class TBL_EXTRAFEES
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TBL_EXTRAFEES()
+        {
+            this.TBL_EXTRATOTAL = new HashSet<TBL_EXTRATOTAL>();
+        }
+    
         public long ID { get; set; }
         public string ExtraFees { get; set; }
         public decimal Amount { get; set; }
         public long CustomerType_ID { get; set; }
         public long Item_ID { get; set; }
+        public long ExtraFeesType_ID { get; set; }
     
         public virtual TBL_CUSTOMERTYPE TBL_CUSTOMERTYPE { get; set; }
         public virtual TBL_ITEMS TBL_ITEMS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_EXTRATOTAL> TBL_EXTRATOTAL { get; set; }
     }
 }

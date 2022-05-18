@@ -18,8 +18,8 @@ namespace DynamicsTrade.Models
         public TBL_ITEMS()
         {
             this.TBL_EXTRAFEES = new HashSet<TBL_EXTRAFEES>();
-            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
             this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
+            this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
         }
     
         public long ID { get; set; }
@@ -33,8 +33,8 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_EXTRAFEES> TBL_EXTRAFEES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
     }
 }

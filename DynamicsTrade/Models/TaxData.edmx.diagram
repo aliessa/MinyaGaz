@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="653656e6f0244b59841f101da96b4abf" Name="Diagram1">
+        <EntityTypeShape EntityType="TaxModel.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.sysdiagram" Width="1.5" PointX="12.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_Address" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_Discount" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_Document" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_InvoiceLine" Width="1.5" PointX="10.5" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_Issuer" Width="1.5" PointX="3" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_ItemCode" Width="1.5" PointX="8.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_Receiver" Width="1.5" PointX="3" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_ReceiverTax" Width="1.5" PointX="12.75" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_ROLLS" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_SubmissionDocument" Width="1.5" PointX="7.5" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_TaxableItem" Width="1.5" PointX="12.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_TaxGroup" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_TaxSubType" Width="1.5" PointX="10.5" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_TaxTotal" Width="1.5" PointX="7.5" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_TaxType" Width="1.5" PointX="5.25" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_TempDocument" Width="1.5" PointX="8.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_UnitValue" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TaxModel.TBL_USERS" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="TaxModel.FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_dbo_Documents_dbo_TBL_Receiver_receiver_id" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_Document_TBL_Issuer1" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_InvoiceLine_TBL_Document" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_SubmissionDocument_TBL_Document" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TaxTotal_TBL_Document" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_InvoiceLine_TBL_ItemCode" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TaxableItem_TBL_InvoiceLine1" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TempDocument_TBL_Issuer" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_ReceiverTax_TBL_ItemCode" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TempDocument_TBL_ItemCode" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_Receiver_TBL_TaxGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TempDocument_TBL_Receiver" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_ReceiverTax_TBL_TaxGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_ReceiverTax_TBL_TaxSubType" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_ReceiverTax_TBL_TaxType1" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_USERS_TBL_ROLLS" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TaxableItem_TBL_TaxSubType" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TaxableItem_TBL_TaxType" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TaxSubType_TBL_TaxType" ManuallyRouted="false" />
+        <AssociationConnector Association="TaxModel.FK_TBL_TaxTotal_TBL_TaxType" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

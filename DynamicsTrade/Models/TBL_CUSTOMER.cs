@@ -17,46 +17,52 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TBL_CUSTOMER()
         {
+            this.TBL_ACCOUNTSTRANSACTION = new HashSet<TBL_ACCOUNTSTRANSACTION>();
+            this.TBL_CUSTOMERCLOSING = new HashSet<TBL_CUSTOMERCLOSING>();
             this.TBL_CUSTOMERSHARE = new HashSet<TBL_CUSTOMERSHARE>();
             this.TBL_DAMAGE = new HashSet<TBL_DAMAGE>();
-            this.TBL_PAYMENT = new HashSet<TBL_PAYMENT>();
-            this.TBL_ACCOUNTSTRANSACTION = new HashSet<TBL_ACCOUNTSTRANSACTION>();
+            this.TBL_EXTRATOTAL = new HashSet<TBL_EXTRATOTAL>();
             this.TBL_INVOICES = new HashSet<TBL_INVOICES>();
+            this.TBL_PAYMENT = new HashSet<TBL_PAYMENT>();
             this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
-            this.TBL_CUSTOMERCLOSING = new HashSet<TBL_CUSTOMERCLOSING>();
+            this.TBL_CUSTOMERTRANSACTION = new HashSet<TBL_CUSTOMERTRANSACTION>();
         }
     
         public long ID { get; set; }
         public string Customer { get; set; }
+        public string TaxID { get; set; }
         public decimal Balance { get; set; }
         public int StockS { get; set; }
         public int StockL { get; set; }
         public long Type_ID { get; set; }
-        public Nullable<System.DateTime> CreateDate { get; set; }
-        public string User_ID { get; set; }
-        public bool CreditMode { get; set; }
-        public bool Deleted { get; set; }
-        public string TaxID { get; set; }
         public string country { get; set; }
         public string governate { get; set; }
         public string regionCity { get; set; }
         public string street { get; set; }
+        public bool CreditMode { get; set; }
+        public bool Deleted { get; set; }
+        public Nullable<System.DateTime> CreateDate { get; set; }
+        public string User_ID { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
         public virtual TBL_CUSTOMERTYPE TBL_CUSTOMERTYPE { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_CUSTOMERCLOSING> TBL_CUSTOMERCLOSING { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_CUSTOMERSHARE> TBL_CUSTOMERSHARE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_DAMAGE> TBL_DAMAGE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_PAYMENT> TBL_PAYMENT { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
+        public virtual ICollection<TBL_EXTRATOTAL> TBL_EXTRATOTAL { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_INVOICES> TBL_INVOICES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_PAYMENT> TBL_PAYMENT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_CUSTOMERCLOSING> TBL_CUSTOMERCLOSING { get; set; }
+        public virtual ICollection<TBL_CUSTOMERTRANSACTION> TBL_CUSTOMERTRANSACTION { get; set; }
     }
 }

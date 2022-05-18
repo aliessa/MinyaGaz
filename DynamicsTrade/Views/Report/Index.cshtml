@@ -8,28 +8,65 @@
 <table>
     <thead>
         <tr>
-            <td>التقرير </td>
-            <td>من</td>
-            <td>الى</td>
-            <td>تنفيذ</td>
+            <td>
+
+            </td>
+            <td style="font-weight:bold;font-size:xx-large;">من</td>
+            <td></td>
+            <td style="font-weight:bold;font-size:xx-large;">الى</td>
+            <td style="font-weight:bold;font-size:xx-large;">تنفيذ</td>
         </tr>
     </thead>
     <tbody>
         <tr>
-            @using (Html.BeginForm("Customer", "Report", FormMethod.Get))
-            {
-                <td>المنفذ للمتعهدين</td>
-                <td>@Html.Editor("from", new { @type = "date" })</td>
-                <td>@Html.Editor("to", new { @type = "date" })</td>
-                <td><input type="submit" value="Create" class="btn btn-default" /></td>
 
-            }
+            <td></td>
+            <td></td>
+            <td style="font-weight:bold;font-size:xx-large;">@Html.Editor("from", new { @type = "date" })</td>
+            <td style="font-weight:bold;font-size:xx-large;">@Html.Editor("to", new { @type = "date" , @Value = DateTime.Now.Date.ToString() })</td>
+            <td>@Html.ListBox("Countries", ViewBag.Skills as MultiSelectList, new { @class = "chzn-select", data_placeholder = "Choose a Country..." })</td>
+
+
         </tr>
         <tr>
+
+            <td style="font-weight:bold;font-size:xx-large;">   التـــقــــاريـــر</td>
+            <td></td>
+            <td style="align-content:center;"><input style="font-weight:bold;font-size:x-large;" id="CastomerData-btn" type="submit" value="بيانات المتعهدين" class="btn btn-default" />  </td>
+            <td >    </td>
+
+            <td></td>
+
+        </tr>
+        <tr>
+
+            <td style="font-weight:bold;font-size:xx-large;">   </td>
+            <td></td>
+            <td></td>
+            <td >   <input style="font-weight:bold;font-size:x-large;" id="msolyamadnya-btn" type="submit" value="إجمالى مسؤولية مدنية" class="btn btn-default" /></td>
+
+            <td>@*<input style="font-weight:bold;font-size:x-large;" id="msolyamadnya-btn" type="submit" value="إجمالى مسؤولية مدنية" class="btn btn-default" />*@</td>
+
+        </tr>
+        <tr>
+
+
             <td></td>
             <td></td>
             <td></td>
+            <td >  <input style="font-weight:bold;font-size:x-large;" id="rsommohafza-btn" type="submit" value="إجمالى رسوم المحافظة" class="btn btn-default" />  </td>
             <td></td>
+
+        </tr>
+        <tr>
+
+
+            <td></td>
+            <td></td>
+            <td> <input type="button" value="Resume" id="myButton" data-url="@Url.Action("CustomersData","Report", new { testid = ViewBag.Skills })" /></td>
+            <td >  <input style="font-weight:bold;font-size:x-large;" id="omola-btn" type="submit" value="إجمالى الضرائب" class="btn btn-default" />  </td>
+            <td></td>
+
         </tr>
     </tbody>
 
@@ -40,10 +77,31 @@
 <script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
 
 <script>
-    $("#from").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
-    $("#to").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
- @*$("#dailycompanydate-btn").click(function (event) {
+    $("#from").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd/mm/yy' });
+    $("#to").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd/mm/yy' });
+    $("#datepicker-group").datepicker({  changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
+    $("#datepicker").datepicker({  changeMonth: true, changeYear: false, dateFormat: 'dd/mm/yy' });
+    $("#datepicker1").datepicker({  changeMonth: true, changeYear: false, dateFormat: 'dd/mm/yy' });
+
+    $("#CastomerData-btn").click(function (event) {
         event.preventDefault();
-     window.location.href = "@Url.Action("DateCrachersReport", "Reporter")" + "?fdid=" + $("#dailycompanydatefrom").val() + "&tdid=" + $("#dailycompanydateto").val();
-        });*@
+     window.location.href = "@Url.Action("CustomersData", "Report")" ;
+ });
+ $("#msolyamadnya-btn").click(function (event) {
+        event.preventDefault();
+     window.location.href = "@Url.Action("Customerstax", "Report")" + "?from=" + $("#from").val() + "&to=" + $("#to").val()+"&ttype=1";
+ });
+    $("#rsommohafza-btn").click(function (event) {
+        event.preventDefault();
+        window.location.href = "@Url.Action("Customerstax", "Report")" + "?from=" + $("#from").val() + "&to=" + $("#to").val() + "&ttype=2";
+    });
+    $("#omola-btn").click(function (event) {
+        event.preventDefault();
+        window.location.href = "@Url.Action("Customerstax", "Report")" + "?from=" + $("#from").val() + "&to=" + $("#to").val() + "&ttype=3";
+    });
+    $(function () {
+        $('#myButton').click(function () {
+            window.location.href = $(this).data('url');
+        });
+    });
 </script>

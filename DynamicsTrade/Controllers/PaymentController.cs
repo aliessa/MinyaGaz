@@ -62,14 +62,26 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                //var _credit = db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Credit;
+                var _credit = db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance;
                 var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance;
                 db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance += tBL_PAYMENT.Amount;
                 db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance += tBL_PAYMENT.Amount;
                 tBL_PAYMENT.User_ID = User.Identity.GetUserId();
                 tBL_PAYMENT.CreateDate = DateTime.Now.Date;
                 db.TBL_PAYMENT.Add(tBL_PAYMENT);
-                db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() {Account_ID=tBL_PAYMENT.Account_ID,CreateDate=DateTime.Now,User_ID= User.Identity.GetUserId(),Quantity=tBL_PAYMENT.Amount,QBefore=_Account,QAfter=_Account+tBL_PAYMENT.Amount,Note=" عمليه دفع رقم "+ (db.TBL_PAYMENT.Count()+1)+" فى حساب "+tBL_PAYMENT.TBL_ACCOUNTS.Account,Coustomer_ID=tBL_PAYMENT.Customer_ID });
+                await db.SaveChangesAsync();
+                db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() {Account_ID=tBL_PAYMENT.Account_ID,CreateDate=DateTime.Now,User_ID= User.Identity.GetUserId(),Quantity=tBL_PAYMENT.Amount,QBefore=_Account,QAfter=_Account+tBL_PAYMENT.Amount,Note=" عمليه دفع رقم "+ (tBL_PAYMENT.ID)+" فى حساب "+tBL_PAYMENT.TBL_ACCOUNTS.Account,Coustomer_ID=tBL_PAYMENT.Customer_ID });
+                db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                {
+                    ActionID = tBL_PAYMENT.ID,
+                    Quantity = tBL_PAYMENT.Amount,
+                    QBefore = _credit,
+                    QAfter = _credit + tBL_PAYMENT.Amount,
+                    Customer_ID = tBL_PAYMENT.Customer_ID,ActionType=true,
+                    CreateDate = DateTime.Now,
+                    User_ID = User.Identity.GetUserId(),
+                    Note = " عمليه إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account+" من العميل "+tBL_PAYMENT.TBL_CUSTOMER.Customer
+                });
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
             }

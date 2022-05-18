@@ -19,7 +19,7 @@ namespace DynamicsTrade.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -174,6 +174,15 @@ namespace DynamicsTrade.Resources {
         public static string Closed {
             get {
                 return ResourceManager.GetString("Closed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to خطاء - لم يتم اقفال الشهر السابق.
+        /// </summary>
+        public static string ClosingError {
+            get {
+                return ResourceManager.GetString("ClosingError", resourceCulture);
             }
         }
         
@@ -457,6 +466,15 @@ namespace DynamicsTrade.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to مصروفات.
+        /// </summary>
+        public static string Expenses {
+            get {
+                return ResourceManager.GetString("Expenses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to رسوم اضافية.
         /// </summary>
         public static string ExtraFees {
@@ -736,6 +754,15 @@ namespace DynamicsTrade.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to التقارير.
+        /// </summary>
+        public static string Report {
+            get {
+                return ResourceManager.GetString("Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to حفظ.
         /// </summary>
         public static string Save {
@@ -750,6 +777,15 @@ namespace DynamicsTrade.Resources {
         public static string SendInvoice {
             get {
                 return ResourceManager.GetString("SendInvoice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to إصدار فواتير خريج.
+        /// </summary>
+        public static string SendInvoiceGraduation {
+            get {
+                return ResourceManager.GetString("SendInvoiceGraduation", resourceCulture);
             }
         }
         

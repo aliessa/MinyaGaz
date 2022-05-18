@@ -1,0 +1,15 @@
+﻿@using (Html.BeginForm("Customer", "Report", FormMethod.Get))
+{
+    <td>المنفذ للمتعهدين</td>
+    <td>@Html.Editor("from", new { @type = "date" })</td>
+    <td>@Html.Editor("to", new { @type = "date" })</td>
+    <td><input type="submit" value="Create" class="btn btn-default" /></td>
+
+}
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+<script>
+    $("#from").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
+    $("#to").datepicker({ onSelect: function () { }, changeMonth: true, changeYear: false, dateFormat: 'dd-mm-yy' });
+</script>

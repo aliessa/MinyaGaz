@@ -113,11 +113,11 @@ namespace DynamicsTrade.Controllers
             }
             if (tBL_CUSTOMER.Deleted)
             {
-                ViewBag.activatingMessage = "تفعيل المسنخدم";
+                ViewBag.activatingMessage = "تفعيل المتعهد";
             }
             else
             {
-                ViewBag.activatingMessage = "الغاء تفعيل المسنخدم";
+                ViewBag.activatingMessage = "الغاء تفعيل المتعهد";
             }
             return View(tBL_CUSTOMER);
         }

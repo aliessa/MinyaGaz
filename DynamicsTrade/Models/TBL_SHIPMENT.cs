@@ -37,10 +37,10 @@ namespace DynamicsTrade.Models
         public Nullable<long> Invoice_ID { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
-        public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_DAMAGE> TBL_DAMAGE { get; set; }
-        public virtual TBL_INVOICES TBL_INVOICES { get; set; }
         public virtual TBL_ITEMS TBL_ITEMS { get; set; }
+        public virtual TBL_INVOICES TBL_INVOICES { get; set; }
+        public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
     }
 }

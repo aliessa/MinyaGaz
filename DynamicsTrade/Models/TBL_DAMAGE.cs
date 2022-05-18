@@ -26,7 +26,7 @@ namespace DynamicsTrade.Models
     
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual TBL_DAMAGETYPE TBL_DAMAGETYPE { get; set; }
-        public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
         public virtual TBL_SHIPMENT TBL_SHIPMENT { get; set; }
+        public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }
     }
 }

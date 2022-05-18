@@ -2,6 +2,9 @@
 using Microsoft.Reporting.WebForms;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Data.Entity.Core.Objects;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -15,8 +18,897 @@ namespace DynamicsTrade.Controllers
         // GET: Report
         public ActionResult Index()
         {
+            
+            ViewBag.Skills = new MultiSelectList(db.TBL_CUSTOMER,"ID","Customer") ;
             return View();
         }
+        public ActionResult CustomersData()
+        {
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "Customers.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x=>x.TBL_CUSTOMERSHARE.Select(o=>o.TBL_TRADEORDER)).ToList();
+            foreach (TBL_CUSTOMER _CUSTOMER in tBL_CUSTOMERs)
+            {
+                
+                if (_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1).Count() > 0)
+                {
+
+                    cm.Add(new ReportModel()
+                    {
+                        ID = _CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = _CUSTOMER.Customer,
+                        Datal = _CUSTOMER.regionCity,
+                        Datall = _CUSTOMER.TaxID,
+                        Name = _CUSTOMER.TBL_CUSTOMERSHARE.Where(x=>x.TBL_TRADEORDER.OrderType_ID == 1).LastOrDefault().QuantityS.ToString(),
+                        Number = _CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1).LastOrDefault().QuantityL.ToString(),
+                        Numberl = "",
+                        Numberll = ""
+
+                    });
+                }
+                else
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = _CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = _CUSTOMER.Customer,
+                        Datal = _CUSTOMER.regionCity,
+                        Datall = _CUSTOMER.TaxID,
+                        Name = "0",
+                        Number = "0",
+                        Numberl = "",
+                        Numberll = ""
+
+                    });
+                }
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+
+        public ActionResult CustomersPaymentTotal(string from, string to)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersPaymentTotal.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x=>x.TBL_PAYMENT.Select(o=>o.TBL_ACCOUNTS)).Include(c=>c.TBL_DAMAGE).ToList();
+            var tBL_ACCOUNTS = db.TBL_ACCOUNTS.ToList();
+            foreach (TBL_ACCOUNTS _ACCOUNTS in tBL_ACCOUNTS)
+            {
+                foreach (TBL_CUSTOMER tBL_CUSTOMER in tBL_CUSTOMERs)
+                {
+                    List<TBL_PAYMENT> tBL_PAYMENTs = tBL_CUSTOMER.TBL_PAYMENT.Where(x => x.Date.Date >= fromdate.Date && x.Date.Date <= todate.Date&&x.TBL_ACCOUNTS.ID==_ACCOUNTS.ID).ToList();
+                    decimal damage = 0;
+                    if (_ACCOUNTS.ID == 1)
+                    {
+                        damage = tBL_CUSTOMER.TBL_DAMAGE.Where(x => x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).Sum(c => c.Total);
+                    }
+                    
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = tBL_CUSTOMER.Customer,
+                        Datal = tBL_CUSTOMER.regionCity,
+                        //Datall = tBL_CUSTOMER.TBL_DAMAGE.Sum(x => x.Total).ToString(),
+                        Num = tBL_PAYMENTs.Sum(x => x.Amount),
+                        Numl = damage,
+                        Numll = 0,
+                        Number = _ACCOUNTS.Account,
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+
+                }
+            }
+            
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+
+        public ActionResult CustomersShipmentTotal(string from, string to)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersShipmentTotal.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x => x.TBL_PAYMENT.Select(o => o.TBL_ACCOUNTS)).Include(s=>s.TBL_SHIPMENT).Include(c => c.TBL_DAMAGE).Include(d=>d.TBL_CUSTOMERSHARE.Select(u=>u.TBL_TRADEORDER)).ToList();
+
+            foreach (TBL_CUSTOMER tBL_CUSTOMER in tBL_CUSTOMERs)
+            {
+                decimal wsrate = db.TBL_WS.FirstOrDefault().EquationRate.Value;
+
+                if (tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).Count() > 0)
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = tBL_CUSTOMER.Customer,
+                        Datal = tBL_CUSTOMER.regionCity,
+                        Datall = "",
+                        Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                        Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                        Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
+                        Dec = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Date >= fromdate.Date && x.Date.Value.Date <= todate.Date).LastOrDefault().QuantityS,
+                        Decl = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Date >= fromdate.Date && x.Date.Value.Date <= todate.Date).LastOrDefault().QuantityL,
+                        Decll = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
+                            (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate),
+                        Name = "",
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                }
+                else
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = tBL_CUSTOMER.Customer,
+                        Datal = tBL_CUSTOMER.regionCity,
+                        Datall = "",
+                        Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                        Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                        Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
+                        Dec = 0,
+                        Decl = 0,
+                        Number = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
+                                        (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate).ToString(),
+                        Name = "",
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                }
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+        // 09
+        public ActionResult GazIncomeTotal(string from, string to)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "GazIncomeTotal.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x=> DbFunctions.TruncateTime(x.Date)>=fromdate.Date&& DbFunctions.TruncateTime(x.Date)<=todate.Date).ToList();
+
+            foreach (TBL_INCOMINGGAS tBL_INCOMINGGAS in tBL_INCOMINGGAs)
+            {
+
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_INCOMINGGAS.ID.ToString(),
+                        Date = tBL_INCOMINGGAS.Date,
+                        Num = tBL_INCOMINGGAS.Quantity,
+                        Numl = tBL_INCOMINGGAS.Total.GetValueOrDefault(),
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+        //10
+        public ActionResult GazIncomeDetails(string from, string to)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "GazIncomeDetails.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.Date) >= fromdate.Date && DbFunctions.TruncateTime(x.Date) <= todate.Date).ToList();
+
+            foreach (TBL_INCOMINGGAS tBL_INCOMINGGAS in tBL_INCOMINGGAs)
+            {
+
+                cm.Add(new ReportModel()
+                {
+                    ID = tBL_INCOMINGGAS.ID.ToString(),
+                    Date = tBL_INCOMINGGAS.Date,
+                    Data=tBL_INCOMINGGAS.ShipmentNumber.ToString(),
+                    Datal = tBL_INCOMINGGAS.InvoiceNumber.ToString(),
+                    Num = tBL_INCOMINGGAS.Quantity,
+                    Numl = tBL_INCOMINGGAS.Total.GetValueOrDefault(),
+                    Numberl = fromdate.ToString("d"),
+                    Numberll = todate.ToString("d")
+
+                });
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+        //11
+        public ActionResult CustomerAccountDetails(string from, string to)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomerAccountDetails.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMERTRANSACTION> tBL_CUSTOMERTRANSACTIONs = db.TBL_CUSTOMERTRANSACTION
+                .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date)
+                .Include(x=>x.TBL_CUSTOMER).ToList();
+            string creditb = tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
+            string credita = tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
+
+            foreach (TBL_CUSTOMERTRANSACTION tBL_CUSTOMERTRANSACTION in tBL_CUSTOMERTRANSACTIONs)
+            {
+                if (tBL_CUSTOMERTRANSACTION.ActionType)
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
+                        Date = tBL_CUSTOMERTRANSACTION.CreateDate,
+                        Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                        Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
+                        Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
+                        Dec = tBL_CUSTOMERTRANSACTION.Quantity,
+                        Decl = 0,
+                        Name =creditb,
+                        Number = credita,
+                                        
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                }
+                else
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
+                        Date = tBL_CUSTOMERTRANSACTION.CreateDate,
+                        Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                        Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
+                        Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
+                        Decl = tBL_CUSTOMERTRANSACTION.Quantity,
+                        Dec = 0,
+                        Name = creditb,
+                        Number = credita,
+
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                }
+                
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+        //12
+        public ActionResult CustomerAccountTotal(string from, string to)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomerAccountTotal.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMERTRANSACTION> tBL_CUSTOMERTRANSACTIONs = db.TBL_CUSTOMERTRANSACTION
+                .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date)
+                .Include(x => x.TBL_CUSTOMER).ToList();
+            string creditb = tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
+            string credita = tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
+
+            foreach (TBL_CUSTOMERTRANSACTION tBL_CUSTOMERTRANSACTION in tBL_CUSTOMERTRANSACTIONs)
+            {
+                if (tBL_CUSTOMERTRANSACTION.ActionType)
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
+                        Date = tBL_CUSTOMERTRANSACTION.CreateDate,
+                        Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                        Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
+                        Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
+                        Dec = tBL_CUSTOMERTRANSACTION.Quantity,
+                        Decl = 0,
+                        Name = creditb,
+                        Number = credita,
+
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                }
+                else
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
+                        Date = tBL_CUSTOMERTRANSACTION.CreateDate,
+                        Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                        Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
+                        Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
+                        Decl = tBL_CUSTOMERTRANSACTION.Quantity,
+                        Dec = 0,
+                        Name = creditb,
+                        Number = credita,
+
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+                    });
+                }
+
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+
+        public ActionResult CustomersPayment(string from, string to,string type)
+        {
+            DateTime fromdate = DateTime.ParseExact(from,"dd/MM/yyyy",null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            //string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersPayment.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_PAYMENT> tBL_PAYMENTs = db.TBL_PAYMENT.Where(x=> EntityFunctions.TruncateTime(x.Date)>=fromdate.Date&& EntityFunctions.TruncateTime(x.Date)<=todate.Date).ToList();
+            foreach (TBL_PAYMENT tBL_PAYMENT in tBL_PAYMENTs)
+            {
+                cm.Add(new ReportModel()
+                {
+                    ID = tBL_PAYMENT.ID.ToString(),
+                    Date =tBL_PAYMENT.Date,
+                    Data = tBL_PAYMENT.Customer_ID.ToString(),
+                    Datal = tBL_PAYMENT.TBL_CUSTOMER.Customer,
+                    Datall = tBL_PAYMENT.TBL_CUSTOMER.regionCity,
+                    Num = tBL_PAYMENT.Amount,
+                    Number = tBL_PAYMENT.TBL_ACCOUNTS.Account,
+                    Numberl = fromdate.ToString("d"),
+                    Numberll = todate.ToString("d")
+
+                });
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+        public ActionResult CustomersTax(string from, string to,int tType)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersTax.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            //var tBL_EXTRATOTALs = db.TBL_EXTRATOTAL.Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date 
+            //&& DbFunctions.TruncateTime(x.CreateDate) <= todate.Date
+            //&& x.ExtraFeesType_ID == tType).GroupBy(x=>x.Customer_ID).ToList();
+
+
+
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x=>x.TBL_EXTRATOTAL).Include(x=>x.TBL_INVOICES).ToList();
+
+            foreach (TBL_CUSTOMER tBL_CUSTOMER in tBL_CUSTOMERs)
+            {
+                string typename = db.TBL_EXTRAFEES.Where(x => x.ExtraFeesType_ID == tType).FirstOrDefault().ExtraFees;
+                List<TBL_EXTRATOTAL> tBL_EXTRATOTALs = tBL_CUSTOMER.TBL_EXTRATOTAL.Where(x=>x.ExtraFeesType_ID==tType ).ToList();
+
+                if (tBL_EXTRATOTALs.Where(x => x.CreateDate.Date >= fromdate.Date
+                         && x.CreateDate.Date <= todate.Date).Sum(x => x.Amount) != 0)
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = tBL_CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = "إجمالى " + typename + " للمتعهدين و الخريجين عن الفترة  ",
+                        Datal = "",
+                        Datall = "",
+                        Name = tBL_CUSTOMER.Customer,
+                        Num = tBL_EXTRATOTALs.Where(x => x.CreateDate.Date >= fromdate.Date
+                            && x.CreateDate.Date <= todate.Date).Sum(x => x.Amount),
+                        //tBL_EXTRATOTAL.TBL_EXTRATOTAL.Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date
+                        //    && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date
+                        //    && x.ExtraFeesType_ID == tType).Sum(x => x.Amount),
+                        Numl = tBL_CUSTOMER.TBL_INVOICES.Where(x => x.CreateDate.Value.Date >= fromdate.Date
+                              && x.CreateDate.Value.Date <= todate.Date && x.Item_ID == 1).Sum(x => x.Quantity),
+                        Numll = tBL_CUSTOMER.TBL_INVOICES.Where(x => x.CreateDate.Value.Date >= fromdate.Date
+                              && x.CreateDate.Value.Date <= todate.Date && x.Item_ID == 2).Sum(x => x.Quantity),
+                        Number = tBL_CUSTOMER.regionCity,
+                        Numberl = fromdate.ToString("d"),
+                        Numberll = todate.ToString("d")
+
+
+
+                    });
+                }
+                
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
         public ActionResult Customer(string from, string to)
         {
             string type = "pdf";
@@ -67,12 +959,12 @@ namespace DynamicsTrade.Controllers
                         CarID = tBL_SHIPMENT.CarID,
                         Driver = tBL_SHIPMENT.Driver,
                         TotalAmount = tBL_SHIPMENT.TotalAmount,
-                        //Date = tBL_INVOICES.CreateDate.Value.Date,
+                        //Date = tBL_EXTRATOTALS.CreateDate.Value.Date,
                         Quantity = tBL_SHIPMENT.Quantity,
                         price = tBL_EXTRAFEES.Amount,
                         amount = tBL_SHIPMENT.Quantity * tBL_EXTRAFEES.Amount,
                         Completed = tBL_SHIPMENT.Completed,
-                        //CreateDate = tBL_INVOICES.CreateDate.Value,
+                        //CreateDate = tBL_EXTRATOTALS.CreateDate.Value,
                         customerName = tBL_SHIPMENT.TBL_CUSTOMER.Customer,
                         itemName = tBL_EXTRAFEES.ExtraFees,
 
@@ -110,6 +1002,184 @@ namespace DynamicsTrade.Controllers
 
 
             ReportDataSource rd = new ReportDataSource("DataSetShipment", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+        public ActionResult CustomerCash(string from)
+        {
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomerCash.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x=>x.TBL_CUSTOMERTRANSACTION).ToList();
+            foreach (TBL_CUSTOMER _CUSTOMER in tBL_CUSTOMERs)
+            {
+                if (_CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.CreateDate.Date <= fromdate.Date).Count() > 0)
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = _CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = _CUSTOMER.Customer,
+                        Datal = _CUSTOMER.regionCity,
+                        Datall = _CUSTOMER.TaxID,
+                        Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.CreateDate.Date <= fromdate.Date).LastOrDefault().QAfter,
+                        Number = "",
+                        Numberl = fromdate.ToString("d")
+
+                    });
+                }
+                else
+                {
+                    cm.Add(new ReportModel()
+                    {
+                        ID = _CUSTOMER.ID.ToString(),
+                        Date = DateTime.Now,
+                        Data = _CUSTOMER.Customer,
+                        Datal = _CUSTOMER.regionCity,
+                        Datall = _CUSTOMER.TaxID,
+                        Num = _CUSTOMER.Balance,
+                        Numl = 0,
+                        Number = "",
+                        Numberl = "رصيد المتعهدين حتى تاريخ"+fromdate.ToString("d")
+
+                    });
+                }
+                
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
+        public ActionResult CustomerGaz(int id)
+        {
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "ClosingCustomer.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMERCLOSING> tBL_CUSTOMERCLOSING = db.TBL_CUSTOMERCLOSING.Where(x => x.Closing_ID == id).ToList();
+            foreach (TBL_CUSTOMERCLOSING _CUSTOMERCLOSING in tBL_CUSTOMERCLOSING)
+            {
+                cm.Add(new ReportModel()
+                {
+                    ID = _CUSTOMERCLOSING.Customer_ID.ToString(),
+                    Date = _CUSTOMERCLOSING.Date,
+                    Data = _CUSTOMERCLOSING.TBL_CUSTOMER.Customer,
+                    Datal = _CUSTOMERCLOSING.TBL_CUSTOMER.regionCity,
+                    Datall = _CUSTOMERCLOSING.TBL_CUSTOMER.TaxID,
+                    Name = ((_CUSTOMERCLOSING.ReminingS * 12.5) + (_CUSTOMERCLOSING.ReminingL * 25)).ToString(),
+                    Number = "",
+                    Numberl = "",
+                    Numberll = ""
+
+                });
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
             //lr.DataSources

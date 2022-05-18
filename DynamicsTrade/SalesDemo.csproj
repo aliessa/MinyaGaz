@@ -190,6 +190,7 @@
     <Compile Include="Controllers\CustomerShareController.cs" />
     <Compile Include="Controllers\DamageController.cs" />
     <Compile Include="Controllers\DamageTypeController.cs" />
+    <Compile Include="Controllers\ExpensesController.cs" />
     <Compile Include="Controllers\ExtraFeesController.cs" />
     <Compile Include="Controllers\GazStoreController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -254,7 +255,26 @@
       <DependentUpon>Model.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\PaymentMetadata.cs" />
+    <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\ShipmentMetadata.cs" />
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TaxData.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TaxData.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TaxData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TaxData.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TaxData.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Models\TBL_ACCOUNTS.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -263,6 +283,9 @@
     </Compile>
     <Compile Include="Models\TBL_ACCOUNTTYPE.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_Address.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_CLOSING.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -276,6 +299,9 @@
     <Compile Include="Models\TBL_CUSTOMERSHARE.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TBL_CUSTOMERTRANSACTION.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\TBL_CUSTOMERTYPE.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -285,7 +311,22 @@
     <Compile Include="Models\TBL_DAMAGETYPE.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TBL_Discount.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_Document.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_EXPENSES.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_EXPENSESTYPE.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\TBL_EXTRAFEES.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_EXTRATOTAL.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_GazStore.cs">
@@ -294,8 +335,17 @@
     <Compile Include="Models\TBL_INCOMINGGAS.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TBL_InvoiceLine.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\TBL_INVOICES.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_Issuer.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_ItemCode.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_ITEMS.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -306,11 +356,38 @@
     <Compile Include="Models\TBL_PAYMENT.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TBL_Receiver.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_ReceiverTax.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\TBL_ROLLS.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_SHIPMENT.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_SubmissionDocument.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_TaxableItem.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_TaxGroup.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_TaxSubType.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_TaxTotal.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_TaxType.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_TempDocument.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_Temperature.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -320,6 +397,9 @@
     </Compile>
     <Compile Include="Models\TBL_TRADEORDERTYPE.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBL_UnitValue.cs">
+      <DependentUpon>TaxData.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TBL_USERS.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -376,6 +456,16 @@
       <DependentUpon>Model.edmx</DependentUpon>
       <LastGenOutput>Model.cs</LastGenOutput>
     </Content>
+    <Content Include="Models\TaxData.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TaxData.edmx</DependentUpon>
+      <LastGenOutput>TaxData.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\TaxData.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TaxData.edmx</DependentUpon>
+      <LastGenOutput>TaxData.cs</LastGenOutput>
+    </Content>
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -407,10 +497,23 @@
     <Content Include="DynamicsTradeDataSet.xss">
       <DependentUpon>DynamicsTradeDataSet.xsd</DependentUpon>
     </Content>
+    <EntityDeploy Include="Models\TaxData.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>TaxData.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\TaxData.edmx.diagram">
+      <DependentUpon>TaxData.edmx</DependentUpon>
+    </Content>
     <None Include="Properties\PublishProfiles\CustomProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
     <None Include="Properties\PublishProfiles\FTPProfile.pubxml" />
+    <Content Include="Reports\CustomersShipmentTotal.rdlc" />
+    <Content Include="Reports\GazIncomeTotal.rdlc" />
+    <EmbeddedResource Include="Reports\CustomersTax.rdlc" />
+    <EmbeddedResource Include="Reports\CustomersPayment.rdlc" />
+    <EmbeddedResource Include="Reports\Customers.rdlc" />
+    <Content Include="Reports\CustomersPaymentTotal.rdlc" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\datatables\buttons.colVis.min.js" />
     <Content Include="Scripts\datatables\buttons.dataTables.min.css" />
@@ -591,6 +694,13 @@
     <Content Include="Views\Closing\Edit.cshtml" />
     <Content Include="Views\Closing\Index.cshtml" />
     <Content Include="Views\Closing\Customer.cshtml" />
+    <Content Include="Views\Invoices\SendTax.cshtml" />
+    <Content Include="Views\Expenses\Create.cshtml" />
+    <Content Include="Views\Expenses\Delete.cshtml" />
+    <Content Include="Views\Expenses\Details.cshtml" />
+    <Content Include="Views\Expenses\Edit.cshtml" />
+    <Content Include="Views\Expenses\Index.cshtml" />
+    <Content Include="Views\Report\_reportTax.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -613,6 +723,8 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\ClosingCustomer.rdlc" />
+    <Content Include="Reports\GazIncomeDetails.rdlc" />
     <EmbeddedResource Include="Reports\Invoice.rdlc" />
     <EmbeddedResource Include="Reports\Shipment.rdlc" />
     <EmbeddedResource Include="Resources\Resource.resx">

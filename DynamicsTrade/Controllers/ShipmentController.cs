@@ -79,20 +79,35 @@ namespace DynamicsTrade.Controllers
                 return RedirectToAction("Index");
                 //return View("ErrorData");
             }
-            tBL_WS.Quantity -= tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value;
-            db.TBL_WS.AddOrUpdate(tBL_WS);
+            
+            
             tBL_SHIPMENT.Completed = true;
+            var _Balance = tBL_CUSTOMER.Balance;
             tBL_CUSTOMER.Balance -= tBL_SHIPMENT.TotalAmount.Value;
 
             if (tBL_SHIPMENT.Item_ID == 1)
             {
                 tBL_CUSTOMER.StockS -= tBL_SHIPMENT.Quantity;
+                tBL_WS.Quantity -= tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value;
             }
             else if (tBL_SHIPMENT.Item_ID == 2)
             {
                 tBL_CUSTOMER.StockL -= tBL_SHIPMENT.Quantity;
+                tBL_WS.Quantity -= (tBL_SHIPMENT.Quantity*2) / tBL_WS.EquationRate.Value;
             }
-
+            db.TBL_WS.AddOrUpdate(tBL_WS);
+            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+            {
+                ActionID = tBL_SHIPMENT.ID,
+                Quantity = tBL_SHIPMENT.TotalAmount.Value,
+                QBefore = _Balance,
+                QAfter = tBL_CUSTOMER.Balance ,
+                Customer_ID = tBL_CUSTOMER.ID,
+                ActionType = false,
+                CreateDate = DateTime.Now,
+                User_ID = User.Identity.GetUserId(),
+                Note = " عمليه شحن رقم " + tBL_SHIPMENT.ID + " تخصم من حساب العميل " + tBL_CUSTOMER.Customer 
+            });
             await db.SaveChangesAsync();
 
             return RedirectToAction("Create","Invoices", new { id = tBL_SHIPMENT.ID});
@@ -101,6 +116,12 @@ namespace DynamicsTrade.Controllers
         // GET: Shipment/Create
         public ActionResult Create(long id)
         {
+            if (db.TBL_CLOSING.OrderByDescending(x=>x.ID).FirstOrDefault().Date.Month != DateTime.Now.Month)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = Resources.Resource.ClosingError;
+                return RedirectToAction("Index","Closing");
+            }
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Name");
             ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item");
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER.Where(x => x.ID == id), "ID", "Customer");
@@ -116,6 +137,7 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
+                
                 var _price = db.TBL_ITEMS.Where(x => x.ID == tBL_SHIPMENT.Item_ID).FirstOrDefaultAsync().Result.Price;
                 var _customer = db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).AsNoTracking().FirstOrDefault();
                 //var dd = db.TBL_SHIPMENT.Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID).Sum(x => x.TotalAmount).GetValueOrDefault();

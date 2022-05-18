@@ -1,0 +1,1601 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="TaxModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="__MigrationHistory">
+          <Key>
+            <PropertyRef Name="MigrationId" />
+            <PropertyRef Name="ContextKey" />
+          </Key>
+          <Property Name="MigrationId" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="ContextKey" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="Model" Type="varbinary(max)" Nullable="false" />
+          <Property Name="ProductVersion" Type="nvarchar" MaxLength="32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TBL_Address">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="branchID" Type="nvarchar(max)" />
+          <Property Name="country" Type="nvarchar(max)" />
+          <Property Name="governate" Type="nvarchar(max)" />
+          <Property Name="regionCity" Type="nvarchar(max)" />
+          <Property Name="street" Type="nvarchar(max)" />
+          <Property Name="buildingNumber" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TBL_Discount">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="rate" Type="int" Nullable="false" />
+          <Property Name="amount" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_Document">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="documentType" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="documentTypeVersion" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="dateTimeIssued" Type="datetime" Nullable="false" />
+          <Property Name="taxpayerActivityCode" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="internalID" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="totalDiscountAmount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalSalesAmount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="netAmount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalAmount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="extraDiscountAmount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalItemsDiscountAmount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="issuer_id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="receiver_id" Type="nvarchar" MaxLength="128" />
+          <Property Name="taxType" Type="nvarchar" MaxLength="50" />
+          <Property Name="amount" Type="decimal" Precision="18" Scale="5" />
+          <Property Name="uuid" Type="nvarchar(max)" />
+          <Property Name="status" Type="bit" />
+          <Property Name="reference" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TBL_InvoiceLine">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="description" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="itemType" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="itemCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="unitType" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="quantity" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="internalCode" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="salesTotal" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="total" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="valueDifference" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalTaxableFees" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="netTotal" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="itemsDiscount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="unitValue_currencySold" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="unitValue_amountEGP" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="unitValue_currencyExchangeRate" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="unitValue_amountSold" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="Document_id" Type="int" Nullable="false" />
+          <Property Name="TaxableTaxType" Type="nvarchar" MaxLength="50" />
+          <Property Name="TaxableAmount" Type="decimal" Precision="18" Scale="5" />
+          <Property Name="TaxableSubType" Type="nvarchar" MaxLength="50" />
+          <Property Name="TaxableRate" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBL_Issuer">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="type" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="address_branchID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Address_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_ItemCode">
+          <Key>
+            <PropertyRef Name="itemCode" />
+          </Key>
+          <Property Name="itemCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="internalID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="codeType" Type="nchar" MaxLength="3" Nullable="false" />
+          <Property Name="GPCCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="NameAr" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
+          <Property Name="active" Type="bit" />
+          <Property Name="AmountEGP" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="UnitType" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="CurrencySold" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="ExchangeRate" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="amountSold" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_Receiver">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="type" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="address_branchID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Address_id" Type="int" Nullable="false" />
+          <Property Name="Group_ID" Type="bigint" />
+        </EntityType>
+        <EntityType Name="TBL_ReceiverTax">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TaxType_ID" Type="int" Nullable="false" />
+          <Property Name="TaxSubType_ID" Type="int" Nullable="false" />
+          <Property Name="Value" Type="decimal" Precision="18" Scale="5" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="5" />
+          <Property Name="Group_ID" Type="bigint" />
+          <Property Name="ItemCode_ID" Type="nvarchar" MaxLength="50" />
+          <Property Name="AllInvoice" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_ROLLS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Roll" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_SubmissionDocument">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="accepted" Type="bit" Nullable="false" />
+          <Property Name="uuid" Type="nvarchar" MaxLength="100" />
+          <Property Name="longId" Type="nvarchar" MaxLength="100" />
+          <Property Name="internalId" Type="nvarchar" MaxLength="50" />
+          <Property Name="hashKey" Type="nvarchar" MaxLength="50" />
+          <Property Name="errorMessage" Type="nvarchar" MaxLength="100" />
+          <Property Name="document_ID" Type="int" />
+        </EntityType>
+        <EntityType Name="TBL_TaxableItem">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="amount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="subType_ID" Type="int" Nullable="false" />
+          <Property Name="rate" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="item_id" Type="int" Nullable="false" />
+          <Property Name="taxType_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_TaxGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_TaxSubType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NameAr" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="TaxType_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_TaxTotal">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="taxType_ID" Type="int" Nullable="false" />
+          <Property Name="amount" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="Document_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_TaxType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NameAr" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="nchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_TempDocument">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="dateTimeIssued" Type="datetime" Nullable="false" />
+          <Property Name="internalID" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="issuer_id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="receiver_id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="itemCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="quantity" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_UnitValue">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="currencySold" Type="nvarchar(max)" />
+          <Property Name="amountEGP" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="currencyExchangeRate" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="amountSold" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_USERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Alias" Type="nvarchar" MaxLength="50" />
+          <Property Name="Roll_ID" Type="bigint" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_dbo_Documents_dbo_TBL_Receiver_receiver_id">
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="0..1" />
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Receiver">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_Document">
+              <PropertyRef Name="receiver_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id">
+          <End Role="TBL_Address" Type="Self.TBL_Address" Multiplicity="1" />
+          <End Role="TBL_Issuer" Type="Self.TBL_Issuer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Address">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_Issuer">
+              <PropertyRef Name="Address_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id">
+          <End Role="TBL_Address" Type="Self.TBL_Address" Multiplicity="1" />
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Address">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_Receiver">
+              <PropertyRef Name="Address_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Document_TBL_Issuer1">
+          <End Role="TBL_Issuer" Type="Self.TBL_Issuer" Multiplicity="1" />
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Issuer">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_Document">
+              <PropertyRef Name="issuer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_InvoiceLine_TBL_Document">
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_InvoiceLine" Type="Self.TBL_InvoiceLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Document">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_InvoiceLine">
+              <PropertyRef Name="Document_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_InvoiceLine_TBL_ItemCode">
+          <End Role="TBL_ItemCode" Type="Self.TBL_ItemCode" Multiplicity="1" />
+          <End Role="TBL_InvoiceLine" Type="Self.TBL_InvoiceLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ItemCode">
+              <PropertyRef Name="itemCode" />
+            </Principal>
+            <Dependent Role="TBL_InvoiceLine">
+              <PropertyRef Name="itemCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Receiver_TBL_TaxGroup">
+          <End Role="TBL_TaxGroup" Type="Self.TBL_TaxGroup" Multiplicity="0..1" />
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_Receiver">
+              <PropertyRef Name="Group_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_ItemCode">
+          <End Role="TBL_ItemCode" Type="Self.TBL_ItemCode" Multiplicity="0..1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ItemCode">
+              <PropertyRef Name="itemCode" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="ItemCode_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_TaxGroup">
+          <End Role="TBL_TaxGroup" Type="Self.TBL_TaxGroup" Multiplicity="0..1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="Group_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_TaxSubType">
+          <End Role="TBL_TaxSubType" Type="Self.TBL_TaxSubType" Multiplicity="1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxSubType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="TaxSubType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_TaxType1">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="TaxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_SubmissionDocument_TBL_Document">
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_SubmissionDocument" Type="Self.TBL_SubmissionDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Document">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_SubmissionDocument">
+              <PropertyRef Name="document_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxableItem_TBL_InvoiceLine1">
+          <End Role="TBL_InvoiceLine" Type="Self.TBL_InvoiceLine" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_TaxableItem" Type="Self.TBL_TaxableItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_InvoiceLine">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_TaxableItem">
+              <PropertyRef Name="item_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxableItem_TBL_TaxSubType">
+          <End Role="TBL_TaxSubType" Type="Self.TBL_TaxSubType" Multiplicity="1" />
+          <End Role="TBL_TaxableItem" Type="Self.TBL_TaxableItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxSubType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxableItem">
+              <PropertyRef Name="subType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxableItem_TBL_TaxType">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_TaxableItem" Type="Self.TBL_TaxableItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxableItem">
+              <PropertyRef Name="taxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxSubType_TBL_TaxType">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_TaxSubType" Type="Self.TBL_TaxSubType" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxSubType">
+              <PropertyRef Name="TaxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxTotal_TBL_Document">
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_TaxTotal" Type="Self.TBL_TaxTotal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Document">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_TaxTotal">
+              <PropertyRef Name="Document_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxTotal_TBL_TaxType">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_TaxTotal" Type="Self.TBL_TaxTotal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxTotal">
+              <PropertyRef Name="taxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TempDocument_TBL_Issuer">
+          <End Role="TBL_Issuer" Type="Self.TBL_Issuer" Multiplicity="1" />
+          <End Role="TBL_TempDocument" Type="Self.TBL_TempDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Issuer">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_TempDocument">
+              <PropertyRef Name="issuer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TempDocument_TBL_ItemCode">
+          <End Role="TBL_ItemCode" Type="Self.TBL_ItemCode" Multiplicity="1" />
+          <End Role="TBL_TempDocument" Type="Self.TBL_TempDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ItemCode">
+              <PropertyRef Name="itemCode" />
+            </Principal>
+            <Dependent Role="TBL_TempDocument">
+              <PropertyRef Name="itemCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TempDocument_TBL_Receiver">
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="1" />
+          <End Role="TBL_TempDocument" Type="Self.TBL_TempDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Receiver">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TempDocument">
+              <PropertyRef Name="receiver_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_USERS_TBL_ROLLS">
+          <End Role="TBL_ROLLS" Type="Self.TBL_ROLLS" Multiplicity="1" />
+          <End Role="TBL_USERS" Type="Self.TBL_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ROLLS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_USERS">
+              <PropertyRef Name="Roll_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="TaxModelStoreContainer">
+          <EntitySet Name="__MigrationHistory" EntityType="Self.__MigrationHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Address" EntityType="Self.TBL_Address" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Discount" EntityType="Self.TBL_Discount" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Document" EntityType="Self.TBL_Document" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_InvoiceLine" EntityType="Self.TBL_InvoiceLine" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Issuer" EntityType="Self.TBL_Issuer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_ItemCode" EntityType="Self.TBL_ItemCode" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Receiver" EntityType="Self.TBL_Receiver" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_ReceiverTax" EntityType="Self.TBL_ReceiverTax" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_ROLLS" EntityType="Self.TBL_ROLLS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_SubmissionDocument" EntityType="Self.TBL_SubmissionDocument" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_TaxableItem" EntityType="Self.TBL_TaxableItem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_TaxGroup" EntityType="Self.TBL_TaxGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_TaxSubType" EntityType="Self.TBL_TaxSubType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_TaxTotal" EntityType="Self.TBL_TaxTotal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_TaxType" EntityType="Self.TBL_TaxType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_TempDocument" EntityType="Self.TBL_TempDocument" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_UnitValue" EntityType="Self.TBL_UnitValue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_USERS" EntityType="Self.TBL_USERS" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_dbo_Documents_dbo_TBL_Receiver_receiver_id" Association="Self.FK_dbo_Documents_dbo_TBL_Receiver_receiver_id">
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id" Association="Self.FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id">
+            <End Role="TBL_Address" EntitySet="TBL_Address" />
+            <End Role="TBL_Issuer" EntitySet="TBL_Issuer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id" Association="Self.FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id">
+            <End Role="TBL_Address" EntitySet="TBL_Address" />
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Document_TBL_Issuer1" Association="Self.FK_TBL_Document_TBL_Issuer1">
+            <End Role="TBL_Issuer" EntitySet="TBL_Issuer" />
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_InvoiceLine_TBL_Document" Association="Self.FK_TBL_InvoiceLine_TBL_Document">
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+            <End Role="TBL_InvoiceLine" EntitySet="TBL_InvoiceLine" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_InvoiceLine_TBL_ItemCode" Association="Self.FK_TBL_InvoiceLine_TBL_ItemCode">
+            <End Role="TBL_ItemCode" EntitySet="TBL_ItemCode" />
+            <End Role="TBL_InvoiceLine" EntitySet="TBL_InvoiceLine" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Receiver_TBL_TaxGroup" Association="Self.FK_TBL_Receiver_TBL_TaxGroup">
+            <End Role="TBL_TaxGroup" EntitySet="TBL_TaxGroup" />
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_ItemCode" Association="Self.FK_TBL_ReceiverTax_TBL_ItemCode">
+            <End Role="TBL_ItemCode" EntitySet="TBL_ItemCode" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_TaxGroup" Association="Self.FK_TBL_ReceiverTax_TBL_TaxGroup">
+            <End Role="TBL_TaxGroup" EntitySet="TBL_TaxGroup" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_TaxSubType" Association="Self.FK_TBL_ReceiverTax_TBL_TaxSubType">
+            <End Role="TBL_TaxSubType" EntitySet="TBL_TaxSubType" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_TaxType1" Association="Self.FK_TBL_ReceiverTax_TBL_TaxType1">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_SubmissionDocument_TBL_Document" Association="Self.FK_TBL_SubmissionDocument_TBL_Document">
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+            <End Role="TBL_SubmissionDocument" EntitySet="TBL_SubmissionDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxableItem_TBL_InvoiceLine1" Association="Self.FK_TBL_TaxableItem_TBL_InvoiceLine1">
+            <End Role="TBL_InvoiceLine" EntitySet="TBL_InvoiceLine" />
+            <End Role="TBL_TaxableItem" EntitySet="TBL_TaxableItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxableItem_TBL_TaxSubType" Association="Self.FK_TBL_TaxableItem_TBL_TaxSubType">
+            <End Role="TBL_TaxSubType" EntitySet="TBL_TaxSubType" />
+            <End Role="TBL_TaxableItem" EntitySet="TBL_TaxableItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxableItem_TBL_TaxType" Association="Self.FK_TBL_TaxableItem_TBL_TaxType">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_TaxableItem" EntitySet="TBL_TaxableItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxSubType_TBL_TaxType" Association="Self.FK_TBL_TaxSubType_TBL_TaxType">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_TaxSubType" EntitySet="TBL_TaxSubType" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxTotal_TBL_Document" Association="Self.FK_TBL_TaxTotal_TBL_Document">
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+            <End Role="TBL_TaxTotal" EntitySet="TBL_TaxTotal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxTotal_TBL_TaxType" Association="Self.FK_TBL_TaxTotal_TBL_TaxType">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_TaxTotal" EntitySet="TBL_TaxTotal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TempDocument_TBL_Issuer" Association="Self.FK_TBL_TempDocument_TBL_Issuer">
+            <End Role="TBL_Issuer" EntitySet="TBL_Issuer" />
+            <End Role="TBL_TempDocument" EntitySet="TBL_TempDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TempDocument_TBL_ItemCode" Association="Self.FK_TBL_TempDocument_TBL_ItemCode">
+            <End Role="TBL_ItemCode" EntitySet="TBL_ItemCode" />
+            <End Role="TBL_TempDocument" EntitySet="TBL_TempDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TempDocument_TBL_Receiver" Association="Self.FK_TBL_TempDocument_TBL_Receiver">
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+            <End Role="TBL_TempDocument" EntitySet="TBL_TempDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_USERS_TBL_ROLLS" Association="Self.FK_TBL_USERS_TBL_ROLLS">
+            <End Role="TBL_ROLLS" EntitySet="TBL_ROLLS" />
+            <End Role="TBL_USERS" EntitySet="TBL_USERS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TaxModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="C__MigrationHistory">
+          <Key>
+            <PropertyRef Name="MigrationId" />
+            <PropertyRef Name="ContextKey" />
+          </Key>
+          <Property Name="MigrationId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ContextKey" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Model" Type="Binary" MaxLength="Max" FixedLength="false" Nullable="false" />
+          <Property Name="ProductVersion" Type="String" MaxLength="32" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TBL_Address">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="branchID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="country" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="governate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="regionCity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="street" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="buildingNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBL_Issuer" Relationship="Self.FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id" FromRole="TBL_Address" ToRole="TBL_Issuer" />
+          <NavigationProperty Name="TBL_Receiver" Relationship="Self.FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id" FromRole="TBL_Address" ToRole="TBL_Receiver" />
+        </EntityType>
+        <EntityType Name="TBL_Discount">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="rate" Type="Int32" Nullable="false" />
+          <Property Name="amount" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_Document">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="documentType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="documentTypeVersion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="dateTimeIssued" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="taxpayerActivityCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="internalID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="totalDiscountAmount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalSalesAmount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="netAmount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalAmount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="extraDiscountAmount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalItemsDiscountAmount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="issuer_id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="receiver_id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="taxType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="amount" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="uuid" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="status" Type="Boolean" />
+          <Property Name="reference" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBL_Receiver" Relationship="Self.FK_dbo_Documents_dbo_TBL_Receiver_receiver_id" FromRole="TBL_Document" ToRole="TBL_Receiver" />
+          <NavigationProperty Name="TBL_Issuer" Relationship="Self.FK_TBL_Document_TBL_Issuer1" FromRole="TBL_Document" ToRole="TBL_Issuer" />
+          <NavigationProperty Name="TBL_InvoiceLine" Relationship="Self.FK_TBL_InvoiceLine_TBL_Document" FromRole="TBL_Document" ToRole="TBL_InvoiceLine" />
+          <NavigationProperty Name="TBL_SubmissionDocument" Relationship="Self.FK_TBL_SubmissionDocument_TBL_Document" FromRole="TBL_Document" ToRole="TBL_SubmissionDocument" />
+          <NavigationProperty Name="TBL_TaxTotal" Relationship="Self.FK_TBL_TaxTotal_TBL_Document" FromRole="TBL_Document" ToRole="TBL_TaxTotal" />
+        </EntityType>
+        <EntityType Name="TBL_InvoiceLine">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="itemType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="itemCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="unitType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="quantity" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="internalCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="salesTotal" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="total" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="valueDifference" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="totalTaxableFees" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="netTotal" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="itemsDiscount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="unitValue_currencySold" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="unitValue_amountEGP" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="unitValue_currencyExchangeRate" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="unitValue_amountSold" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="Document_id" Type="Int32" Nullable="false" />
+          <Property Name="TaxableTaxType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TaxableAmount" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TaxableSubType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TaxableRate" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="TBL_Document" Relationship="Self.FK_TBL_InvoiceLine_TBL_Document" FromRole="TBL_InvoiceLine" ToRole="TBL_Document" />
+          <NavigationProperty Name="TBL_ItemCode" Relationship="Self.FK_TBL_InvoiceLine_TBL_ItemCode" FromRole="TBL_InvoiceLine" ToRole="TBL_ItemCode" />
+          <NavigationProperty Name="TBL_TaxableItem" Relationship="Self.FK_TBL_TaxableItem_TBL_InvoiceLine1" FromRole="TBL_InvoiceLine" ToRole="TBL_TaxableItem" />
+        </EntityType>
+        <EntityType Name="TBL_Issuer">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="address_branchID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TBL_Address" Relationship="Self.FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id" FromRole="TBL_Issuer" ToRole="TBL_Address" />
+          <NavigationProperty Name="TBL_Document" Relationship="Self.FK_TBL_Document_TBL_Issuer1" FromRole="TBL_Issuer" ToRole="TBL_Document" />
+          <NavigationProperty Name="TBL_TempDocument" Relationship="Self.FK_TBL_TempDocument_TBL_Issuer" FromRole="TBL_Issuer" ToRole="TBL_TempDocument" />
+        </EntityType>
+        <EntityType Name="TBL_ItemCode">
+          <Key>
+            <PropertyRef Name="itemCode" />
+          </Key>
+          <Property Name="itemCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="internalID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="codeType" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="GPCCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NameAr" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="AmountEGP" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="UnitType" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="CurrencySold" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="ExchangeRate" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="amountSold" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <NavigationProperty Name="TBL_InvoiceLine" Relationship="Self.FK_TBL_InvoiceLine_TBL_ItemCode" FromRole="TBL_ItemCode" ToRole="TBL_InvoiceLine" />
+          <NavigationProperty Name="TBL_ReceiverTax" Relationship="Self.FK_TBL_ReceiverTax_TBL_ItemCode" FromRole="TBL_ItemCode" ToRole="TBL_ReceiverTax" />
+          <NavigationProperty Name="TBL_TempDocument" Relationship="Self.FK_TBL_TempDocument_TBL_ItemCode" FromRole="TBL_ItemCode" ToRole="TBL_TempDocument" />
+        </EntityType>
+        <EntityType Name="TBL_Receiver">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="address_branchID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address_id" Type="Int32" Nullable="false" />
+          <Property Name="Group_ID" Type="Int64" />
+          <NavigationProperty Name="TBL_Address" Relationship="Self.FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id" FromRole="TBL_Receiver" ToRole="TBL_Address" />
+          <NavigationProperty Name="TBL_Document" Relationship="Self.FK_dbo_Documents_dbo_TBL_Receiver_receiver_id" FromRole="TBL_Receiver" ToRole="TBL_Document" />
+          <NavigationProperty Name="TBL_TaxGroup" Relationship="Self.FK_TBL_Receiver_TBL_TaxGroup" FromRole="TBL_Receiver" ToRole="TBL_TaxGroup" />
+          <NavigationProperty Name="TBL_TempDocument" Relationship="Self.FK_TBL_TempDocument_TBL_Receiver" FromRole="TBL_Receiver" ToRole="TBL_TempDocument" />
+        </EntityType>
+        <EntityType Name="TBL_ReceiverTax">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TaxType_ID" Type="Int32" Nullable="false" />
+          <Property Name="TaxSubType_ID" Type="Int32" Nullable="false" />
+          <Property Name="Value" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="Group_ID" Type="Int64" />
+          <Property Name="ItemCode_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AllInvoice" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="TBL_ItemCode" Relationship="Self.FK_TBL_ReceiverTax_TBL_ItemCode" FromRole="TBL_ReceiverTax" ToRole="TBL_ItemCode" />
+          <NavigationProperty Name="TBL_TaxGroup" Relationship="Self.FK_TBL_ReceiverTax_TBL_TaxGroup" FromRole="TBL_ReceiverTax" ToRole="TBL_TaxGroup" />
+          <NavigationProperty Name="TBL_TaxSubType" Relationship="Self.FK_TBL_ReceiverTax_TBL_TaxSubType" FromRole="TBL_ReceiverTax" ToRole="TBL_TaxSubType" />
+          <NavigationProperty Name="TBL_TaxType" Relationship="Self.FK_TBL_ReceiverTax_TBL_TaxType1" FromRole="TBL_ReceiverTax" ToRole="TBL_TaxType" />
+        </EntityType>
+        <EntityType Name="TBL_ROLLS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Roll" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TBL_USERS" Relationship="Self.FK_TBL_USERS_TBL_ROLLS" FromRole="TBL_ROLLS" ToRole="TBL_USERS" />
+        </EntityType>
+        <EntityType Name="TBL_SubmissionDocument">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="accepted" Type="Boolean" Nullable="false" />
+          <Property Name="uuid" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="longId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="internalId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="hashKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="errorMessage" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="document_ID" Type="Int32" />
+          <NavigationProperty Name="TBL_Document" Relationship="Self.FK_TBL_SubmissionDocument_TBL_Document" FromRole="TBL_SubmissionDocument" ToRole="TBL_Document" />
+        </EntityType>
+        <EntityType Name="TBL_TaxableItem">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="amount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="subType_ID" Type="Int32" Nullable="false" />
+          <Property Name="rate" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="item_id" Type="Int32" Nullable="false" />
+          <Property Name="taxType_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TBL_InvoiceLine" Relationship="Self.FK_TBL_TaxableItem_TBL_InvoiceLine1" FromRole="TBL_TaxableItem" ToRole="TBL_InvoiceLine" />
+          <NavigationProperty Name="TBL_TaxSubType" Relationship="Self.FK_TBL_TaxableItem_TBL_TaxSubType" FromRole="TBL_TaxableItem" ToRole="TBL_TaxSubType" />
+          <NavigationProperty Name="TBL_TaxType" Relationship="Self.FK_TBL_TaxableItem_TBL_TaxType" FromRole="TBL_TaxableItem" ToRole="TBL_TaxType" />
+        </EntityType>
+        <EntityType Name="TBL_TaxGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TBL_Receiver" Relationship="Self.FK_TBL_Receiver_TBL_TaxGroup" FromRole="TBL_TaxGroup" ToRole="TBL_Receiver" />
+          <NavigationProperty Name="TBL_ReceiverTax" Relationship="Self.FK_TBL_ReceiverTax_TBL_TaxGroup" FromRole="TBL_TaxGroup" ToRole="TBL_ReceiverTax" />
+        </EntityType>
+        <EntityType Name="TBL_TaxSubType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="TaxType_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TBL_ReceiverTax" Relationship="Self.FK_TBL_ReceiverTax_TBL_TaxSubType" FromRole="TBL_TaxSubType" ToRole="TBL_ReceiverTax" />
+          <NavigationProperty Name="TBL_TaxableItem" Relationship="Self.FK_TBL_TaxableItem_TBL_TaxSubType" FromRole="TBL_TaxSubType" ToRole="TBL_TaxableItem" />
+          <NavigationProperty Name="TBL_TaxType" Relationship="Self.FK_TBL_TaxSubType_TBL_TaxType" FromRole="TBL_TaxSubType" ToRole="TBL_TaxType" />
+        </EntityType>
+        <EntityType Name="TBL_TaxTotal">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="taxType_ID" Type="Int32" Nullable="false" />
+          <Property Name="amount" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="Document_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TBL_Document" Relationship="Self.FK_TBL_TaxTotal_TBL_Document" FromRole="TBL_TaxTotal" ToRole="TBL_Document" />
+          <NavigationProperty Name="TBL_TaxType" Relationship="Self.FK_TBL_TaxTotal_TBL_TaxType" FromRole="TBL_TaxTotal" ToRole="TBL_TaxType" />
+        </EntityType>
+        <EntityType Name="TBL_TaxType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TBL_ReceiverTax" Relationship="Self.FK_TBL_ReceiverTax_TBL_TaxType1" FromRole="TBL_TaxType" ToRole="TBL_ReceiverTax" />
+          <NavigationProperty Name="TBL_TaxableItem" Relationship="Self.FK_TBL_TaxableItem_TBL_TaxType" FromRole="TBL_TaxType" ToRole="TBL_TaxableItem" />
+          <NavigationProperty Name="TBL_TaxSubType" Relationship="Self.FK_TBL_TaxSubType_TBL_TaxType" FromRole="TBL_TaxType" ToRole="TBL_TaxSubType" />
+          <NavigationProperty Name="TBL_TaxTotal" Relationship="Self.FK_TBL_TaxTotal_TBL_TaxType" FromRole="TBL_TaxType" ToRole="TBL_TaxTotal" />
+        </EntityType>
+        <EntityType Name="TBL_TempDocument">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="dateTimeIssued" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="internalID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="issuer_id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="receiver_id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="itemCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="quantity" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <NavigationProperty Name="TBL_Issuer" Relationship="Self.FK_TBL_TempDocument_TBL_Issuer" FromRole="TBL_TempDocument" ToRole="TBL_Issuer" />
+          <NavigationProperty Name="TBL_ItemCode" Relationship="Self.FK_TBL_TempDocument_TBL_ItemCode" FromRole="TBL_TempDocument" ToRole="TBL_ItemCode" />
+          <NavigationProperty Name="TBL_Receiver" Relationship="Self.FK_TBL_TempDocument_TBL_Receiver" FromRole="TBL_TempDocument" ToRole="TBL_Receiver" />
+        </EntityType>
+        <EntityType Name="TBL_UnitValue">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="currencySold" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="amountEGP" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="currencyExchangeRate" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="amountSold" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TBL_USERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Alias" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Roll_ID" Type="Int64" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TBL_ROLLS" Relationship="Self.FK_TBL_USERS_TBL_ROLLS" FromRole="TBL_USERS" ToRole="TBL_ROLLS" />
+        </EntityType>
+        <Association Name="FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id">
+          <End Role="TBL_Address" Type="Self.TBL_Address" Multiplicity="1" />
+          <End Role="TBL_Issuer" Type="Self.TBL_Issuer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Address">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_Issuer">
+              <PropertyRef Name="Address_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id">
+          <End Role="TBL_Address" Type="Self.TBL_Address" Multiplicity="1" />
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Address">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_Receiver">
+              <PropertyRef Name="Address_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_Documents_dbo_TBL_Receiver_receiver_id">
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="0..1" />
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Receiver">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_Document">
+              <PropertyRef Name="receiver_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Document_TBL_Issuer1">
+          <End Role="TBL_Issuer" Type="Self.TBL_Issuer" Multiplicity="1" />
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Issuer">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_Document">
+              <PropertyRef Name="issuer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_InvoiceLine_TBL_Document">
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_InvoiceLine" Type="Self.TBL_InvoiceLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Document">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_InvoiceLine">
+              <PropertyRef Name="Document_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_SubmissionDocument_TBL_Document">
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_SubmissionDocument" Type="Self.TBL_SubmissionDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Document">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_SubmissionDocument">
+              <PropertyRef Name="document_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxTotal_TBL_Document">
+          <End Role="TBL_Document" Type="Self.TBL_Document" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_TaxTotal" Type="Self.TBL_TaxTotal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Document">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_TaxTotal">
+              <PropertyRef Name="Document_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_InvoiceLine_TBL_ItemCode">
+          <End Role="TBL_ItemCode" Type="Self.TBL_ItemCode" Multiplicity="1" />
+          <End Role="TBL_InvoiceLine" Type="Self.TBL_InvoiceLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ItemCode">
+              <PropertyRef Name="itemCode" />
+            </Principal>
+            <Dependent Role="TBL_InvoiceLine">
+              <PropertyRef Name="itemCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxableItem_TBL_InvoiceLine1">
+          <End Role="TBL_InvoiceLine" Type="Self.TBL_InvoiceLine" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TBL_TaxableItem" Type="Self.TBL_TaxableItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_InvoiceLine">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_TaxableItem">
+              <PropertyRef Name="item_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TempDocument_TBL_Issuer">
+          <End Role="TBL_Issuer" Type="Self.TBL_Issuer" Multiplicity="1" />
+          <End Role="TBL_TempDocument" Type="Self.TBL_TempDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Issuer">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="TBL_TempDocument">
+              <PropertyRef Name="issuer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_ItemCode">
+          <End Role="TBL_ItemCode" Type="Self.TBL_ItemCode" Multiplicity="0..1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ItemCode">
+              <PropertyRef Name="itemCode" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="ItemCode_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TempDocument_TBL_ItemCode">
+          <End Role="TBL_ItemCode" Type="Self.TBL_ItemCode" Multiplicity="1" />
+          <End Role="TBL_TempDocument" Type="Self.TBL_TempDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ItemCode">
+              <PropertyRef Name="itemCode" />
+            </Principal>
+            <Dependent Role="TBL_TempDocument">
+              <PropertyRef Name="itemCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Receiver_TBL_TaxGroup">
+          <End Role="TBL_TaxGroup" Type="Self.TBL_TaxGroup" Multiplicity="0..1" />
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_Receiver">
+              <PropertyRef Name="Group_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TempDocument_TBL_Receiver">
+          <End Role="TBL_Receiver" Type="Self.TBL_Receiver" Multiplicity="1" />
+          <End Role="TBL_TempDocument" Type="Self.TBL_TempDocument" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Receiver">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TempDocument">
+              <PropertyRef Name="receiver_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_TaxGroup">
+          <End Role="TBL_TaxGroup" Type="Self.TBL_TaxGroup" Multiplicity="0..1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="Group_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_TaxSubType">
+          <End Role="TBL_TaxSubType" Type="Self.TBL_TaxSubType" Multiplicity="1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxSubType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="TaxSubType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_ReceiverTax_TBL_TaxType1">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_ReceiverTax" Type="Self.TBL_ReceiverTax" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_ReceiverTax">
+              <PropertyRef Name="TaxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_USERS_TBL_ROLLS">
+          <End Role="TBL_ROLLS" Type="Self.TBL_ROLLS" Multiplicity="1" />
+          <End Role="TBL_USERS" Type="Self.TBL_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_ROLLS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_USERS">
+              <PropertyRef Name="Roll_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxableItem_TBL_TaxSubType">
+          <End Role="TBL_TaxSubType" Type="Self.TBL_TaxSubType" Multiplicity="1" />
+          <End Role="TBL_TaxableItem" Type="Self.TBL_TaxableItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxSubType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxableItem">
+              <PropertyRef Name="subType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxableItem_TBL_TaxType">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_TaxableItem" Type="Self.TBL_TaxableItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxableItem">
+              <PropertyRef Name="taxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxSubType_TBL_TaxType">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_TaxSubType" Type="Self.TBL_TaxSubType" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxSubType">
+              <PropertyRef Name="TaxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_TaxTotal_TBL_TaxType">
+          <End Role="TBL_TaxType" Type="Self.TBL_TaxType" Multiplicity="1" />
+          <End Role="TBL_TaxTotal" Type="Self.TBL_TaxTotal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_TaxType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_TaxTotal">
+              <PropertyRef Name="taxType_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="TaxEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="C__MigrationHistory" EntityType="Self.C__MigrationHistory" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="TBL_Address" EntityType="Self.TBL_Address" />
+          <EntitySet Name="TBL_Discount" EntityType="Self.TBL_Discount" />
+          <EntitySet Name="TBL_Document" EntityType="Self.TBL_Document" />
+          <EntitySet Name="TBL_InvoiceLine" EntityType="Self.TBL_InvoiceLine" />
+          <EntitySet Name="TBL_Issuer" EntityType="Self.TBL_Issuer" />
+          <EntitySet Name="TBL_ItemCode" EntityType="Self.TBL_ItemCode" />
+          <EntitySet Name="TBL_Receiver" EntityType="Self.TBL_Receiver" />
+          <EntitySet Name="TBL_ReceiverTax" EntityType="Self.TBL_ReceiverTax" />
+          <EntitySet Name="TBL_ROLLS" EntityType="Self.TBL_ROLLS" />
+          <EntitySet Name="TBL_SubmissionDocument" EntityType="Self.TBL_SubmissionDocument" />
+          <EntitySet Name="TBL_TaxableItem" EntityType="Self.TBL_TaxableItem" />
+          <EntitySet Name="TBL_TaxGroup" EntityType="Self.TBL_TaxGroup" />
+          <EntitySet Name="TBL_TaxSubType" EntityType="Self.TBL_TaxSubType" />
+          <EntitySet Name="TBL_TaxTotal" EntityType="Self.TBL_TaxTotal" />
+          <EntitySet Name="TBL_TaxType" EntityType="Self.TBL_TaxType" />
+          <EntitySet Name="TBL_TempDocument" EntityType="Self.TBL_TempDocument" />
+          <EntitySet Name="TBL_UnitValue" EntityType="Self.TBL_UnitValue" />
+          <EntitySet Name="TBL_USERS" EntityType="Self.TBL_USERS" />
+          <AssociationSet Name="FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id" Association="Self.FK_dbo_TBL_Issuer_dbo_TBL_Address_Address_id">
+            <End Role="TBL_Address" EntitySet="TBL_Address" />
+            <End Role="TBL_Issuer" EntitySet="TBL_Issuer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id" Association="Self.FK_dbo_TBL_Receiver_dbo_TBL_Address_Address_id">
+            <End Role="TBL_Address" EntitySet="TBL_Address" />
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_Documents_dbo_TBL_Receiver_receiver_id" Association="Self.FK_dbo_Documents_dbo_TBL_Receiver_receiver_id">
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Document_TBL_Issuer1" Association="Self.FK_TBL_Document_TBL_Issuer1">
+            <End Role="TBL_Issuer" EntitySet="TBL_Issuer" />
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_InvoiceLine_TBL_Document" Association="Self.FK_TBL_InvoiceLine_TBL_Document">
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+            <End Role="TBL_InvoiceLine" EntitySet="TBL_InvoiceLine" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_SubmissionDocument_TBL_Document" Association="Self.FK_TBL_SubmissionDocument_TBL_Document">
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+            <End Role="TBL_SubmissionDocument" EntitySet="TBL_SubmissionDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxTotal_TBL_Document" Association="Self.FK_TBL_TaxTotal_TBL_Document">
+            <End Role="TBL_Document" EntitySet="TBL_Document" />
+            <End Role="TBL_TaxTotal" EntitySet="TBL_TaxTotal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_InvoiceLine_TBL_ItemCode" Association="Self.FK_TBL_InvoiceLine_TBL_ItemCode">
+            <End Role="TBL_ItemCode" EntitySet="TBL_ItemCode" />
+            <End Role="TBL_InvoiceLine" EntitySet="TBL_InvoiceLine" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxableItem_TBL_InvoiceLine1" Association="Self.FK_TBL_TaxableItem_TBL_InvoiceLine1">
+            <End Role="TBL_InvoiceLine" EntitySet="TBL_InvoiceLine" />
+            <End Role="TBL_TaxableItem" EntitySet="TBL_TaxableItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TempDocument_TBL_Issuer" Association="Self.FK_TBL_TempDocument_TBL_Issuer">
+            <End Role="TBL_Issuer" EntitySet="TBL_Issuer" />
+            <End Role="TBL_TempDocument" EntitySet="TBL_TempDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_ItemCode" Association="Self.FK_TBL_ReceiverTax_TBL_ItemCode">
+            <End Role="TBL_ItemCode" EntitySet="TBL_ItemCode" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TempDocument_TBL_ItemCode" Association="Self.FK_TBL_TempDocument_TBL_ItemCode">
+            <End Role="TBL_ItemCode" EntitySet="TBL_ItemCode" />
+            <End Role="TBL_TempDocument" EntitySet="TBL_TempDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Receiver_TBL_TaxGroup" Association="Self.FK_TBL_Receiver_TBL_TaxGroup">
+            <End Role="TBL_TaxGroup" EntitySet="TBL_TaxGroup" />
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TempDocument_TBL_Receiver" Association="Self.FK_TBL_TempDocument_TBL_Receiver">
+            <End Role="TBL_Receiver" EntitySet="TBL_Receiver" />
+            <End Role="TBL_TempDocument" EntitySet="TBL_TempDocument" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_TaxGroup" Association="Self.FK_TBL_ReceiverTax_TBL_TaxGroup">
+            <End Role="TBL_TaxGroup" EntitySet="TBL_TaxGroup" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_TaxSubType" Association="Self.FK_TBL_ReceiverTax_TBL_TaxSubType">
+            <End Role="TBL_TaxSubType" EntitySet="TBL_TaxSubType" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_ReceiverTax_TBL_TaxType1" Association="Self.FK_TBL_ReceiverTax_TBL_TaxType1">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_ReceiverTax" EntitySet="TBL_ReceiverTax" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_USERS_TBL_ROLLS" Association="Self.FK_TBL_USERS_TBL_ROLLS">
+            <End Role="TBL_ROLLS" EntitySet="TBL_ROLLS" />
+            <End Role="TBL_USERS" EntitySet="TBL_USERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxableItem_TBL_TaxSubType" Association="Self.FK_TBL_TaxableItem_TBL_TaxSubType">
+            <End Role="TBL_TaxSubType" EntitySet="TBL_TaxSubType" />
+            <End Role="TBL_TaxableItem" EntitySet="TBL_TaxableItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxableItem_TBL_TaxType" Association="Self.FK_TBL_TaxableItem_TBL_TaxType">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_TaxableItem" EntitySet="TBL_TaxableItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxSubType_TBL_TaxType" Association="Self.FK_TBL_TaxSubType_TBL_TaxType">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_TaxSubType" EntitySet="TBL_TaxSubType" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_TaxTotal_TBL_TaxType" Association="Self.FK_TBL_TaxTotal_TBL_TaxType">
+            <End Role="TBL_TaxType" EntitySet="TBL_TaxType" />
+            <End Role="TBL_TaxTotal" EntitySet="TBL_TaxTotal" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="TaxModelStoreContainer" CdmEntityContainer="TaxEntities">
+          <EntitySetMapping Name="C__MigrationHistory">
+            <EntityTypeMapping TypeName="TaxModel.C__MigrationHistory">
+              <MappingFragment StoreEntitySet="__MigrationHistory">
+                <ScalarProperty Name="MigrationId" ColumnName="MigrationId" />
+                <ScalarProperty Name="ContextKey" ColumnName="ContextKey" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="ProductVersion" ColumnName="ProductVersion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="TaxModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Address">
+            <EntityTypeMapping TypeName="TaxModel.TBL_Address">
+              <MappingFragment StoreEntitySet="TBL_Address">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="branchID" ColumnName="branchID" />
+                <ScalarProperty Name="country" ColumnName="country" />
+                <ScalarProperty Name="governate" ColumnName="governate" />
+                <ScalarProperty Name="regionCity" ColumnName="regionCity" />
+                <ScalarProperty Name="street" ColumnName="street" />
+                <ScalarProperty Name="buildingNumber" ColumnName="buildingNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Discount">
+            <EntityTypeMapping TypeName="TaxModel.TBL_Discount">
+              <MappingFragment StoreEntitySet="TBL_Discount">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="rate" ColumnName="rate" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Document">
+            <EntityTypeMapping TypeName="TaxModel.TBL_Document">
+              <MappingFragment StoreEntitySet="TBL_Document">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="documentType" ColumnName="documentType" />
+                <ScalarProperty Name="documentTypeVersion" ColumnName="documentTypeVersion" />
+                <ScalarProperty Name="dateTimeIssued" ColumnName="dateTimeIssued" />
+                <ScalarProperty Name="taxpayerActivityCode" ColumnName="taxpayerActivityCode" />
+                <ScalarProperty Name="internalID" ColumnName="internalID" />
+                <ScalarProperty Name="totalDiscountAmount" ColumnName="totalDiscountAmount" />
+                <ScalarProperty Name="totalSalesAmount" ColumnName="totalSalesAmount" />
+                <ScalarProperty Name="netAmount" ColumnName="netAmount" />
+                <ScalarProperty Name="totalAmount" ColumnName="totalAmount" />
+                <ScalarProperty Name="extraDiscountAmount" ColumnName="extraDiscountAmount" />
+                <ScalarProperty Name="totalItemsDiscountAmount" ColumnName="totalItemsDiscountAmount" />
+                <ScalarProperty Name="issuer_id" ColumnName="issuer_id" />
+                <ScalarProperty Name="receiver_id" ColumnName="receiver_id" />
+                <ScalarProperty Name="taxType" ColumnName="taxType" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="uuid" ColumnName="uuid" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="reference" ColumnName="reference" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_InvoiceLine">
+            <EntityTypeMapping TypeName="TaxModel.TBL_InvoiceLine">
+              <MappingFragment StoreEntitySet="TBL_InvoiceLine">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="itemType" ColumnName="itemType" />
+                <ScalarProperty Name="itemCode" ColumnName="itemCode" />
+                <ScalarProperty Name="unitType" ColumnName="unitType" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="internalCode" ColumnName="internalCode" />
+                <ScalarProperty Name="salesTotal" ColumnName="salesTotal" />
+                <ScalarProperty Name="total" ColumnName="total" />
+                <ScalarProperty Name="valueDifference" ColumnName="valueDifference" />
+                <ScalarProperty Name="totalTaxableFees" ColumnName="totalTaxableFees" />
+                <ScalarProperty Name="netTotal" ColumnName="netTotal" />
+                <ScalarProperty Name="itemsDiscount" ColumnName="itemsDiscount" />
+                <ScalarProperty Name="unitValue_currencySold" ColumnName="unitValue_currencySold" />
+                <ScalarProperty Name="unitValue_amountEGP" ColumnName="unitValue_amountEGP" />
+                <ScalarProperty Name="unitValue_currencyExchangeRate" ColumnName="unitValue_currencyExchangeRate" />
+                <ScalarProperty Name="unitValue_amountSold" ColumnName="unitValue_amountSold" />
+                <ScalarProperty Name="Document_id" ColumnName="Document_id" />
+                <ScalarProperty Name="TaxableTaxType" ColumnName="TaxableTaxType" />
+                <ScalarProperty Name="TaxableAmount" ColumnName="TaxableAmount" />
+                <ScalarProperty Name="TaxableSubType" ColumnName="TaxableSubType" />
+                <ScalarProperty Name="TaxableRate" ColumnName="TaxableRate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Issuer">
+            <EntityTypeMapping TypeName="TaxModel.TBL_Issuer">
+              <MappingFragment StoreEntitySet="TBL_Issuer">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="address_branchID" ColumnName="address_branchID" />
+                <ScalarProperty Name="Address_id" ColumnName="Address_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_ItemCode">
+            <EntityTypeMapping TypeName="TaxModel.TBL_ItemCode">
+              <MappingFragment StoreEntitySet="TBL_ItemCode">
+                <ScalarProperty Name="itemCode" ColumnName="itemCode" />
+                <ScalarProperty Name="internalID" ColumnName="internalID" />
+                <ScalarProperty Name="codeType" ColumnName="codeType" />
+                <ScalarProperty Name="GPCCode" ColumnName="GPCCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="NameAr" ColumnName="NameAr" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="AmountEGP" ColumnName="AmountEGP" />
+                <ScalarProperty Name="UnitType" ColumnName="UnitType" />
+                <ScalarProperty Name="CurrencySold" ColumnName="CurrencySold" />
+                <ScalarProperty Name="ExchangeRate" ColumnName="ExchangeRate" />
+                <ScalarProperty Name="amountSold" ColumnName="amountSold" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Receiver">
+            <EntityTypeMapping TypeName="TaxModel.TBL_Receiver">
+              <MappingFragment StoreEntitySet="TBL_Receiver">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="address_branchID" ColumnName="address_branchID" />
+                <ScalarProperty Name="Address_id" ColumnName="Address_id" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_ReceiverTax">
+            <EntityTypeMapping TypeName="TaxModel.TBL_ReceiverTax">
+              <MappingFragment StoreEntitySet="TBL_ReceiverTax">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="TaxType_ID" ColumnName="TaxType_ID" />
+                <ScalarProperty Name="TaxSubType_ID" ColumnName="TaxSubType_ID" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+                <ScalarProperty Name="ItemCode_ID" ColumnName="ItemCode_ID" />
+                <ScalarProperty Name="AllInvoice" ColumnName="AllInvoice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_ROLLS">
+            <EntityTypeMapping TypeName="TaxModel.TBL_ROLLS">
+              <MappingFragment StoreEntitySet="TBL_ROLLS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Roll" ColumnName="Roll" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_SubmissionDocument">
+            <EntityTypeMapping TypeName="TaxModel.TBL_SubmissionDocument">
+              <MappingFragment StoreEntitySet="TBL_SubmissionDocument">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="accepted" ColumnName="accepted" />
+                <ScalarProperty Name="uuid" ColumnName="uuid" />
+                <ScalarProperty Name="longId" ColumnName="longId" />
+                <ScalarProperty Name="internalId" ColumnName="internalId" />
+                <ScalarProperty Name="hashKey" ColumnName="hashKey" />
+                <ScalarProperty Name="errorMessage" ColumnName="errorMessage" />
+                <ScalarProperty Name="document_ID" ColumnName="document_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_TaxableItem">
+            <EntityTypeMapping TypeName="TaxModel.TBL_TaxableItem">
+              <MappingFragment StoreEntitySet="TBL_TaxableItem">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="subType_ID" ColumnName="subType_ID" />
+                <ScalarProperty Name="rate" ColumnName="rate" />
+                <ScalarProperty Name="item_id" ColumnName="item_id" />
+                <ScalarProperty Name="taxType_ID" ColumnName="taxType_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_TaxGroup">
+            <EntityTypeMapping TypeName="TaxModel.TBL_TaxGroup">
+              <MappingFragment StoreEntitySet="TBL_TaxGroup">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_TaxSubType">
+            <EntityTypeMapping TypeName="TaxModel.TBL_TaxSubType">
+              <MappingFragment StoreEntitySet="TBL_TaxSubType">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NameAr" ColumnName="NameAr" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="TaxType_ID" ColumnName="TaxType_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_TaxTotal">
+            <EntityTypeMapping TypeName="TaxModel.TBL_TaxTotal">
+              <MappingFragment StoreEntitySet="TBL_TaxTotal">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="taxType_ID" ColumnName="taxType_ID" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="Document_ID" ColumnName="Document_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_TaxType">
+            <EntityTypeMapping TypeName="TaxModel.TBL_TaxType">
+              <MappingFragment StoreEntitySet="TBL_TaxType">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NameAr" ColumnName="NameAr" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_TempDocument">
+            <EntityTypeMapping TypeName="TaxModel.TBL_TempDocument">
+              <MappingFragment StoreEntitySet="TBL_TempDocument">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="dateTimeIssued" ColumnName="dateTimeIssued" />
+                <ScalarProperty Name="internalID" ColumnName="internalID" />
+                <ScalarProperty Name="issuer_id" ColumnName="issuer_id" />
+                <ScalarProperty Name="receiver_id" ColumnName="receiver_id" />
+                <ScalarProperty Name="itemCode" ColumnName="itemCode" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_UnitValue">
+            <EntityTypeMapping TypeName="TaxModel.TBL_UnitValue">
+              <MappingFragment StoreEntitySet="TBL_UnitValue">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="currencySold" ColumnName="currencySold" />
+                <ScalarProperty Name="amountEGP" ColumnName="amountEGP" />
+                <ScalarProperty Name="currencyExchangeRate" ColumnName="currencyExchangeRate" />
+                <ScalarProperty Name="amountSold" ColumnName="amountSold" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_USERS">
+            <EntityTypeMapping TypeName="TaxModel.TBL_USERS">
+              <MappingFragment StoreEntitySet="TBL_USERS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Alias" ColumnName="Alias" />
+                <ScalarProperty Name="Roll_ID" ColumnName="Roll_ID" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -17,8 +17,8 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TBL_CUSTOMERTYPE()
         {
-            this.TBL_CUSTOMER = new HashSet<TBL_CUSTOMER>();
             this.TBL_EXTRAFEES = new HashSet<TBL_EXTRAFEES>();
+            this.TBL_CUSTOMER = new HashSet<TBL_CUSTOMER>();
         }
     
         public long ID { get; set; }
@@ -28,8 +28,8 @@ namespace DynamicsTrade.Models
     
         public virtual AspNetUser AspNetUser { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_CUSTOMER> TBL_CUSTOMER { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_EXTRAFEES> TBL_EXTRAFEES { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_CUSTOMER> TBL_CUSTOMER { get; set; }
     }
 }

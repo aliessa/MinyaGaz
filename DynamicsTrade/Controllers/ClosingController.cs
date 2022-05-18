@@ -10,6 +10,8 @@ using System.Web.Mvc;
 using DynamicsTrade.Models;
 using Microsoft.AspNet.Identity;
 using System.Data.Entity.Migrations;
+using Microsoft.Reporting.WebForms;
+using System.IO;
 
 namespace DynamicsTrade.Controllers
 {
@@ -20,6 +22,8 @@ namespace DynamicsTrade.Controllers
         // GET: Closing
         public async Task<ActionResult> Index()
         {
+            ViewBag.Error = TempData["Error"];
+            ViewBag.Message = TempData["Message"];
             var tBL_CLOSING = db.TBL_CLOSING.Include(t => t.AspNetUser);
             return View(await tBL_CLOSING.ToListAsync());
         }
@@ -48,7 +52,7 @@ namespace DynamicsTrade.Controllers
         // GET: Closing/Create
         public ActionResult Create()
         {
-            ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email");
+
             return View();
         }
 
@@ -57,11 +61,13 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Create([Bind(Include = "ID,Date,CreateDate,User_ID")] TBL_CLOSING tBL_CLOSING)
+        public async Task<ActionResult> Create([Bind(Include = "ID,Date")] TBL_CLOSING tBL_CLOSING)
         {
             if (ModelState.IsValid)
             {
                 tBL_CLOSING.Date = new DateTime(tBL_CLOSING.Date.Year, tBL_CLOSING.Date.Month, 1);
+                tBL_CLOSING.User_ID = User.Identity.GetUserId();
+                tBL_CLOSING.CreateDate = DateTime.Now;
                 db.TBL_CLOSING.Add(tBL_CLOSING);
                 await db.SaveChangesAsync();
                 List<TBL_CUSTOMER> customers = db.TBL_CUSTOMER.ToList();
@@ -94,6 +100,85 @@ namespace DynamicsTrade.Controllers
 
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_CLOSING.User_ID);
             return View(tBL_CLOSING);
+        }
+
+        public ActionResult Report(int id)
+        {
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "ClosingCustomer.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_CUSTOMERCLOSING> tBL_CUSTOMERCLOSING = db.TBL_CUSTOMERCLOSING.Where(x => x.Closing_ID == id).ToList();
+            foreach (TBL_CUSTOMERCLOSING _CUSTOMERCLOSING in tBL_CUSTOMERCLOSING)
+            {
+                cm.Add(new ReportModel()
+                {
+                    ID = _CUSTOMERCLOSING.Customer_ID.ToString(),
+                    Date = _CUSTOMERCLOSING.Date,
+                    Data =_CUSTOMERCLOSING.TBL_CUSTOMER.Customer,
+                    Datal = _CUSTOMERCLOSING.TBL_CUSTOMER.regionCity,
+                    Datall = _CUSTOMERCLOSING.TBL_CUSTOMER.TaxID,
+                    Name = ((_CUSTOMERCLOSING.ReminingS*12.5)+(_CUSTOMERCLOSING.ReminingL*25)).ToString(),
+                    Number ="",
+                    Numberl="",
+                    Numberll = ""
+
+                });
+                
+            }
+
+      
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
         }
 
         // GET: Closing/Edit/5

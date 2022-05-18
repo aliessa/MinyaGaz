@@ -107,7 +107,7 @@ namespace DynamicsTrade.Controllers
                     return View(tBL_CUSTOMERSHARE);
                 }
                 db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockS += tBL_CUSTOMERSHARE.QuantityS;
-                 db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockL += tBL_CUSTOMERSHARE.QuantityL;
+                db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockL += tBL_CUSTOMERSHARE.QuantityL;
                 db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareS += tBL_CUSTOMERSHARE.QuantityS;
                 db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareL += tBL_CUSTOMERSHARE.QuantityL;
                 tBL_CUSTOMERSHARE.User_ID= User.Identity.GetUserId();
