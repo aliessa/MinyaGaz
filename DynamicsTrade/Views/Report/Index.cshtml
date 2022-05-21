@@ -65,7 +65,7 @@
             <td></td>
             <td> <input type="button" value="Resume" id="myButton" data-url="@Url.Action("CustomersData","Report", new { testid = ViewBag.Skills })" /></td>
             <td >  <input style="font-weight:bold;font-size:x-large;" id="omola-btn" type="submit" value="إجمالى الضرائب" class="btn btn-default" />  </td>
-            <td></td>
+            <td>@Html.ActionLink("test","Customerstax", "Report", new { id = ViewBag.Skills,from="1/5/2020",to="1/8/2022" },null)</td>
 
         </tr>
     </tbody>
@@ -97,7 +97,8 @@
     });
     $("#omola-btn").click(function (event) {
         event.preventDefault();
-        window.location.href = "@Url.Action("Customerstax", "Report")" + "?from=" + $("#from").val() + "&to=" + $("#to").val() + "&ttype=3";
+        String usernames = Countries
+        window.location.href = "@Url.Action("Customerstax", "Report",new {id= ViewBag.Skills as MultiSelectList })" + "?from=" + $("#from").val() + "&to=" + $("#to").val() + "&ttype=3";
     });
     $(function () {
         $('#myButton').click(function () {

@@ -1,5 +1,5 @@
 ﻿@model IEnumerable<DynamicsTrade.Models.TBL_DAMAGE>
-
+@using DynamicsTrade.Resources
 @{
     ViewBag.Title = "Index";
 }
@@ -67,9 +67,9 @@
         @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
     </td>
     <td>
-        @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
-        @Html.ActionLink("Details", "Details", new { id = item.ID }) |
-        @*@Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+        @Html.ActionLink(Resource.Edit, "Edit", new { id = item.ID }) |
+        @Html.ActionLink(Resource.Details, "Details", new { id = item.ID }) |
+        @Html.ActionLink(Resource.Print, "Report", new { id = item.ID,type="pdf" })
     </td>
 </tr>
 }

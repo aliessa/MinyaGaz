@@ -10,6 +10,8 @@ using System.Web.Mvc;
 using DynamicsTrade.Models;
 using Microsoft.AspNet.Identity;
 using System.Data.Entity.Migrations;
+using Microsoft.Reporting.WebForms;
+using System.IO;
 
 namespace DynamicsTrade.Controllers
 {
@@ -90,6 +92,10 @@ namespace DynamicsTrade.Controllers
             {
                 return HttpNotFound();
             }
+            if (tBL_DAMAGE.TBL_SHIPMENT.Completed)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             ViewBag.DamageType_ID = new SelectList(db.TBL_DAMAGETYPE, "ID", "Damage", tBL_DAMAGE.DamageType_ID);
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_DAMAGE.User_ID);
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_DAMAGE.Customer_ID);
@@ -139,7 +145,83 @@ namespace DynamicsTrade.Controllers
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_DAMAGE.Customer_ID);
             return View(tBL_DAMAGE);
         }
+        public ActionResult Report(int id, string type)
+        {
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "Damage.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            TBL_DAMAGE tBL_DAMAGE = db.TBL_DAMAGE.Where(x => x.ID == id).Include(x => x.TBL_CUSTOMER).Include(t=>t.TBL_SHIPMENT).Include(e=>e.TBL_DAMAGETYPE).FirstOrDefault();
+            
+            cm.Add(new ReportModel()
+            {
+                ID = tBL_DAMAGE.ID.ToString(),
+                Date = tBL_DAMAGE.CreateDate,
+                Data = tBL_DAMAGE.TBL_CUSTOMER.Customer,
+                Datal = tBL_DAMAGE.TBL_SHIPMENT.Driver,
+                Datall = tBL_DAMAGE.TBL_SHIPMENT.CarID,
+                Number = tBL_DAMAGE.TBL_SHIPMENT.ID.ToString(),
+                Dec = tBL_DAMAGE.TBL_CUSTOMER.ID,
+                Name = tBL_DAMAGE.TBL_DAMAGETYPE.Damage,
+                Decl = tBL_DAMAGE.Quantity,
+                Decll = tBL_DAMAGE.TBL_DAMAGETYPE.Price,
+                Num = tBL_DAMAGE.Total
 
+
+
+            });
+            //}
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
         // GET: Damage/Delete/5
         public async Task<ActionResult> Delete(long? id)
         {

@@ -227,6 +227,7 @@
     <Compile Include="Models\AspNetUserLogin.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CreateReport.cs" />
     <Compile Include="Models\CustomerMetadata.cs" />
     <Compile Include="Models\CustomerShareMetadata.cs" />
     <Compile Include="Models\CustomerTypeMetadata.cs" />
@@ -510,6 +511,8 @@
     <None Include="Properties\PublishProfiles\FTPProfile.pubxml" />
     <Content Include="Reports\CustomersShipmentTotal.rdlc" />
     <Content Include="Reports\GazIncomeTotal.rdlc" />
+    <Content Include="Reports\CustomerAccountTotal.rdlc" />
+    <EmbeddedResource Include="Reports\CustomerCash.rdlc" />
     <EmbeddedResource Include="Reports\CustomersTax.rdlc" />
     <EmbeddedResource Include="Reports\CustomersPayment.rdlc" />
     <EmbeddedResource Include="Reports\Customers.rdlc" />
@@ -701,6 +704,8 @@
     <Content Include="Views\Expenses\Edit.cshtml" />
     <Content Include="Views\Expenses\Index.cshtml" />
     <Content Include="Views\Report\_reportTax.cshtml" />
+    <Content Include="Views\Report\CustomerAccount.cshtml" />
+    <Content Include="Views\Report\Reporter.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -725,6 +730,8 @@
   <ItemGroup>
     <EmbeddedResource Include="Reports\ClosingCustomer.rdlc" />
     <Content Include="Reports\GazIncomeDetails.rdlc" />
+    <Content Include="Reports\CustomerAccountDetails.rdlc" />
+    <EmbeddedResource Include="Reports\Damage.rdlc" />
     <EmbeddedResource Include="Reports\Invoice.rdlc" />
     <EmbeddedResource Include="Reports\Shipment.rdlc" />
     <EmbeddedResource Include="Resources\Resource.resx">
