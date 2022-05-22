@@ -19,7 +19,8 @@ namespace DynamicsTrade.Controllers
         // GET: IncomingGaz
         public async Task<ActionResult> Index()
         {
-            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
+            DateTime date = DateTime.Now.Date;
+            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Where(x=>DbFunctions.TruncateTime(x.Date)==date).Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
             return View(await tBL_INCOMINGGAS.ToListAsync());
         }
 

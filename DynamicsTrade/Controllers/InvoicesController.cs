@@ -278,8 +278,27 @@ namespace DynamicsTrade.Controllers
                 receiver_id= tBL_INVOICES.TBL_CUSTOMER.TaxID
                 });
             }
+            if (tBL_TempDocuments.Count() == 0)
+            {
+                return RedirectToAction("Index", "Home");
+            }
             Taxdb.TBL_TempDocument.AddRange(tBL_TempDocuments);
             await Taxdb.SaveChangesAsync();
+
+            long invid = tBL_INVOICES.ID;
+            long idtest = tBL_TempDocuments.FirstOrDefault().ID;
+            if (Taxdb.TBL_TempDocument.Where(x=>x.ID==idtest).Count()>0)
+            {
+                return RedirectToAction("Index","Invoices");
+            }
+            else
+            {
+                return RedirectToAction("SendTax", new {id= invid });
+                
+            }
+
+            
+            
 
             //string messageToCallInPatient = "The doctor is ready to see you in 5 minutes. Please wait outside room " + roomName;
             //string url = "http://google.com" ;
@@ -290,11 +309,11 @@ namespace DynamicsTrade.Controllers
             ////I don't use the response for anything right now. But I might log the response answer later on.   
             //Stream answer = webResponse.GetResponseStream();
             //StreamReader _recivedAnswer = new StreamReader(answer);
-            return RedirectToAction("Index");
+            //return RedirectToAction("Index");
         }
 
         protected override void Dispose(bool disposing)
-        {
+       {
             if (disposing)
             {
                 db.Dispose();

@@ -155,8 +155,8 @@ namespace DynamicsTrade.Controllers
                             Data = _CUSTOMER.Customer,
                             Datal = _CUSTOMER.regionCity,
                             Datall = _CUSTOMER.TaxID,
-                            Name = _CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1).LastOrDefault().QuantityS.ToString(),
-                            Number = _CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1).LastOrDefault().QuantityL.ToString(),
+                            Dec = _CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1).LastOrDefault().QuantityS,
+                            Decl = _CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1).LastOrDefault().QuantityL,
                             Numberl = "",
                             Numberll = ""
 
@@ -336,6 +336,7 @@ namespace DynamicsTrade.Controllers
 
                     if (tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).Count() > 0)
                     {
+                        
                         cm.Add(new ReportModel()
                         {
                             ID = tBL_CUSTOMER.ID.ToString(),
@@ -346,11 +347,12 @@ namespace DynamicsTrade.Controllers
                             Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
                             Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
                             Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
-                            Dec = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Date >= fromdate.Date && x.Date.Value.Date <= todate.Date).LastOrDefault().QuantityS,
-                            Decl = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Date >= fromdate.Date && x.Date.Value.Date <= todate.Date).LastOrDefault().QuantityL,
+                            Dec = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).LastOrDefault().QuantityS,
+                            Decl = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).LastOrDefault().QuantityL,
                             Decll = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
                                 (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate),
                             Name = "",
+                            
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
 
@@ -1159,7 +1161,7 @@ namespace DynamicsTrade.Controllers
                             Datall = _CUSTOMER.TaxID,
                             Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.CreateDate.Date <= fromdate.Date).LastOrDefault().QAfter,
                             Number = "",
-                            Numberl = fromdate.ToString("d")
+                            Numberl = "رصيد المتعهدين حتى تاريخ" + fromdate.ToString("d")
 
                         });
                     }

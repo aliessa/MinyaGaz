@@ -56,7 +56,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Date</Value>
+                              <Value>تاريخ</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -110,7 +110,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>ID</Value>
+                              <Value>رقم الإذن</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -164,7 +164,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Data</Value>
+                              <Value>كودالمتعهد</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -218,7 +218,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Datal</Value>
+                              <Value>الأســـــم</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -272,7 +272,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Datall</Value>
+                              <Value>المــركز</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -326,7 +326,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Dec</Value>
+                              <Value>إيــداع</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -380,7 +380,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Decl</Value>
+                              <Value>مشحون</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -434,7 +434,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Name</Value>
+                              <Value>الرصيد السابق</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -488,7 +488,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Number</Value>
+                              <Value>الرصيد</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
