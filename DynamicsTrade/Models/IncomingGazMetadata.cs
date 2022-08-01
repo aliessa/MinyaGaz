@@ -20,9 +20,10 @@ namespace DynamicsTrade.Models
         [Display(Name = "Name", ResourceType = typeof(Resources.Resource))]
         public string Name { get; set; }
 
+        [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         [Display(Name = "Date", ResourceType = typeof(Resources.Resource))]
-        public System.DateTime Date { get; set; }
+        public DateTime Date { get; set; }
 
         [Range(0, double.MaxValue, ErrorMessage = "The value must be greater than 0")]
         [Display(Name = "Quantity", ResourceType = typeof(Resources.Resource))]
@@ -39,8 +40,11 @@ namespace DynamicsTrade.Models
         [Display(Name = "WS_ID", ResourceType = typeof(Resources.Resource))]
         public long WS_ID { get; set; }
 
+        [Range(0, double.MaxValue, ErrorMessage = "The value must be greater than 0")]
         [Display(Name = "InvoiceNumber", ResourceType = typeof(Resources.Resource))]
         public Nullable<int> InvoiceNumber { get; set; }
+
+        [Range(0, double.MaxValue, ErrorMessage = "The value must be greater than 0")]
         [Display(Name = "ShipmentNumber", ResourceType = typeof(Resources.Resource))]
         public Nullable<int> ShipmentNumber { get; set; }
         [Display(Name = "CarID", ResourceType = typeof(Resources.Resource))]

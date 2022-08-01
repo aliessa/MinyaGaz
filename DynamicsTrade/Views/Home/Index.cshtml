@@ -1,7 +1,12 @@
-﻿@{
+﻿@using DynamicsTrade.Models
+@{
     ViewBag.Title = "Home Page";
 }
 
+@{
+    List<TBL_PAYMENT> Paymentlist = ViewBag.Paymentlist;
+
+}
 @*<div id="page-wrapper">*@
     <div class="row">
         <div class="col-lg-12">
@@ -139,9 +144,9 @@
             <!-- /.panel -->
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <i class="fa fa-bar-chart-o fa-fw"></i> Bar Chart Example
+                    <i class="fa fa-bar-chart-o fa-fw"></i> الإيداعات 
                     <div class="pull-left">
-                        <div class="btn-group">
+                        @*<div class="btn-group">
                             <button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">
                                 Actions
                                 <span class="caret"></span>
@@ -161,7 +166,7 @@
                                     <a href="#">Separated link</a>
                                 </li>
                             </ul>
-                        </div>
+                        </div>*@
                     </div>
                 </div>
                 <!-- /.panel-heading -->
@@ -179,54 +184,18 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>3326</td>
-                                            <td>10/21/2013</td>
-                                            <td>3:29 PM</td>
-                                            <td>$321.33</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3325</td>
-                                            <td>10/21/2013</td>
-                                            <td>3:20 PM</td>
-                                            <td>$234.34</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3324</td>
-                                            <td>10/21/2013</td>
-                                            <td>3:03 PM</td>
-                                            <td>$724.17</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3323</td>
-                                            <td>10/21/2013</td>
-                                            <td>3:00 PM</td>
-                                            <td>$23.71</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3322</td>
-                                            <td>10/21/2013</td>
-                                            <td>2:49 PM</td>
-                                            <td>$8345.23</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3321</td>
-                                            <td>10/21/2013</td>
-                                            <td>2:23 PM</td>
-                                            <td>$245.12</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3320</td>
-                                            <td>10/21/2013</td>
-                                            <td>2:15 PM</td>
-                                            <td>$5663.54</td>
-                                        </tr>
-                                        <tr>
-                                            <td>3319</td>
-                                            <td>10/21/2013</td>
-                                            <td>2:13 PM</td>
-                                            <td>$943.45</td>
-                                        </tr>
+                                        @foreach (TBL_PAYMENT tBL_PAYMENT in Paymentlist)
+                                        {
+                                            <tr>
+                                            <td>@tBL_PAYMENT.ID</td>
+                                            <td>@tBL_PAYMENT.Date.ToString("dd/MM/yyyy")</td>
+                                            <td>@tBL_PAYMENT.CreateDate.ToString("hh:mm:ss tt")</td>
+                                            <td>@tBL_PAYMENT.Amount</td>
+                                            </tr>
+                                        
+                                        }
+                                        
+                                        
                                     </tbody>
                                 </table>
                             </div>
@@ -243,12 +212,12 @@
                 <!-- /.panel-body -->
             </div>
             <!-- /.panel -->
-            <div class="panel panel-default">
+            <!--<div class="panel panel-default">
                 <div class="panel-heading">
                     <i class="fa fa-clock-o fa-fw"></i> Responsive Timeline
-                </div>
+                </div>-->
                 <!-- /.panel-heading -->
-                <div class="panel-body">
+                <!--<div class="panel-body">
                     <ul class="timeline">
                         <li>
                             <div class="timeline-badge">
@@ -385,19 +354,19 @@
                             </div>
                         </li>
                     </ul>
-                </div>
+                </div>-->
                 <!-- /.panel-body -->
-            </div>
+            <!--</div>-->
             <!-- /.panel -->
         </div>
         <!-- /.col-lg-8 -->
-        <div class="col-lg-4">
+        <!--<div class="col-lg-4">
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <i class="fa fa-bell fa-fw"></i> Notifications Panel
-                </div>
+                </div>-->
                 <!-- /.panel-heading -->
-                <div class="panel-body">
+                <!--<div class="panel-body">
                     <div class="list-group">
                         <a href="#" class="list-group-item">
                             <i class="fa fa-comment fa-fw"></i> New Comment
@@ -453,25 +422,25 @@
                                 <em>Yesterday</em>
                             </span>
                         </a>
-                    </div>
+                    </div>-->
                     <!-- /.list-group -->
-                    <a href="#" class="btn btn-default btn-block">View All Alerts</a>
-                </div>
+                    <!--<a href="#" class="btn btn-default btn-block">View All Alerts</a>
+                </div>-->
                 <!-- /.panel-body -->
-            </div>
+            <!--</div>-->
             <!-- /.panel -->
-            <div class="panel panel-default">
+            <!--<div class="panel panel-default">
                 <div class="panel-heading">
                     <i class="fa fa-bar-chart-o fa-fw"></i> Donut Chart Example
                 </div>
                 <div class="panel-body">
                     <div id="morris-donut-chart"></div>
                     <a href="#" class="btn btn-default btn-block">View Details</a>
-                </div>
+                </div>-->
                 <!-- /.panel-body -->
-            </div>
+            <!--</div>-->
             <!-- /.panel -->
-            <div class="chat-panel panel panel-default">
+            <!--<div class="chat-panel panel panel-default">
                 <div class="panel-heading">
                     <i class="fa fa-comments fa-fw"></i> Chat
                     <div class="btn-group pull-left">
@@ -507,9 +476,9 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div>-->
                 <!-- /.panel-heading -->
-                <div class="panel-body">
+                <!--<div class="panel-body">
                     <ul class="chat">
                         <li class="left clearfix">
                             <span class="chat-img pull-left">
@@ -576,9 +545,9 @@
                             </div>
                         </li>
                     </ul>
-                </div>
+                </div>-->
                 <!-- /.panel-body -->
-                <div class="panel-footer">
+                <!--<div class="panel-footer">
                     <div class="input-group">
                         <input id="btn-input" type="text" class="form-control input-sm" placeholder="Type your message here..." />
                         <span class="input-group-btn">
@@ -587,11 +556,11 @@
                             </button>
                         </span>
                     </div>
-                </div>
+                </div>-->
                 <!-- /.panel-footer -->
-            </div>
+            <!--</div>-->
             <!-- /.panel .chat-panel -->
-        </div>
+        <!--</div>-->
         <!-- /.col-lg-4 -->
     </div>
     <!-- /.row -->

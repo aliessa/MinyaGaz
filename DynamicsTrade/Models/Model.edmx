@@ -347,6 +347,7 @@
           <Property Name="Customer_ID" Type="bigint" Nullable="false" />
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" Nullable="false" />
           <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="Deleted" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TBL_ROLLS">
           <Key>
@@ -2217,6 +2218,7 @@
           <NavigationProperty Name="TBL_ACCOUNTS" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_ACCOUNTS" FromRole="TBL_PAYMENT" ToRole="TBL_ACCOUNTS" />
           <Property Name="Date" Type="DateTime" Precision="0" Nullable="false" />
           <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_TBL_CUSTOMER" FromRole="TBL_PAYMENT" ToRole="TBL_CUSTOMER" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
         </EntityType>
         <Association Name="FK_TBL_PAYMENT_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
@@ -3153,6 +3155,7 @@
           <EntitySetMapping Name="TBL_PAYMENT">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_PAYMENT">
               <MappingFragment StoreEntitySet="TBL_PAYMENT">
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
                 <ScalarProperty Name="Date" ColumnName="Date" />
                 <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
                 <ScalarProperty Name="User_ID" ColumnName="User_ID" />

@@ -66,7 +66,7 @@
             </div>
             <!-- /.navbar-header -->
             <ul class="nav navbar-top-links navbar-right">
-                <li class="dropdown">
+                <!--<li class="dropdown">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#">
                         <i class="fa fa-envelope fa-fw"></i> <i class="fa fa-caret-down"></i>
                     </a>
@@ -113,11 +113,11 @@
                                 <i class="fa fa-angle-right"></i>
                             </a>
                         </li>
-                    </ul>
+                    </ul>-->
                     <!-- /.dropdown-messages -->
-                </li>
+                <!--</li>-->
                 <!-- /.dropdown -->
-                <li class="dropdown">
+                <!--<li class="dropdown">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#">
                         <i class="fa fa-tasks fa-fw"></i> <i class="fa fa-caret-down"></i>
                     </a>
@@ -192,11 +192,11 @@
                                 <i class="fa fa-angle-right"></i>
                             </a>
                         </li>
-                    </ul>
+                    </ul>-->
                     <!-- /.dropdown-tasks -->
-                </li>
+                <!--</li>-->
                 <!-- /.dropdown -->
-                <li class="dropdown">
+                <!--<li class="dropdown">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#">
                         <i class="fa fa-bell fa-fw"></i> <i class="fa fa-caret-down"></i>
                     </a>
@@ -252,9 +252,9 @@
                                 <i class="fa fa-angle-right"></i>
                             </a>
                         </li>
-                    </ul>
+                    </ul>-->
                     <!-- /.dropdown-alerts -->
-                </li>
+                <!--</li>-->
                 <!-- /.dropdown -->
                 <li class="dropdown">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#">
@@ -354,8 +354,8 @@
                                     </li>
 
                                     @*<li>
-                    <a href="@Url.Action("Create", "Shipment")">@Resource.CreateNew</a>
-                </li>*@
+                                            <a href="@Url.Action("Create", "Shipment")">@Resource.CreateNew</a>
+                                        </li>*@
                                 </ul>
                                 <!-- /.nav-second-level -->
                             </li>
@@ -363,14 +363,21 @@
                                 <a href="@Url.Action("Index", "Damage")"><i class="fa fa-edit fa-fw"></i> @Resource.Damage</a>
                             </li>
                             <li>
-                                <a href="@Url.Action("WaitingOrder", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.SendInvoice </a>
+                                <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i>@Resource.SendInvoice<span class="fa arrow"></span></a>
+                                <ul class="nav nav-second-level">
+                                    <li>
+                                        <a href="@Url.Action("WaitingOrder", "Invoices")">@Resource.SendInvoice</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="@Url.Action("Creates", "Invoices")">@Resource.SendInvoiceGraduation</a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("Index", "Invoices")">@Resource.Invoice</a>
+                                    </li>
+                                </ul>
                             </li>
-                            <li>
-                                <a href="@Url.Action("Creates", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.SendInvoice </a>
-                            </li>
-                            <li>
-                                <a href="@Url.Action("Index", "Invoices")"><i class="fa fa-edit fa-fw"></i> @Resource.Invoice </a>
-                            </li>
+                           
                             <li>
                                 <a href="@Url.Action("Create", "GazStore")"><i class="fa fa-edit fa-fw"></i> @Resource.GazStore </a>
                             </li>
@@ -378,26 +385,26 @@
                                 <a href="@Url.Action("index", "Report")"><i class="fa fa-edit fa-fw"></i> @Resource.Report</a>
                             </li>
                             @*<li>
-            <a href="#"><i class="fa fa-wrench fa-fw"></i> @Resource.Configration<span class="fa arrow"></span></a>
-            <ul class="nav nav-second-level">
-                <li>
-                    <a href="@Url.Action("index", "Shipment")">@Resource.Shipment</a>
-                </li>
-                <li>
-                    <a href="@Url.Action("index", "Customer")">@Resource.Customers</a>
-                </li>
-                <li>
-                    <a href="@Url.Action("index", "Accounts")">@Resource.Accounts</a>
-                </li>
+                                    <a href="#"><i class="fa fa-wrench fa-fw"></i> @Resource.Configration<span class="fa arrow"></span></a>
+                                    <ul class="nav nav-second-level">
+                                        <li>
+                                            <a href="@Url.Action("index", "Shipment")">@Resource.Shipment</a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("index", "Customer")">@Resource.Customers</a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("index", "Accounts")">@Resource.Accounts</a>
+                                        </li>
 
-            </ul>
-        </li>*@
+                                    </ul>
+                                </li>*@
                             <li>
                                 <a href="#"><i class="fa fa-sitemap fa-fw"></i> @Resource.Configration <span class="fa arrow"></span></a>
                                 <ul class="nav nav-second-level">
                                     @*<li>
-                    <a href="#">Second Level Item</a>
-                </li>*@
+                                            <a href="#">Second Level Item</a>
+                                        </li>*@
                                     <li>
                                         <a href="#">@Resource.Customers <span class="fa arrow"></span></a>
                                         <ul class="nav nav-third-level">

@@ -9,6 +9,7 @@ using System.Web;
 using System.Web.Mvc;
 using DynamicsTrade.Models;
 using Microsoft.AspNet.Identity;
+using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
@@ -20,7 +21,7 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> Index()
         {
             DateTime date = DateTime.Now.Date;
-            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Where(x=>DbFunctions.TruncateTime(x.Date)==date).Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
+            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Where(x=>DbFunctions.TruncateTime(x.CreateDate)==date.Date).Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
             return View(await tBL_INCOMINGGAS.ToListAsync());
         }
 
@@ -84,7 +85,7 @@ namespace DynamicsTrade.Controllers
         // GET: IncomingGaz/Edit/5
         public async Task<ActionResult> Edit(long? id)
         {
-            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            //return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -104,11 +105,37 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Name,Quantity,Price,Total,WS_ID,InvoiceNumber,ShipmentNumber")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Name,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,Driver")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
         {
             if (ModelState.IsValid)
             {
-                db.Entry(tBL_INCOMINGGAS).State = EntityState.Modified;
+                TBL_INCOMINGGAS _INCOMINGGAS =  db.TBL_INCOMINGGAS.Find(tBL_INCOMINGGAS.ID);
+                if (_INCOMINGGAS.Quantity != tBL_INCOMINGGAS.Quantity)
+                {
+
+                    decimal quantity = tBL_INCOMINGGAS.Quantity - _INCOMINGGAS.Quantity;
+                    db.TBL_TRADEORDER.Where(x => x.OrderType_ID == 1).OrderByDescending(x => x.ID).FirstOrDefault().FactoryUsedShare += quantity;
+                    db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity += quantity;
+                    //if (_INCOMINGGAS.Quantity > tBL_INCOMINGGAS.Quantity)
+                    //{
+                    //    decimal quantity = _INCOMINGGAS.Quantity - tBL_INCOMINGGAS.Quantity;
+                    //    db.TBL_TRADEORDER.Where(x => x.OrderType_ID == 1).OrderByDescending(x => x.ID).FirstOrDefault().FactoryUsedShare += quantity;
+                    //    db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity += quantity;
+                    //}
+                    //else if(_INCOMINGGAS.Quantity < tBL_INCOMINGGAS.Quantity)
+                    //{
+                    //    decimal quantity = _INCOMINGGAS.Quantity - tBL_INCOMINGGAS.Quantity;
+                    //    db.TBL_TRADEORDER.Where(x => x.OrderType_ID == 1).OrderByDescending(x => x.ID).FirstOrDefault().FactoryUsedShare += quantity;
+                    //    db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity += quantity;
+                    //}
+                }
+                tBL_INCOMINGGAS.Price = db.TBL_WS.AsNoTracking().FirstOrDefault().CivilLiability + db.TBL_WS.AsNoTracking().FirstOrDefault().GazCost;
+                tBL_INCOMINGGAS.Total = tBL_INCOMINGGAS.Price * tBL_INCOMINGGAS.Quantity;
+                tBL_INCOMINGGAS.WS_ID = db.TBL_WS.AsNoTracking().FirstOrDefault().ID;
+                tBL_INCOMINGGAS.CreateDate = DateTime.Now.Date;
+                tBL_INCOMINGGAS.User_ID = User.Identity.GetUserId();
+                db.TBL_INCOMINGGAS.AddOrUpdate(tBL_INCOMINGGAS);
+                //db.Entry(tBL_INCOMINGGAS).State = EntityState.Modified;
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
             }

@@ -9,6 +9,7 @@ using System.Web;
 using System.Web.Mvc;
 using DynamicsTrade.Models;
 using Microsoft.AspNet.Identity;
+using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
@@ -20,7 +21,7 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> Index()
         {
             DateTime date = DateTime.Now.Date;
-            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.Date)==date).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER);
+            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==date).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_PAYMENT.ToListAsync());
         }
 
@@ -68,7 +69,7 @@ namespace DynamicsTrade.Controllers
                 db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance += tBL_PAYMENT.Amount;
                 db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance += tBL_PAYMENT.Amount;
                 tBL_PAYMENT.User_ID = User.Identity.GetUserId();
-                tBL_PAYMENT.CreateDate = DateTime.Now.Date;
+                tBL_PAYMENT.CreateDate = DateTime.Now;
                 db.TBL_PAYMENT.Add(tBL_PAYMENT);
                 await db.SaveChangesAsync();
                 db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() {Account_ID=tBL_PAYMENT.Account_ID,CreateDate=DateTime.Now,User_ID= User.Identity.GetUserId(),Quantity=tBL_PAYMENT.Amount,QBefore=_Account,QAfter=_Account+tBL_PAYMENT.Amount,Note=" عمليه دفع رقم "+ (tBL_PAYMENT.ID)+" فى حساب "+tBL_PAYMENT.TBL_ACCOUNTS.Account,Coustomer_ID=tBL_PAYMENT.Customer_ID });
@@ -182,7 +183,18 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
             TBL_PAYMENT tBL_PAYMENT = await db.TBL_PAYMENT.FindAsync(id);
-            db.TBL_PAYMENT.Remove(tBL_PAYMENT);
+            var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance;
+            db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance -= tBL_PAYMENT.Amount;
+            db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance -= tBL_PAYMENT.Amount;
+            db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID,
+                CreateDate = DateTime.Now,
+                User_ID = User.Identity.GetUserId(),
+                Quantity = tBL_PAYMENT.Amount,
+                QBefore = _Account, QAfter = _Account - tBL_PAYMENT.Amount,
+                Note = " حذف عمليه دفع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account,
+                Coustomer_ID = tBL_PAYMENT.Customer_ID });
+            tBL_PAYMENT.Deleted = true;
+            db.TBL_PAYMENT.AddOrUpdate(tBL_PAYMENT);
             await db.SaveChangesAsync();
             return RedirectToAction("Index");
         }

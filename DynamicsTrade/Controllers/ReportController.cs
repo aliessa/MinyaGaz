@@ -613,59 +613,71 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_CUSTOMERTRANSACTION> tBL_CUSTOMERTRANSACTIONs = db.TBL_CUSTOMERTRANSACTION
-                .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date)
-                .Include(x=>x.TBL_CUSTOMER).ToList();
-            string creditb = tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
-            string credita = tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
-
-            foreach (TBL_CUSTOMERTRANSACTION tBL_CUSTOMERTRANSACTION in tBL_CUSTOMERTRANSACTIONs)
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x=>x.TBL_CUSTOMERTRANSACTION).ToList();
+            foreach(TBL_CUSTOMER _CUSTOMER in tBL_CUSTOMERs)
             {
-                if (customersList == null || customersList.Contains(int.Parse(tBL_CUSTOMERTRANSACTION.Customer_ID.ToString())))
+                List<TBL_CUSTOMERTRANSACTION> tBL_CUSTOMERTRANSACTIONs = _CUSTOMER.TBL_CUSTOMERTRANSACTION
+                    .Where(x => x.CreateDate.Date >= fromdate.Date 
+                && x.CreateDate.Date <= todate.Date).ToList();
+                if (tBL_CUSTOMERTRANSACTIONs.Count() == 0)
                 {
-                    if (tBL_CUSTOMERTRANSACTION.ActionType)
-                    {
-                        cm.Add(new ReportModel()
-                        {
-                            ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
-                            Date = tBL_CUSTOMERTRANSACTION.CreateDate,
-                            Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
-                            Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
-                            Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
-                            Dec = tBL_CUSTOMERTRANSACTION.Quantity,
-                            Decl = 0,
-                            Name = creditb,
-                            Number = credita,
-
-                            Numberl = fromdate.ToString("d"),
-                            Numberll = todate.ToString("d")
-
-                        });
-                    }
-                    else
-                    {
-                        cm.Add(new ReportModel()
-                        {
-                            ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
-                            Date = tBL_CUSTOMERTRANSACTION.CreateDate,
-                            Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
-                            Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
-                            Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
-                            Decl = tBL_CUSTOMERTRANSACTION.Quantity,
-                            Dec = 0,
-                            Name = creditb,
-                            Number = credita,
-
-                            Numberl = fromdate.ToString("d"),
-                            Numberll = todate.ToString("d")
-
-                        });
-                    }
+                    continue;
                 }
-                
-                
+                string creditb = tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
+                string credita = tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
+
+                foreach (TBL_CUSTOMERTRANSACTION tBL_CUSTOMERTRANSACTION in tBL_CUSTOMERTRANSACTIONs)
+                {
+                    if (customersList == null || customersList.Contains(int.Parse(tBL_CUSTOMERTRANSACTION.Customer_ID.ToString())))
+                    {
+                        if (tBL_CUSTOMERTRANSACTION.ActionType)
+                        {
+                            cm.Add(new ReportModel()
+                            {
+                                ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
+                                Date = tBL_CUSTOMERTRANSACTION.CreateDate,
+                                Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                                Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
+                                Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
+                                Dec = tBL_CUSTOMERTRANSACTION.Quantity,
+                                Decl = 0,
+                                Name = creditb,
+                                Number = credita,
+
+                                Numberl = fromdate.ToString("d"),
+                                Numberll = todate.ToString("d")
+
+                            });
+                        }
+                        else
+                        {
+                            cm.Add(new ReportModel()
+                            {
+                                ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
+                                Date = tBL_CUSTOMERTRANSACTION.CreateDate,
+                                Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                                Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
+                                Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
+                                Decl = tBL_CUSTOMERTRANSACTION.Quantity,
+                                Dec = 0,
+                                Name = creditb,
+                                Number = credita,
+
+                                Numberl = fromdate.ToString("d"),
+                                Numberll = todate.ToString("d")
+
+                            });
+                        }
+                    }
+
+
+
+                }
+
 
             }
+
+
 
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 

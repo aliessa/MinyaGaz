@@ -57,7 +57,7 @@ namespace DynamicsTrade.Controllers
             }
 
             TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.FindAsync(tBL_SHIPMENT.Customer_ID);
-            if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value)
+            if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value && tBL_CUSTOMER.CreditMode==false)
             {
                 TempData["Error"] = Resources.Resource.AreSorry +"   ["+tBL_SHIPMENT.ID+"]   ";
                 TempData["Message"] = Resources.Resource.NotHaveBalance;

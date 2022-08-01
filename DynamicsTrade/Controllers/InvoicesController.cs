@@ -29,7 +29,7 @@ namespace DynamicsTrade.Controllers
         {
             ViewBag.Error = TempData["Error"];
             ViewBag.Message = TempData["Message"];
-            var tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x=>x.Completed&&x.Invoiced!=true).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
+            var tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x=>x.Completed&&x.Invoiced!=true&&x.TBL_CUSTOMER.Type_ID!=4).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_SHIPMENTs.ToListAsync());
         }
 
