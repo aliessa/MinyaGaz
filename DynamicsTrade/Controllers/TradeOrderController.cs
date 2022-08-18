@@ -127,6 +127,8 @@ namespace DynamicsTrade.Controllers
             {
                 return HttpNotFound();
             }
+            ViewBag.OrderType_ID = new SelectList(db.TBL_TRADEORDERTYPE, "ID", "TOType");
+
             return View(tBL_TRADEORDER);
         }
 

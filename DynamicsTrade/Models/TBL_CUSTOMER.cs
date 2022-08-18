@@ -17,7 +17,6 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TBL_CUSTOMER()
         {
-            this.TBL_ACCOUNTSTRANSACTION = new HashSet<TBL_ACCOUNTSTRANSACTION>();
             this.TBL_CUSTOMERCLOSING = new HashSet<TBL_CUSTOMERCLOSING>();
             this.TBL_CUSTOMERSHARE = new HashSet<TBL_CUSTOMERSHARE>();
             this.TBL_DAMAGE = new HashSet<TBL_DAMAGE>();
@@ -26,6 +25,7 @@ namespace DynamicsTrade.Models
             this.TBL_PAYMENT = new HashSet<TBL_PAYMENT>();
             this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
             this.TBL_CUSTOMERTRANSACTION = new HashSet<TBL_CUSTOMERTRANSACTION>();
+            this.TBL_ACCOUNTSTRANSACTION = new HashSet<TBL_ACCOUNTSTRANSACTION>();
         }
     
         public long ID { get; set; }
@@ -45,8 +45,6 @@ namespace DynamicsTrade.Models
         public string User_ID { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
         public virtual TBL_CUSTOMERTYPE TBL_CUSTOMERTYPE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_CUSTOMERCLOSING> TBL_CUSTOMERCLOSING { get; set; }
@@ -64,5 +62,7 @@ namespace DynamicsTrade.Models
         public virtual ICollection<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_CUSTOMERTRANSACTION> TBL_CUSTOMERTRANSACTION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
     }
 }

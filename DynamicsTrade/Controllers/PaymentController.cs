@@ -21,7 +21,7 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> Index()
         {
             DateTime date = DateTime.Now.Date;
-            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==date).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER);
+            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==date&&x.Deleted==false).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER).OrderByDescending(x=>x.ID);
             return View(await tBL_PAYMENT.ToListAsync());
         }
 
@@ -81,6 +81,7 @@ namespace DynamicsTrade.Controllers
                     QAfter = _credit + tBL_PAYMENT.Amount,
                     Customer_ID = tBL_PAYMENT.Customer_ID,ActionType=true,
                     CreateDate = DateTime.Now,
+                    Date = tBL_PAYMENT.Date,
                     User_ID = User.Identity.GetUserId(),
                     Note = " عمليه إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account+" من العميل "+tBL_PAYMENT.TBL_CUSTOMER.Customer
                 });
@@ -123,6 +124,7 @@ namespace DynamicsTrade.Controllers
             {
                 TBL_PAYMENT _PAYMENT = db.TBL_PAYMENT.Where(w => w.ID == tBL_PAYMENT.ID).AsNoTracking().FirstOrDefault();
                 var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).AsNoTracking().FirstOrDefault().Balance;
+                var _credit = db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).AsNoTracking().FirstOrDefault().Balance;
                 var _After = _Account;
                 decimal QS =0;
                 if (_PAYMENT.Amount > tBL_PAYMENT.Amount)
@@ -135,7 +137,22 @@ namespace DynamicsTrade.Controllers
                     tBL_PAYMENT.User_ID = User.Identity.GetUserId();
                     tBL_PAYMENT.CreateDate = DateTime.Now.Date;
                     db.Entry(tBL_PAYMENT).State = EntityState.Modified;
-                    db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID, CreateDate = DateTime.Now, User_ID = User.Identity.GetUserId(), Quantity = QS, QBefore = _Account, QAfter = _After, Note = " عمليه تعديل دفع رقم " + tBL_PAYMENT.ID + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account, Coustomer_ID = tBL_PAYMENT.Customer_ID });
+                    db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID,
+                        CreateDate = DateTime.Now, User_ID = User.Identity.GetUserId(),
+                        Quantity = QS, QBefore = _Account, QAfter = _After, Note = " عمليه تعديل دفع رقم " + tBL_PAYMENT.ID + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account, Coustomer_ID = tBL_PAYMENT.Customer_ID });
+                    db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                    {
+                        ActionID = tBL_PAYMENT.ID,
+                        Quantity = tBL_PAYMENT.Amount,
+                        QBefore = _credit,
+                        QAfter = _credit + tBL_PAYMENT.Amount,
+                        Customer_ID = tBL_PAYMENT.Customer_ID,
+                        ActionType = true,
+                        CreateDate = DateTime.Now,
+                        Date = tBL_PAYMENT.Date,
+                        User_ID = User.Identity.GetUserId(),
+                        Note = " عمليه تعديل إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account + " من العميل " + tBL_PAYMENT.TBL_CUSTOMER.Customer
+                    });
                     await db.SaveChangesAsync();
 
                 }
@@ -169,7 +186,13 @@ namespace DynamicsTrade.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+
             TBL_PAYMENT tBL_PAYMENT = await db.TBL_PAYMENT.FindAsync(id);
+            if (tBL_PAYMENT.Deleted)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+
+            }
             if (tBL_PAYMENT == null)
             {
                 return HttpNotFound();
@@ -184,6 +207,7 @@ namespace DynamicsTrade.Controllers
         {
             TBL_PAYMENT tBL_PAYMENT = await db.TBL_PAYMENT.FindAsync(id);
             var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance;
+            var _credit = db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance;
             db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance -= tBL_PAYMENT.Amount;
             db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance -= tBL_PAYMENT.Amount;
             db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID,
@@ -193,6 +217,19 @@ namespace DynamicsTrade.Controllers
                 QBefore = _Account, QAfter = _Account - tBL_PAYMENT.Amount,
                 Note = " حذف عمليه دفع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account,
                 Coustomer_ID = tBL_PAYMENT.Customer_ID });
+            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+            {
+                ActionID = tBL_PAYMENT.ID,
+                Quantity = tBL_PAYMENT.Amount,
+                QBefore = _credit,
+                QAfter = _credit + tBL_PAYMENT.Amount,
+                Customer_ID = tBL_PAYMENT.Customer_ID,
+                ActionType = true,
+                Date = tBL_PAYMENT.Date,
+                CreateDate = DateTime.Now,
+                User_ID = User.Identity.GetUserId(),
+                Note = " عمليه حذف إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account + " من العميل " + tBL_PAYMENT.TBL_CUSTOMER.Customer
+            });
             tBL_PAYMENT.Deleted = true;
             db.TBL_PAYMENT.AddOrUpdate(tBL_PAYMENT);
             await db.SaveChangesAsync();

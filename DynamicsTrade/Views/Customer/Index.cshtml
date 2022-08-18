@@ -23,6 +23,7 @@
                     <thead>
                         <tr>
                             <th></th>
+                            <th> @Html.DisplayNameFor(model => model.ID)</th>
                             <th>
                                 @Html.DisplayNameFor(model => model.Customer)
                             </th>
@@ -37,14 +38,15 @@
                             </th>
                             <th>
                                 @Html.DisplayNameFor(model => model.CreditMode)
-                            </th><th>
-    @Html.DisplayNameFor(model => model.Deleted)
-</th>
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Deleted)
+                            </th>
                             <th>
                                 @Html.DisplayNameFor(model => model.Type_ID)
                             </th>
 
-                            
+
                             @*   <th>
             @Html.DisplayNameFor(model => model.TBL_CUSTOMERTYPE.CusType)
         </th>*@
@@ -56,6 +58,9 @@
                         {
                         <tr>
                             <td>@Html.ActionLink(Resource.CreateNew, "Create", "Shipment", new { id = item.ID }, null)</td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ID)
+                            </td>
                             <td>
                                 @Html.DisplayFor(modelItem => item.Customer)
                             </td>

@@ -24,6 +24,7 @@ namespace DynamicsTrade.Models
         public System.DateTime CreateDate { get; set; }
         public string User_ID { get; set; }
         public bool ActionType { get; set; }
+        public Nullable<System.DateTime> Date { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual TBL_CUSTOMER TBL_CUSTOMER { get; set; }

@@ -19,6 +19,15 @@ namespace WebApplication5.Controllers
             DateTime dateTime = DateTime.Now;   
             var ss = User.Identity.GetUserId();
             ViewBag.Paymentlist = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==dateTime.Date).OrderByDescending(t=>t.ID).ToList();
+            if((ViewBag.Paymentlist as List<TBL_PAYMENT>).Count > 1)
+            {
+                ViewBag.PaymentTotal = db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date).OrderByDescending(t => t.ID).Sum(x => x.Amount).ToString();
+            }
+            else
+            {
+                ViewBag.PaymentTotal = 0;
+            }
+            ViewBag.WSQuantity = db.TBL_WS.FirstOrDefault().Quantity;
             return View();
         }
 

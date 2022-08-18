@@ -517,6 +517,7 @@
     <EmbeddedResource Include="Reports\CustomersPayment.rdlc" />
     <EmbeddedResource Include="Reports\Customers.rdlc" />
     <Content Include="Reports\CustomersPaymentTotal.rdlc" />
+    <None Include="Properties\PublishProfiles\IISProfile.pubxml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\datatables\buttons.colVis.min.js" />
     <Content Include="Scripts\datatables\buttons.dataTables.min.css" />

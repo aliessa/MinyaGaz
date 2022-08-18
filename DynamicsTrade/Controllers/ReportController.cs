@@ -245,7 +245,7 @@ namespace DynamicsTrade.Controllers
                 {
                     if (customersList == null || customersList.Contains(int.Parse(tBL_CUSTOMER.ID.ToString())))
                     {
-                        List<TBL_PAYMENT> tBL_PAYMENTs = tBL_CUSTOMER.TBL_PAYMENT.Where(x => x.Date.Date >= fromdate.Date && x.Date.Date <= todate.Date && x.TBL_ACCOUNTS.ID == _ACCOUNTS.ID).ToList();
+                        List<TBL_PAYMENT> tBL_PAYMENTs = tBL_CUSTOMER.TBL_PAYMENT.Where(x => x.Date.Date >= fromdate.Date && x.Date.Date <= todate.Date && x.TBL_ACCOUNTS.ID == _ACCOUNTS.ID&&x.Deleted==false).ToList();
                         decimal damage = 0;
                         if (_ACCOUNTS.ID == 1)
                         {
@@ -1162,8 +1162,10 @@ namespace DynamicsTrade.Controllers
             {
                 if (customersList == null || customersList.Contains(int.Parse(_CUSTOMER.ID.ToString())))
                 {
-                    if (_CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.CreateDate.Date <= fromdate.Date).Count() > 0)
+                    if (_CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date.Date).Count() > 0)
+
                     {
+                        var testcus = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date.Date).Count();
                         cm.Add(new ReportModel()
                         {
                             ID = _CUSTOMER.ID.ToString(),
@@ -1171,7 +1173,7 @@ namespace DynamicsTrade.Controllers
                             Data = _CUSTOMER.Customer,
                             Datal = _CUSTOMER.regionCity,
                             Datall = _CUSTOMER.TaxID,
-                            Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.CreateDate.Date <= fromdate.Date).LastOrDefault().QAfter,
+                            Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date).LastOrDefault().QAfter,
                             Number = "",
                             Numberl = "رصيد المتعهدين حتى تاريخ" + fromdate.ToString("d")
 
@@ -1186,7 +1188,7 @@ namespace DynamicsTrade.Controllers
                             Data = _CUSTOMER.Customer,
                             Datal = _CUSTOMER.regionCity,
                             Datall = _CUSTOMER.TaxID,
-                            Num = _CUSTOMER.Balance,
+                            Num = 0,//_CUSTOMER.Balance,
                             Numl = 0,
                             Number = "",
                             Numberl = "رصيد المتعهدين حتى تاريخ" + fromdate.ToString("d")

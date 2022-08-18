@@ -19,7 +19,7 @@ namespace DynamicsTrade.Controllers
         // GET: CustomerShare
         public async Task<ActionResult> Index()
         {
-            var tBL_CUSTOMERSHARE = db.TBL_CUSTOMERSHARE.Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER).Include(t => t.TBL_TRADEORDER);
+            var tBL_CUSTOMERSHARE = db.TBL_CUSTOMERSHARE.OrderByDescending(x=>x.ID).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER).Include(t => t.TBL_TRADEORDER);
             return View(await tBL_CUSTOMERSHARE.ToListAsync());
         }
 
