@@ -23,6 +23,7 @@ namespace DynamicsTrade.Models
         public long Shipment_ID { get; set; }
         public System.DateTime CreateDate { get; set; }
         public string User_ID { get; set; }
+        public bool Deleted { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual TBL_DAMAGETYPE TBL_DAMAGETYPE { get; set; }

@@ -40,7 +40,7 @@ namespace DynamicsTrade.Models
         public Nullable<decimal> GazQuantityZ { get; set; }
         public Nullable<decimal> TotalZ { get; set; }
         public Nullable<decimal> Total { get; set; }
-        public Nullable<int> WSQuantity { get; set; }
+        public Nullable<decimal> WSQuantity { get; set; }
         public Nullable<decimal> DiffQuantity { get; set; }
         public Nullable<decimal> Diffpercent { get; set; }
     

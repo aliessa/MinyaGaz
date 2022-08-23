@@ -108,14 +108,17 @@
                         </a>
                         <ul class="dropdown-menu dropdown-user">
                             @*<li>
-                                    <a href="@Url.Action( "Edit", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Edit</a>
-                                </li>*@
+            <a href="@Url.Action( "Edit", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Edit</a>
+        </li>*@
                             <li>
                                 <a href="@Url.Action( "Create", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Save </a>
                             </li>
+                            <li>
+                                <a href="@Url.Action( "Delete","Shipment", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Save </a>
+                            </li>
                             @*<li>
-                                    <a href="@Url.Action( "Create","Damage", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.AddDamage</a>
-                                </li>*@
+            <a href="@Url.Action( "Create","Damage", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.AddDamage</a>
+        </li>*@
                         </ul>
                     </li>
                 </ul>

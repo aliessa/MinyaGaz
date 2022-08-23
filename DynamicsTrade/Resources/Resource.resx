@@ -432,4 +432,7 @@
   <data name="Report" xml:space="preserve">
     <value>التقارير</value>
   </data>
+  <data name="PaymentDay" xml:space="preserve">
+    <value>إيداعات اليوم</value>
+  </data>
 </root>

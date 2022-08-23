@@ -15,6 +15,7 @@ using System.IO;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ClosingController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -206,7 +207,21 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                db.Entry(tBL_CLOSING).State = EntityState.Modified;
+                List<TBL_CUSTOMER> customers = db.TBL_CUSTOMER.ToList();
+                List<TBL_CUSTOMERCLOSING> _CUSTOMERCLOSING = db.TBL_CUSTOMERCLOSING.Where(x => x.Closing_ID == tBL_CLOSING.ID).ToList();
+                foreach (TBL_CUSTOMER tBL_CUSTOMER in customers)
+                {
+                    tBL_CUSTOMER.StockS = _CUSTOMERCLOSING.Where(x=>x.Customer_ID==tBL_CUSTOMER.ID).FirstOrDefault().ReminingS;
+                    tBL_CUSTOMER.StockL = _CUSTOMERCLOSING.Where(x=>x.Customer_ID==tBL_CUSTOMER.ID).FirstOrDefault().ReminingL;
+                    
+
+
+                    
+                    db.TBL_CUSTOMER.AddOrUpdate(tBL_CUSTOMER);
+
+
+                }
+
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
             }

@@ -13,7 +13,7 @@ namespace WebApplication5.Controllers
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
 
-        [Authorize(Roles = "Roll")]
+        [Authorize(Roles = "User")]
         public ActionResult Index()
         {
             DateTime dateTime = DateTime.Now;   
@@ -27,7 +27,18 @@ namespace WebApplication5.Controllers
             {
                 ViewBag.PaymentTotal = 0;
             }
-            ViewBag.WSQuantity = db.TBL_WS.FirstOrDefault().Quantity;
+            ViewBag.SalesS         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesL         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesMotaahedS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==2&& x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesMotaahedL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==2&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesButaS     = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==1&& x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesButaL     = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==1&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesMarkazS   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==3&& x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesMarkazL   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==3&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.Saleskhareg    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.SalesKhareg    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+            ViewBag.EntagGas       = ViewBag.SalesS + (ViewBag.SalesL * 2) / db.TBL_WS.FirstOrDefault().EquationRate;
+            ViewBag.WSQuantity     = db.TBL_WS.FirstOrDefault().Quantity;
             return View();
         }
 

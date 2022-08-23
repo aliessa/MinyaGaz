@@ -15,6 +15,7 @@ using System.IO;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "User")]
     public class DamageController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -61,14 +62,29 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
+                TBL_SHIPMENT _SHIPMENT = db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault();
+                var _price = db.TBL_ITEMS.Where(x => x.ID == _SHIPMENT.Item_ID).FirstOrDefaultAsync().Result.Price;
+                var _customer = db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).AsNoTracking().FirstOrDefault();
+
+                if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+                {
+                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == _SHIPMENT.Item_ID))
+                    {
+                        _price += tBL_EXTRAFEES.Amount;
+                    }
+                }
+                if (tBL_DAMAGE.DamageType_ID == 1)
+                {
+                    _SHIPMENT.ActQuantity -= tBL_DAMAGE.Quantity;
+                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
+                    db.TBL_SHIPMENT.AddOrUpdate(_SHIPMENT);
+                }
                 TBL_DAMAGETYPE _DAMAGETYPE = db.TBL_DAMAGETYPE.Where(x => x.ID == tBL_DAMAGE.DamageType_ID).FirstOrDefault();
                 tBL_DAMAGE.Total = tBL_DAMAGE.Quantity * _DAMAGETYPE.Price;
                 tBL_DAMAGE.User_ID = User.Identity.GetUserId();
                 tBL_DAMAGE.CreateDate = DateTime.Now;
-                if (tBL_DAMAGE.DamageType_ID == 1)
-                {
-                db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault().ActQuantity -= tBL_DAMAGE.Quantity;
-                }
+
+                
                 db.TBL_DAMAGE.Add(tBL_DAMAGE);
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
@@ -94,7 +110,9 @@ namespace DynamicsTrade.Controllers
             }
             if (tBL_DAMAGE.TBL_SHIPMENT.Completed)
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حفظ اذن الشحن ";
+                return RedirectToAction("Index");
             }
             ViewBag.DamageType_ID = new SelectList(db.TBL_DAMAGETYPE, "ID", "Damage", tBL_DAMAGE.DamageType_ID);
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_DAMAGE.User_ID);
@@ -111,15 +129,25 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                TBL_DAMAGETYPE _DAMAGETYPE = db.TBL_DAMAGETYPE.Where(x => x.ID == tBL_DAMAGE.DamageType_ID).FirstOrDefault();
-                TBL_DAMAGE _DAMAGE = db.TBL_DAMAGE.Where(x => x.ID == tBL_DAMAGE.ID).FirstOrDefault();
                 TBL_SHIPMENT _SHIPMENT = db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault();
-                TBL_ITEMS _ITEMS = db.TBL_ITEMS.Where(x => x.ID == _SHIPMENT.Item_ID).FirstOrDefault();
+                var _price = db.TBL_ITEMS.Where(x => x.ID == _SHIPMENT.Item_ID).FirstOrDefaultAsync().Result.Price;
+                var _customer = db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).AsNoTracking().FirstOrDefault();
+
+                if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+                {
+                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == _SHIPMENT.Item_ID))
+                    {
+                        _price += tBL_EXTRAFEES.Amount;
+                    }
+                }
+                
+                TBL_DAMAGETYPE _DAMAGETYPE = db.TBL_DAMAGETYPE.Where(x => x.ID == tBL_DAMAGE.DamageType_ID).AsNoTracking().FirstOrDefault();
+                TBL_DAMAGE _DAMAGE = db.TBL_DAMAGE.Where(x => x.ID == tBL_DAMAGE.ID).FirstOrDefault();
                 if (_DAMAGE.Quantity > tBL_DAMAGE.Quantity)
                 {
                     var Q = _DAMAGE.Quantity - tBL_DAMAGE.Quantity;
                     _SHIPMENT.ActQuantity += Q;
-                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _ITEMS.Price;
+                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
                     //db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault().ActQuantity += Q;
 
                 }
@@ -127,16 +155,20 @@ namespace DynamicsTrade.Controllers
                 {
                     var Q = tBL_DAMAGE.Quantity - _DAMAGE.Quantity;
                     _SHIPMENT.ActQuantity -= Q;
-                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _ITEMS.Price;
+                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
                     //db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault().ActQuantity -= Q;
 
+                }
+                else
+                {
+                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
                 }
                 db.TBL_SHIPMENT.AddOrUpdate(_SHIPMENT);
                 await db.SaveChangesAsync();
                 tBL_DAMAGE.Total = tBL_DAMAGE.Quantity * _DAMAGETYPE.Price;
                 tBL_DAMAGE.User_ID = User.Identity.GetUserId();
                 tBL_DAMAGE.CreateDate = DateTime.Now;
-                db.Entry(tBL_DAMAGE).State = EntityState.Modified;
+                db.TBL_DAMAGE.AddOrUpdate(tBL_DAMAGE);
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
             }
@@ -230,11 +262,21 @@ namespace DynamicsTrade.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             TBL_DAMAGE tBL_DAMAGE = await db.TBL_DAMAGE.FindAsync(id);
+            
             if (tBL_DAMAGE == null)
             {
                 return HttpNotFound();
             }
-            return View(tBL_DAMAGE);
+            if (tBL_DAMAGE.TBL_SHIPMENT.Deleted==true || tBL_DAMAGE.TBL_SHIPMENT.Completed==false)
+            {
+                return View(tBL_DAMAGE);
+            }
+            else
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حفظ اذن الشحن ";
+                return RedirectToAction("Index");
+            }
         }
 
         // POST: Damage/Delete/5
@@ -243,6 +285,23 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
             TBL_DAMAGE tBL_DAMAGE = await db.TBL_DAMAGE.FindAsync(id);
+            TBL_SHIPMENT _SHIPMENT = db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault();
+            var _price = db.TBL_ITEMS.Where(x => x.ID == _SHIPMENT.Item_ID).FirstOrDefaultAsync().Result.Price;
+            var _customer = db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).AsNoTracking().FirstOrDefault();
+
+            if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+            {
+                foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == _SHIPMENT.Item_ID))
+                {
+                    _price += tBL_EXTRAFEES.Amount;
+                }
+            }
+            if (tBL_DAMAGE.DamageType_ID == 1)
+            {
+                _SHIPMENT.ActQuantity += tBL_DAMAGE.Quantity;
+                _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
+                db.TBL_SHIPMENT.AddOrUpdate(_SHIPMENT);
+            }
             db.TBL_DAMAGE.Remove(tBL_DAMAGE);
             await db.SaveChangesAsync();
             return RedirectToAction("Index");

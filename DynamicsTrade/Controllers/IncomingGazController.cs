@@ -13,6 +13,7 @@ using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class IncomingGazController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -67,7 +68,21 @@ namespace DynamicsTrade.Controllers
                     return View("ErrorData");
                 }
                 db.TBL_TRADEORDER.Where(x=>x.OrderType_ID==1).OrderByDescending(x=>x.ID).FirstOrDefault().FactoryUsedShare += tBL_INCOMINGGAS.Quantity;
-                db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity += tBL_INCOMINGGAS.Quantity;
+                TBL_WS tBL_WS = db.TBL_WS.FirstOrDefault();
+                var _WS = tBL_WS.Quantity;
+                tBL_WS.Quantity += tBL_INCOMINGGAS.Quantity;
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                {
+                    Note = " عمليه دخول غاز رقم " + tBL_INCOMINGGAS.ID + " تضاف الى المخازن ",
+                    Quantity = tBL_INCOMINGGAS.Quantity ,
+                    QBefore = _WS.ToString(),
+                    QAfter = tBL_WS.Quantity.ToString(),
+                    WS_ID = tBL_WS.ID,
+                    TransType = "إضافة",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_INCOMINGGAS.Date,
+                    User_ID = User.Identity.GetUserId(),
+                });
                 tBL_INCOMINGGAS.Price = db.TBL_WS.AsNoTracking().FirstOrDefault().CivilLiability + db.TBL_WS.AsNoTracking().FirstOrDefault().GazCost;
                 tBL_INCOMINGGAS.Total = tBL_INCOMINGGAS.Price * tBL_INCOMINGGAS.Quantity;
                 tBL_INCOMINGGAS.WS_ID = db.TBL_WS.AsNoTracking().FirstOrDefault().ID;
@@ -85,7 +100,7 @@ namespace DynamicsTrade.Controllers
         // GET: IncomingGaz/Edit/5
         public async Task<ActionResult> Edit(long? id)
         {
-            //return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -105,7 +120,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Name,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,Driver")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Name,Date,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,Driver")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
         {
             if (ModelState.IsValid)
             {
@@ -156,6 +171,7 @@ namespace DynamicsTrade.Controllers
             {
                 return HttpNotFound();
             }
+
             return View(tBL_INCOMINGGAS);
         }
 

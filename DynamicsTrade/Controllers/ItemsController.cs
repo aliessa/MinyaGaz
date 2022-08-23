@@ -11,6 +11,7 @@ using DynamicsTrade.Models;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ItemsController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();

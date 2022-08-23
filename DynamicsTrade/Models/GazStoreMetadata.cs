@@ -82,6 +82,7 @@ namespace DynamicsTrade.Models
         [DisplayFormat(DataFormatString = "{0:#,##0.000#}", ApplyFormatInEditMode = true)]
         public Nullable<decimal> Total { get; set; }
         [Display(Name = "WSQuantity", ResourceType = typeof(Resources.Resource))]
+        [DisplayFormat(DataFormatString = "{0:#,##0.000#}", ApplyFormatInEditMode = true)]
         public Nullable<int> WSQuantity { get; set; }
         [Display(Name = "DiffQuantity", ResourceType = typeof(Resources.Resource))]
         [DisplayFormat(DataFormatString = "{0:#,##0.000#}", ApplyFormatInEditMode = true)]

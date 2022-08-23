@@ -103,10 +103,14 @@
                         <a href="@Url.Action( "Delete", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Delete</a>
                     </li>
                     <li>
-                        <a href="@Url.Action( "Send", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Save</a>
+                        @*@Html.ActionLink(Resource.Save,"send", new { id = item.ID }, new { target = "_blank" })<i class="fa fa-edit fa-fw"></i>*@
+                        <a href="@Url.Action("Send", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Save</a>
                     </li>
                     <li>
                         <a href="@Url.Action( "Create","Damage", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.AddDamage</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action( "Edit", new { id = item.ID })"><i class="fa fa-edit fa-fw"></i> @Resource.Edit</a>
                     </li>
                     <li>
                         <a href="@Url.Action( "Report", new { id = item.ID,type="pdf" })"><i class="fa fa-edit fa-fw"></i> @Resource.Print</a>

@@ -12,6 +12,7 @@ using Microsoft.AspNet.Identity;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class DamageTypeController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();

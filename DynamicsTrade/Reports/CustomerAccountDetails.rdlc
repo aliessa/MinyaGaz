@@ -591,19 +591,20 @@
                       </Style>
                     </Textbox>
                     <ColSpan>2</ColSpan>
+                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell />
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="Data1">
+                    <Textbox Name="Num">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!Data.Value</Value>
+                              <Value>=Fields!Num.Value</Value>
                               <Style />
                             </TextRun>
                           </TextRuns>
@@ -612,7 +613,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Data1</rd:DefaultName>
+                      <rd:DefaultName>Num</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>White</Color>
@@ -1037,6 +1038,7 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
+                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
@@ -1093,14 +1095,14 @@
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="Textbox45">
+                    <Textbox Name="Data">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value />
+                              <Value>=Fields!Data.Value</Value>
                               <Style />
                             </TextRun>
                           </TextRuns>
@@ -1109,7 +1111,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox45</rd:DefaultName>
+                      <rd:DefaultName>Data</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -1339,12 +1341,12 @@
             <TablixMember>
               <Group Name="Data">
                 <GroupExpressions>
-                  <GroupExpression>=Fields!Data.Value</GroupExpression>
+                  <GroupExpression>=Fields!Num.Value</GroupExpression>
                 </GroupExpressions>
               </Group>
               <SortExpressions>
                 <SortExpression>
-                  <Value>=Fields!Data.Value</Value>
+                  <Value>=Fields!Num.Value</Value>
                 </SortExpression>
               </SortExpressions>
               <TablixMembers>

@@ -44,11 +44,9 @@ namespace DynamicsTrade.Models
         public virtual DbSet<TBL_DAMAGE> TBL_DAMAGE { get; set; }
         public virtual DbSet<TBL_CUSTOMERSHARE> TBL_CUSTOMERSHARE { get; set; }
         public virtual DbSet<TBL_INCOMINGGAS> TBL_INCOMINGGAS { get; set; }
-        public virtual DbSet<TBL_WS> TBL_WS { get; set; }
         public virtual DbSet<TBL_TRADEORDER> TBL_TRADEORDER { get; set; }
         public virtual DbSet<TBL_PAYMENT> TBL_PAYMENT { get; set; }
         public virtual DbSet<TBL_EXTRAFEES> TBL_EXTRAFEES { get; set; }
-        public virtual DbSet<TBL_GazStore> TBL_GazStore { get; set; }
         public virtual DbSet<TBL_Temperature> TBL_Temperature { get; set; }
         public virtual DbSet<TBL_SHIPMENT> TBL_SHIPMENT { get; set; }
         public virtual DbSet<TBL_CLOSING> TBL_CLOSING { get; set; }
@@ -60,5 +58,7 @@ namespace DynamicsTrade.Models
         public virtual DbSet<TBL_EXPENSES> TBL_EXPENSES { get; set; }
         public virtual DbSet<TBL_CUSTOMERTRANSACTION> TBL_CUSTOMERTRANSACTION { get; set; }
         public virtual DbSet<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
+        public virtual DbSet<TBL_WS> TBL_WS { get; set; }
+        public virtual DbSet<TBL_GazStore> TBL_GazStore { get; set; }
     }
 }

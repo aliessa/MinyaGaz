@@ -161,7 +161,7 @@
           </Key>
           <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Note" Type="nvarchar" MaxLength="128" Nullable="false" />
-          <Property Name="Date" Type="date" />
+          <Property Name="Date" Type="date" Nullable="false" />
           <Property Name="ActionID" Type="bigint" Nullable="false" />
           <Property Name="QBefore" Type="money" Nullable="false" />
           <Property Name="Quantity" Type="money" Nullable="false" />
@@ -193,6 +193,7 @@
           <Property Name="Shipment_ID" Type="bigint" Nullable="false" />
           <Property Name="CreateDate" Type="datetime" Nullable="false" />
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Deleted" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TBL_DAMAGETYPE">
           <Key>
@@ -279,8 +280,8 @@
           <Property Name="GazQuantityZ" Type="decimal" Precision="18" Scale="5" />
           <Property Name="TotalZ" Type="decimal" Precision="18" Scale="5" />
           <Property Name="Total" Type="decimal" Precision="18" Scale="5" />
-          <Property Name="WSQuantity" Type="int" StoreGeneratedPattern="Computed" />
-          <Property Name="DiffQuantity" Type="decimal" Precision="19" Scale="5" StoreGeneratedPattern="Computed" />
+          <Property Name="WSQuantity" Type="decimal" Precision="18" Scale="5" />
+          <Property Name="DiffQuantity" Type="decimal" Precision="18" Scale="5" />
           <Property Name="Diffpercent" Type="decimal" Precision="18" Scale="5" />
         </EntityType>
         <EntityType Name="TBL_INCOMINGGAS">
@@ -311,9 +312,10 @@
           <Property Name="Customer_ID" Type="bigint" Nullable="false" />
           <Property Name="Item_ID" Type="bigint" Nullable="false" />
           <Property Name="Shipment_ID" Type="bigint" Nullable="false" />
-          <Property Name="Send" Type="bit" Nullable="false" />
           <Property Name="CreateDate" Type="datetime" />
+          <Property Name="Send" Type="bit" Nullable="false" />
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" />
+          <Property Name="Deleted" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TBL_ITEMS">
           <Key>
@@ -440,8 +442,8 @@
           </Key>
           <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="WS" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Quantity" Type="decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="EquationRate" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="5" Nullable="false" />
+          <Property Name="EquationRate" Type="decimal" Precision="18" Scale="5" />
           <Property Name="GazCost" Type="decimal" Precision="18" Scale="5" Nullable="false" />
           <Property Name="CivilLiability" Type="decimal" Precision="18" Scale="5" Nullable="false" />
           <Property Name="User_ID" Type="nvarchar" MaxLength="128" />
@@ -1611,19 +1613,6 @@
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
             <End Role="TBL_INCOMINGGAS" EntitySet="TBL_INCOMINGGAS" />
           </AssociationSet>
-          <EntitySet Name="TBL_WS" EntityType="DynamicsTradeModel.TBL_WS" />
-          <AssociationSet Name="FK_TBL_WS_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_WS_AspNetUsers">
-            <End Role="AspNetUser" EntitySet="AspNetUsers" />
-            <End Role="TBL_WS" EntitySet="TBL_WS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_INCOMINGGAS_TBL_WS" Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS">
-            <End Role="TBL_WS" EntitySet="TBL_WS" />
-            <End Role="TBL_INCOMINGGAS" EntitySet="TBL_INCOMINGGAS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_WSTRANCACTION_TBL_WS" Association="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS">
-            <End Role="TBL_WS" EntitySet="TBL_WS" />
-            <End Role="TBL_WSTRANCACTION" EntitySet="TBL_WSTRANCACTION" />
-          </AssociationSet>
           <EntitySet Name="TBL_TRADEORDER" EntityType="DynamicsTradeModel.TBL_TRADEORDER" />
           <AssociationSet Name="FK_TBL_TRADEORDER_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_TRADEORDER_AspNetUsers">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
@@ -1655,20 +1644,7 @@
             <End Role="TBL_ITEMS" EntitySet="TBL_ITEMS" />
             <End Role="TBL_EXTRAFEES" EntitySet="TBL_EXTRAFEES" />
           </AssociationSet>
-          <EntitySet Name="TBL_GazStore" EntityType="DynamicsTradeModel.TBL_GazStore" />
           <EntitySet Name="TBL_Temperature" EntityType="DynamicsTradeModel.TBL_Temperature" />
-          <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureX" Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX">
-            <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
-            <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureY" Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY">
-            <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
-            <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureZ" Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ">
-            <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
-            <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
-          </AssociationSet>
           <EntitySet Name="TBL_SHIPMENT" EntityType="DynamicsTradeModel.TBL_SHIPMENT" />
           <AssociationSet Name="FK_TBL_SHIPMENT_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
@@ -1791,6 +1767,32 @@
             <End Role="TBL_CUSTOMER" EntitySet="TBL_CUSTOMER" />
             <End Role="TBL_ACCOUNTSTRANSACTION" EntitySet="TBL_ACCOUNTSTRANSACTION" />
           </AssociationSet>
+          <EntitySet Name="TBL_WS" EntityType="DynamicsTradeModel.TBL_WS" />
+          <AssociationSet Name="FK_TBL_WS_AspNetUsers" Association="DynamicsTradeModel.FK_TBL_WS_AspNetUsers">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="TBL_WS" EntitySet="TBL_WS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_INCOMINGGAS_TBL_WS" Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS">
+            <End Role="TBL_WS" EntitySet="TBL_WS" />
+            <End Role="TBL_INCOMINGGAS" EntitySet="TBL_INCOMINGGAS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_WSTRANCACTION_TBL_WS" Association="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS">
+            <End Role="TBL_WS" EntitySet="TBL_WS" />
+            <End Role="TBL_WSTRANCACTION" EntitySet="TBL_WSTRANCACTION" />
+          </AssociationSet>
+          <EntitySet Name="TBL_GazStore" EntityType="DynamicsTradeModel.TBL_GazStore" />
+          <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureX" Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX">
+            <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
+            <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureY" Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY">
+            <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
+            <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_GazStore_TBL_TemperatureZ" Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ">
+            <End Role="TBL_Temperature" EntitySet="TBL_Temperature" />
+            <End Role="TBL_GazStore" EntitySet="TBL_GazStore" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AspNetUser">
           <Key>
@@ -1820,7 +1822,6 @@
           <NavigationProperty Name="TBL_DAMAGE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_DAMAGE" />
           <NavigationProperty Name="TBL_CUSTOMERSHARE" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMERSHARE" />
           <NavigationProperty Name="TBL_INCOMINGGAS" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_INCOMINGGAS" />
-          <NavigationProperty Name="TBL_WS" Relationship="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_WS" />
           <NavigationProperty Name="TBL_TRADEORDER" Relationship="DynamicsTradeModel.FK_TBL_TRADEORDER_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_TRADEORDER" />
           <NavigationProperty Name="TBL_PAYMENT" Relationship="DynamicsTradeModel.FK_TBL_PAYMENT_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_PAYMENT" />
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_SHIPMENT" />
@@ -1831,6 +1832,7 @@
           <NavigationProperty Name="TBL_EXPENSES" Relationship="DynamicsTradeModel.FK_TBL_EXPENSES_AspNetUsers1" FromRole="AspNetUser" ToRole="TBL_EXPENSES" />
           <NavigationProperty Name="TBL_CUSTOMERTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_CUSTOMERTRANSACTION" />
           <NavigationProperty Name="TBL_ACCOUNTSTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_ACCOUNTSTRANSACTION" />
+          <NavigationProperty Name="TBL_WS" Relationship="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" FromRole="AspNetUser" ToRole="TBL_WS" />
         </EntityType>
         <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
@@ -2010,6 +2012,7 @@
           <NavigationProperty Name="TBL_DAMAGETYPE" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_DAMAGETYPE" FromRole="TBL_DAMAGE" ToRole="TBL_DAMAGETYPE" />
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_SHIPMENT" FromRole="TBL_DAMAGE" ToRole="TBL_SHIPMENT" />
           <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_CUSTOMER" FromRole="TBL_DAMAGE" ToRole="TBL_CUSTOMER" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
         </EntityType>
         <Association Name="FK_TBL_DAMAGE_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
@@ -2077,11 +2080,11 @@
           <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_AspNetUsers" FromRole="TBL_INCOMINGGAS" ToRole="AspNetUser" />
           <Property Name="Date" Type="DateTime" Nullable="false" Precision="0" />
-          <NavigationProperty Name="TBL_WS" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" FromRole="TBL_INCOMINGGAS" ToRole="TBL_WS" />
           <Property Name="InvoiceNumber" Type="Int32" />
           <Property Name="ShipmentNumber" Type="Int32" />
           <Property Name="CarNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Driver" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBL_WS" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" FromRole="TBL_INCOMINGGAS" ToRole="TBL_WS" />
         </EntityType>
         <Association Name="FK_TBL_INCOMINGGAS_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
@@ -2092,58 +2095,6 @@
             </Principal>
             <Dependent Role="TBL_INCOMINGGAS">
               <PropertyRef Name="User_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="TBL_WS">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="WS" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
-          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" FromRole="TBL_WS" ToRole="AspNetUser" />
-          <NavigationProperty Name="TBL_INCOMINGGAS" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" FromRole="TBL_WS" ToRole="TBL_INCOMINGGAS" />
-          <NavigationProperty Name="TBL_WSTRANCACTION" Relationship="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS" FromRole="TBL_WS" ToRole="TBL_WSTRANCACTION" />
-          <Property Name="EquationRate" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="GazCost" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="CivilLiability" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-        </EntityType>
-        <Association Name="FK_TBL_WS_AspNetUsers">
-          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
-          <End Type="DynamicsTradeModel.TBL_WS" Role="TBL_WS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AspNetUser">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="TBL_WS">
-              <PropertyRef Name="User_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_INCOMINGGAS_TBL_WS">
-          <End Type="DynamicsTradeModel.TBL_WS" Role="TBL_WS" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_INCOMINGGAS" Role="TBL_INCOMINGGAS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_WS">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_INCOMINGGAS">
-              <PropertyRef Name="WS_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_WSTRANCACTION_TBL_WS">
-          <End Type="DynamicsTradeModel.TBL_WS" Role="TBL_WS" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_WSTRANCACTION" Role="TBL_WSTRANCACTION" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_WS">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_WSTRANCACTION">
-              <PropertyRef Name="WS_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2283,43 +2234,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="TBL_GazStore">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Date" Type="DateTime" Precision="0" />
-          <Property Name="Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="TankTotal" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="TankReadX" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="PressureX" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="TemperatureX" Type="Int64" Nullable="false" />
-          <Property Name="LeqM2X" Type="Decimal" Precision="26" Scale="9" annotation:StoreGeneratedPattern="Computed" />
-          <Property Name="LeqTonX" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="GazQuantityX" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="TotalX" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="TankReadY" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="PressureY" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="TemperatureY" Type="Int64" Nullable="false" />
-          <Property Name="LeqM2Y" Type="Decimal" Precision="26" Scale="9" annotation:StoreGeneratedPattern="Computed" />
-          <Property Name="LeqTonY" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="GazQuantityY" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="TotalY" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="TankReadZ" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="PressureZ" Type="Decimal" Precision="18" Scale="5" Nullable="false" />
-          <Property Name="TemperatureZ" Type="Int64" Nullable="false" />
-          <Property Name="LeqM2Z" Type="Decimal" Precision="26" Scale="9" annotation:StoreGeneratedPattern="Computed" />
-          <Property Name="LeqTonZ" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="GazQuantityZ" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="TotalZ" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="Total" Type="Decimal" Precision="18" Scale="5" />
-          <Property Name="WSQuantity" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
-          <Property Name="DiffQuantity" Type="Decimal" Precision="19" Scale="5" annotation:StoreGeneratedPattern="Computed" />
-          <Property Name="Diffpercent" Type="Decimal" Precision="18" Scale="5" />
-          <NavigationProperty Name="TBL_Temperature" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX" FromRole="TBL_GazStore" ToRole="TBL_Temperature" />
-          <NavigationProperty Name="TBL_Temperature1" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY" FromRole="TBL_GazStore" ToRole="TBL_Temperature" />
-          <NavigationProperty Name="TBL_Temperature2" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ" FromRole="TBL_GazStore" ToRole="TBL_Temperature" />
-        </EntityType>
         <EntityType Name="TBL_Temperature">
           <Key>
             <PropertyRef Name="ID" />
@@ -2329,43 +2243,7 @@
           <NavigationProperty Name="TBL_GazStore" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX" FromRole="TBL_Temperature" ToRole="TBL_GazStore" />
           <NavigationProperty Name="TBL_GazStore1" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY" FromRole="TBL_Temperature" ToRole="TBL_GazStore" />
           <NavigationProperty Name="TBL_GazStore2" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ" FromRole="TBL_Temperature" ToRole="TBL_GazStore" />
-        </EntityType>
-        <Association Name="FK_TBL_GazStore_TBL_TemperatureX">
-          <End Type="DynamicsTradeModel.TBL_Temperature" Role="TBL_Temperature" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_GazStore" Role="TBL_GazStore" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_Temperature">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_GazStore">
-              <PropertyRef Name="TemperatureX" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_GazStore_TBL_TemperatureY">
-          <End Type="DynamicsTradeModel.TBL_Temperature" Role="TBL_Temperature" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_GazStore" Role="TBL_GazStore" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_Temperature">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_GazStore">
-              <PropertyRef Name="TemperatureY" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TBL_GazStore_TBL_TemperatureZ">
-          <End Type="DynamicsTradeModel.TBL_Temperature" Role="TBL_Temperature" Multiplicity="1" />
-          <End Type="DynamicsTradeModel.TBL_GazStore" Role="TBL_GazStore" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TBL_Temperature">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TBL_GazStore">
-              <PropertyRef Name="TemperatureZ" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+          </EntityType>
         <EntityType Name="TBL_SHIPMENT">
           <Key>
             <PropertyRef Name="ID" />
@@ -2537,6 +2415,7 @@
           <NavigationProperty Name="TBL_ITEMS" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_ITEMS" FromRole="TBL_INVOICES" ToRole="TBL_ITEMS" />
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_INVOICES" FromRole="TBL_INVOICES" ToRole="TBL_SHIPMENT" />
           <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_INVOICES_TBL_CUSTOMER" FromRole="TBL_INVOICES" ToRole="TBL_CUSTOMER" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
         </EntityType>
         <Association Name="FK_TBL_INVOICES_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
@@ -2801,7 +2680,7 @@
           <Property Name="ActionType" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_AspNetUsers" FromRole="TBL_CUSTOMERTRANSACTION" ToRole="AspNetUser" />
           <NavigationProperty Name="TBL_CUSTOMER" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMERTRANSACTION" ToRole="TBL_CUSTOMER" />
-          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="Date" Type="DateTime" Precision="0" Nullable="false" />
         </EntityType>
         <Association Name="FK_TBL_CUSTOMERTRANSACTION_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
@@ -2877,6 +2756,131 @@
             </Principal>
             <Dependent Role="TBL_ACCOUNTSTRANSACTION">
               <PropertyRef Name="Coustomer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBL_WS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WS" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="EquationRate" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="GazCost" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="CivilLiability" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="User_ID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="AspNetUser" Relationship="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" FromRole="TBL_WS" ToRole="AspNetUser" />
+          <NavigationProperty Name="TBL_INCOMINGGAS" Relationship="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" FromRole="TBL_WS" ToRole="TBL_INCOMINGGAS" />
+          <NavigationProperty Name="TBL_WSTRANCACTION" Relationship="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS" FromRole="TBL_WS" ToRole="TBL_WSTRANCACTION" />
+        </EntityType>
+        <Association Name="FK_TBL_WS_AspNetUsers">
+          <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
+          <End Type="DynamicsTradeModel.TBL_WS" Role="TBL_WS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TBL_WS">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_INCOMINGGAS_TBL_WS">
+          <End Type="DynamicsTradeModel.TBL_WS" Role="TBL_WS" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_INCOMINGGAS" Role="TBL_INCOMINGGAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_WS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_INCOMINGGAS">
+              <PropertyRef Name="WS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_WSTRANCACTION_TBL_WS">
+          <End Type="DynamicsTradeModel.TBL_WS" Role="TBL_WS" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_WSTRANCACTION" Role="TBL_WSTRANCACTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_WS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_WSTRANCACTION">
+              <PropertyRef Name="WS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBL_GazStore">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TankTotal" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TankReadX" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="PressureX" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="TemperatureX" Type="Int64" Nullable="false" />
+          <Property Name="LeqM2X" Type="Decimal" Precision="26" Scale="9" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="LeqTonX" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="GazQuantityX" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TotalX" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TankReadY" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="PressureY" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="TemperatureY" Type="Int64" Nullable="false" />
+          <Property Name="LeqM2Y" Type="Decimal" Precision="26" Scale="9" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="LeqTonY" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="GazQuantityY" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TotalY" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TankReadZ" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="PressureZ" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
+          <Property Name="TemperatureZ" Type="Int64" Nullable="false" />
+          <Property Name="LeqM2Z" Type="Decimal" Precision="26" Scale="9" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="LeqTonZ" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="GazQuantityZ" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="TotalZ" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="Total" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="WSQuantity" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="DiffQuantity" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="Diffpercent" Type="Decimal" Precision="18" Scale="5" />
+          <NavigationProperty Name="TBL_Temperature" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX" FromRole="TBL_GazStore" ToRole="TBL_Temperature" />
+          <NavigationProperty Name="TBL_Temperature1" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY" FromRole="TBL_GazStore" ToRole="TBL_Temperature" />
+          <NavigationProperty Name="TBL_Temperature2" Relationship="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ" FromRole="TBL_GazStore" ToRole="TBL_Temperature" />
+        </EntityType>
+        <Association Name="FK_TBL_GazStore_TBL_TemperatureX">
+          <End Type="DynamicsTradeModel.TBL_Temperature" Role="TBL_Temperature" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_GazStore" Role="TBL_GazStore" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Temperature">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_GazStore">
+              <PropertyRef Name="TemperatureX" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_GazStore_TBL_TemperatureY">
+          <End Type="DynamicsTradeModel.TBL_Temperature" Role="TBL_Temperature" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_GazStore" Role="TBL_GazStore" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Temperature">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_GazStore">
+              <PropertyRef Name="TemperatureY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_GazStore_TBL_TemperatureZ">
+          <End Type="DynamicsTradeModel.TBL_Temperature" Role="TBL_Temperature" Multiplicity="1" />
+          <End Type="DynamicsTradeModel.TBL_GazStore" Role="TBL_GazStore" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Temperature">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TBL_GazStore">
+              <PropertyRef Name="TemperatureZ" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3076,6 +3080,7 @@
           <EntitySetMapping Name="TBL_DAMAGE">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_DAMAGE">
               <MappingFragment StoreEntitySet="TBL_DAMAGE">
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
                 <ScalarProperty Name="User_ID" ColumnName="User_ID" />
                 <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
                 <ScalarProperty Name="Shipment_ID" ColumnName="Shipment_ID" />
@@ -3117,20 +3122,6 @@
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="Quantity" ColumnName="Quantity" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TBL_WS">
-            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_WS">
-              <MappingFragment StoreEntitySet="TBL_WS">
-                <ScalarProperty Name="CivilLiability" ColumnName="CivilLiability" />
-                <ScalarProperty Name="GazCost" ColumnName="GazCost" />
-                <ScalarProperty Name="EquationRate" ColumnName="EquationRate" />
-                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
-                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
-                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
-                <ScalarProperty Name="WS" ColumnName="WS" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -3177,41 +3168,6 @@
                 <ScalarProperty Name="CustomerType_ID" ColumnName="CustomerType_ID" />
                 <ScalarProperty Name="Amount" ColumnName="Amount" />
                 <ScalarProperty Name="ExtraFees" ColumnName="ExtraFees" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TBL_GazStore">
-            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_GazStore">
-              <MappingFragment StoreEntitySet="TBL_GazStore">
-                <ScalarProperty Name="Diffpercent" ColumnName="Diffpercent" />
-                <ScalarProperty Name="DiffQuantity" ColumnName="DiffQuantity" />
-                <ScalarProperty Name="WSQuantity" ColumnName="WSQuantity" />
-                <ScalarProperty Name="Total" ColumnName="Total" />
-                <ScalarProperty Name="TotalZ" ColumnName="TotalZ" />
-                <ScalarProperty Name="GazQuantityZ" ColumnName="GazQuantityZ" />
-                <ScalarProperty Name="LeqTonZ" ColumnName="LeqTonZ" />
-                <ScalarProperty Name="LeqM2Z" ColumnName="LeqM2Z" />
-                <ScalarProperty Name="TemperatureZ" ColumnName="TemperatureZ" />
-                <ScalarProperty Name="PressureZ" ColumnName="PressureZ" />
-                <ScalarProperty Name="TankReadZ" ColumnName="TankReadZ" />
-                <ScalarProperty Name="TotalY" ColumnName="TotalY" />
-                <ScalarProperty Name="GazQuantityY" ColumnName="GazQuantityY" />
-                <ScalarProperty Name="LeqTonY" ColumnName="LeqTonY" />
-                <ScalarProperty Name="LeqM2Y" ColumnName="LeqM2Y" />
-                <ScalarProperty Name="TemperatureY" ColumnName="TemperatureY" />
-                <ScalarProperty Name="PressureY" ColumnName="PressureY" />
-                <ScalarProperty Name="TankReadY" ColumnName="TankReadY" />
-                <ScalarProperty Name="TotalX" ColumnName="TotalX" />
-                <ScalarProperty Name="GazQuantityX" ColumnName="GazQuantityX" />
-                <ScalarProperty Name="LeqTonX" ColumnName="LeqTonX" />
-                <ScalarProperty Name="LeqM2X" ColumnName="LeqM2X" />
-                <ScalarProperty Name="TemperatureX" ColumnName="TemperatureX" />
-                <ScalarProperty Name="PressureX" ColumnName="PressureX" />
-                <ScalarProperty Name="TankReadX" ColumnName="TankReadX" />
-                <ScalarProperty Name="TankTotal" ColumnName="TankTotal" />
-                <ScalarProperty Name="Note" ColumnName="Note" />
-                <ScalarProperty Name="Date" ColumnName="Date" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -3287,6 +3243,7 @@
           <EntitySetMapping Name="TBL_INVOICES">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_INVOICES">
               <MappingFragment StoreEntitySet="TBL_INVOICES">
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
                 <ScalarProperty Name="User_ID" ColumnName="User_ID" />
                 <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
                 <ScalarProperty Name="Send" ColumnName="Send" />
@@ -3370,6 +3327,55 @@
                 <ScalarProperty Name="QAfter" ColumnName="QAfter" />
                 <ScalarProperty Name="Quantity" ColumnName="Quantity" />
                 <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_WS">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_WS">
+              <MappingFragment StoreEntitySet="TBL_WS">
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+                <ScalarProperty Name="CivilLiability" ColumnName="CivilLiability" />
+                <ScalarProperty Name="GazCost" ColumnName="GazCost" />
+                <ScalarProperty Name="EquationRate" ColumnName="EquationRate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="WS" ColumnName="WS" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_GazStore">
+            <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_GazStore">
+              <MappingFragment StoreEntitySet="TBL_GazStore">
+                <ScalarProperty Name="Diffpercent" ColumnName="Diffpercent" />
+                <ScalarProperty Name="DiffQuantity" ColumnName="DiffQuantity" />
+                <ScalarProperty Name="WSQuantity" ColumnName="WSQuantity" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="TotalZ" ColumnName="TotalZ" />
+                <ScalarProperty Name="GazQuantityZ" ColumnName="GazQuantityZ" />
+                <ScalarProperty Name="LeqTonZ" ColumnName="LeqTonZ" />
+                <ScalarProperty Name="LeqM2Z" ColumnName="LeqM2Z" />
+                <ScalarProperty Name="TemperatureZ" ColumnName="TemperatureZ" />
+                <ScalarProperty Name="PressureZ" ColumnName="PressureZ" />
+                <ScalarProperty Name="TankReadZ" ColumnName="TankReadZ" />
+                <ScalarProperty Name="TotalY" ColumnName="TotalY" />
+                <ScalarProperty Name="GazQuantityY" ColumnName="GazQuantityY" />
+                <ScalarProperty Name="LeqTonY" ColumnName="LeqTonY" />
+                <ScalarProperty Name="LeqM2Y" ColumnName="LeqM2Y" />
+                <ScalarProperty Name="TemperatureY" ColumnName="TemperatureY" />
+                <ScalarProperty Name="PressureY" ColumnName="PressureY" />
+                <ScalarProperty Name="TankReadY" ColumnName="TankReadY" />
+                <ScalarProperty Name="TotalX" ColumnName="TotalX" />
+                <ScalarProperty Name="GazQuantityX" ColumnName="GazQuantityX" />
+                <ScalarProperty Name="LeqTonX" ColumnName="LeqTonX" />
+                <ScalarProperty Name="LeqM2X" ColumnName="LeqM2X" />
+                <ScalarProperty Name="TemperatureX" ColumnName="TemperatureX" />
+                <ScalarProperty Name="PressureX" ColumnName="PressureX" />
+                <ScalarProperty Name="TankReadX" ColumnName="TankReadX" />
+                <ScalarProperty Name="TankTotal" ColumnName="TankTotal" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

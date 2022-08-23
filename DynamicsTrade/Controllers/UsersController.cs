@@ -13,6 +13,7 @@ using Microsoft.AspNet.Identity.Owin;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "SystemAdmin")]
     public class UsersController : Controller
     {
         private ApplicationSignInManager _signInManager;

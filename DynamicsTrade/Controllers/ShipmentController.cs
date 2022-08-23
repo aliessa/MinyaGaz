@@ -16,7 +16,7 @@ using System.IO;
 
 namespace DynamicsTrade.Controllers
 {
-    [Authorize(Roles = "Roll")]
+    [Authorize(Roles = "User")]
     public class ShipmentController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -26,7 +26,7 @@ namespace DynamicsTrade.Controllers
         {
             ViewBag.Error = TempData["Error"];
             ViewBag.Message = TempData["Message"];
-            var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(x => x.Completed == false && x.Deleted == false).Include(t => t.AspNetUser).Include(t => t.TBL_ITEMS).Include(t => t.TBL_CUSTOMER);
+            var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(x => x.Completed == false && x.Deleted == false).OrderByDescending(x=>x.ID).Include(t => t.AspNetUser).Include(t => t.TBL_ITEMS).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_SHIPMENT.ToListAsync());
         }
 
@@ -50,12 +50,19 @@ namespace DynamicsTrade.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+            
             TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            
             if (tBL_SHIPMENT == null)
             {
                 return HttpNotFound();
             }
-
+            if (tBL_SHIPMENT.Completed)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حفظ اذن الشحن مسبقاً";
+                return RedirectToAction("Index");
+            }
             TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.FindAsync(tBL_SHIPMENT.Customer_ID);
             if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value && tBL_CUSTOMER.CreditMode==false)
             {
@@ -83,17 +90,42 @@ namespace DynamicsTrade.Controllers
             
             tBL_SHIPMENT.Completed = true;
             var _Balance = tBL_CUSTOMER.Balance;
+            var _WS = tBL_WS.Quantity;
             tBL_CUSTOMER.Balance -= tBL_SHIPMENT.TotalAmount.Value;
 
             if (tBL_SHIPMENT.Item_ID == 1)
             {
-                tBL_CUSTOMER.StockS -= tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity -= tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value;
+                //tBL_CUSTOMER.StockS -= tBL_SHIPMENT.Quantity;
+                tBL_WS.Quantity -= Math.Round(tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value, 4); 
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION ()
+                {
+                    Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن " ,
+                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                    QBefore = _WS.ToString(),
+                    QAfter = tBL_WS.Quantity.ToString(),
+                    WS_ID = tBL_WS.ID,
+                    TransType = "خصم",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_SHIPMENT.Date,
+                    User_ID = User.Identity.GetUserId(),
+                });
             }
             else if (tBL_SHIPMENT.Item_ID == 2)
             {
-                tBL_CUSTOMER.StockL -= tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity -= (tBL_SHIPMENT.Quantity*2) / tBL_WS.EquationRate.Value;
+                //tBL_CUSTOMER.StockL -= tBL_SHIPMENT.Quantity;
+                tBL_WS.Quantity -= Math.Round(((tBL_SHIPMENT.Quantity*2) / tBL_WS.EquationRate.Value),4);
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                {
+                    Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن ",
+                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                    QBefore = _WS.ToString(),
+                    QAfter = tBL_WS.Quantity.ToString(),
+                    WS_ID = tBL_WS.ID,
+                    TransType = "خصم",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_SHIPMENT.Date,
+                    User_ID = User.Identity.GetUserId(),
+                });
             }
             db.TBL_WS.AddOrUpdate(tBL_WS);
             db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
@@ -105,11 +137,15 @@ namespace DynamicsTrade.Controllers
                 Customer_ID = tBL_CUSTOMER.ID,
                 ActionType = false,
                 CreateDate = DateTime.Now,
+                Date = tBL_SHIPMENT.Date,
                 User_ID = User.Identity.GetUserId(),
                 Note = " عمليه شحن رقم " + tBL_SHIPMENT.ID + " تخصم من حساب العميل " + tBL_CUSTOMER.Customer 
             });
-            await db.SaveChangesAsync();
-
+            
+            
+                await db.SaveChangesAsync();
+            
+            return new RedirectResult(Url.Action("Create", "Invoices", new { id }) );
             return RedirectToAction("Create","Invoices", new { id = tBL_SHIPMENT.ID});
         }
 
@@ -144,7 +180,7 @@ namespace DynamicsTrade.Controllers
 
                 if (_customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
                 {
-                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == 1))
+                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == tBL_SHIPMENT.Item_ID))
                     {
                         _price += tBL_EXTRAFEES.Amount;
                     }
@@ -165,7 +201,7 @@ namespace DynamicsTrade.Controllers
                             //    }
                             //}
                             tBL_SHIPMENT.TotalAmount = tBL_SHIPMENT.Quantity * _price;
-                            tBL_SHIPMENT.CreateDate = DateTime.Now.Date;
+                            tBL_SHIPMENT.CreateDate = DateTime.Now;
                             tBL_SHIPMENT.User_ID = User.Identity.GetUserId();
                             tBL_SHIPMENT.ActQuantity = tBL_SHIPMENT.Quantity;
                             db.TBL_CUSTOMER.Where(_x => _x.ID == tBL_SHIPMENT.Customer_ID).FirstOrDefault().StockS -= tBL_SHIPMENT.Quantity;
@@ -231,7 +267,7 @@ namespace DynamicsTrade.Controllers
         // GET: Shipment/Edit/5
         public async Task<ActionResult> Edit(long? id)
         {
-            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            //return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -258,7 +294,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Date,Quantity,ActQuantity,CarID,Driver,Customer_ID,Item_ID,Completed,Deleted")] TBL_SHIPMENT tBL_SHIPMENT)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Date,Quantity,TotalAmount,ActQuantity,CarID,Driver,Customer_ID,Item_ID,Completed,Deleted")] TBL_SHIPMENT tBL_SHIPMENT)
         {
             if (ModelState.IsValid)
             {
@@ -286,6 +322,12 @@ namespace DynamicsTrade.Controllers
             {
                 return HttpNotFound();
             }
+            if (tBL_SHIPMENT.Deleted)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حذف اذن الشحن مسبقاً";
+                return RedirectToAction("Index");
+            }
             return View(tBL_SHIPMENT);
         }
 
@@ -296,6 +338,66 @@ namespace DynamicsTrade.Controllers
         {
             TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
             tBL_SHIPMENT.Deleted = true;
+            TBL_WS tBL_WS = db.TBL_WS.FirstOrDefault();
+            TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID).FirstOrDefaultAsync();
+            var _Balance = tBL_CUSTOMER.Balance;
+            var _WS = tBL_WS.Quantity;
+            if (tBL_SHIPMENT.Item_ID == 1)
+            {
+                tBL_CUSTOMER.StockS += tBL_SHIPMENT.Quantity;
+                tBL_WS.Quantity += Math.Round(( tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value),4);
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                {
+                    Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى المخازن ",
+                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                    QBefore = _WS.ToString(),
+                    QAfter = tBL_WS.Quantity.ToString(),
+                    WS_ID = tBL_WS.ID,
+                    TransType = "إضافة",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_SHIPMENT.Date,
+                    User_ID = User.Identity.GetUserId(),
+                });
+
+            }
+            else if (tBL_SHIPMENT.Item_ID == 2)
+            {
+                tBL_CUSTOMER.StockL += tBL_SHIPMENT.Quantity;
+                tBL_WS.Quantity += Math.Round(((tBL_SHIPMENT.Quantity * 2) / tBL_WS.EquationRate.Value),4);
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                {
+                    Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى المخازن ",
+                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                    QBefore = _WS.ToString(),
+                    QAfter = tBL_WS.Quantity.ToString(),
+                    WS_ID = tBL_WS.ID,
+                    TransType = "إضافة",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_SHIPMENT.Date,
+                    User_ID = User.Identity.GetUserId(),
+                });
+            }
+            tBL_CUSTOMER.Balance += tBL_SHIPMENT.TotalAmount.Value;
+            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+            {
+                ActionID = tBL_SHIPMENT.ID,
+                Quantity = tBL_SHIPMENT.TotalAmount.Value,
+                QBefore = _Balance,
+                QAfter = tBL_CUSTOMER.Balance,
+                Customer_ID = tBL_CUSTOMER.ID,
+                ActionType = true,
+                CreateDate = DateTime.Now,
+                Date = tBL_SHIPMENT.Date,
+                User_ID = User.Identity.GetUserId(),
+                Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى حساب العميل " + tBL_CUSTOMER.Customer
+            });
+            if (tBL_SHIPMENT.Invoice_ID != null)
+            {
+                db.TBL_INVOICES.Find(tBL_SHIPMENT.Invoice_ID).Deleted=true;
+            }
+            db.TBL_CUSTOMER.AddOrUpdate(tBL_CUSTOMER);
+            db.TBL_WS.AddOrUpdate(tBL_WS);
+
             db.TBL_SHIPMENT.AddOrUpdate(tBL_SHIPMENT);
             await db.SaveChangesAsync();
             return RedirectToAction("Index");

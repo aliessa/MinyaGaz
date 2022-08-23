@@ -29,7 +29,6 @@ namespace DynamicsTrade.Models
             this.TBL_DAMAGE = new HashSet<TBL_DAMAGE>();
             this.TBL_CUSTOMERSHARE = new HashSet<TBL_CUSTOMERSHARE>();
             this.TBL_INCOMINGGAS = new HashSet<TBL_INCOMINGGAS>();
-            this.TBL_WS = new HashSet<TBL_WS>();
             this.TBL_TRADEORDER = new HashSet<TBL_TRADEORDER>();
             this.TBL_PAYMENT = new HashSet<TBL_PAYMENT>();
             this.TBL_SHIPMENT = new HashSet<TBL_SHIPMENT>();
@@ -40,6 +39,7 @@ namespace DynamicsTrade.Models
             this.TBL_EXPENSES = new HashSet<TBL_EXPENSES>();
             this.TBL_CUSTOMERTRANSACTION = new HashSet<TBL_CUSTOMERTRANSACTION>();
             this.TBL_ACCOUNTSTRANSACTION = new HashSet<TBL_ACCOUNTSTRANSACTION>();
+            this.TBL_WS = new HashSet<TBL_WS>();
         }
     
         public string Id { get; set; }
@@ -80,8 +80,6 @@ namespace DynamicsTrade.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_INCOMINGGAS> TBL_INCOMINGGAS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TBL_WS> TBL_WS { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_TRADEORDER> TBL_TRADEORDER { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_PAYMENT> TBL_PAYMENT { get; set; }
@@ -101,5 +99,7 @@ namespace DynamicsTrade.Models
         public virtual ICollection<TBL_CUSTOMERTRANSACTION> TBL_CUSTOMERTRANSACTION { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_ACCOUNTSTRANSACTION> TBL_ACCOUNTSTRANSACTION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_WS> TBL_WS { get; set; }
     }
 }

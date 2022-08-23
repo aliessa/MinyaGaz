@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
+using System.Data.Entity.Migrations;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -12,6 +13,7 @@ using System.Web.Mvc;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ReportController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -217,7 +219,7 @@ namespace DynamicsTrade.Controllers
                 out warnings);
             return File(renderedBytes, "application/pdf");
         }
-
+        
 
         public ActionResult CustomersPaymentTotal(string from, string to)
         {
@@ -251,21 +253,25 @@ namespace DynamicsTrade.Controllers
                         {
                             damage = tBL_CUSTOMER.TBL_DAMAGE.Where(x => x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).Sum(c => c.Total);
                         }
-                        cm.Add(new ReportModel()
+                        if(damage > 0 || tBL_PAYMENTs.Sum(x => x.Amount) > 0)
                         {
-                            ID = tBL_CUSTOMER.ID.ToString(),
-                            Date = DateTime.Now,
-                            Data = tBL_CUSTOMER.Customer,
-                            Datal = tBL_CUSTOMER.regionCity,
-                            //Datall = tBL_CUSTOMER.TBL_DAMAGE.Sum(x => x.Total).ToString(),
-                            Num = tBL_PAYMENTs.Sum(x => x.Amount),
-                            Numl = damage,
-                            Numll = 0,
-                            Number = _ACCOUNTS.Account,
-                            Numberl = fromdate.ToString("d"),
-                            Numberll = todate.ToString("d")
+                            cm.Add(new ReportModel()
+                            {
+                                ID = tBL_CUSTOMER.ID.ToString(),
+                                Date = DateTime.Now,
+                                Data = tBL_CUSTOMER.Customer,
+                                Datal = tBL_CUSTOMER.regionCity,
+                                //Datall = tBL_CUSTOMER.TBL_DAMAGE.Sum(x => x.Total).ToString(),
+                                Num = tBL_PAYMENTs.Sum(x => x.Amount),
+                                Numl = damage,
+                                Numll = 0,
+                                Number = _ACCOUNTS.Account,
+                                Numberl = fromdate.ToString("d"),
+                                Numberll = todate.ToString("d")
 
-                        });
+                            });
+                        }
+                        
                     }
                 }
             }
@@ -306,7 +312,25 @@ namespace DynamicsTrade.Controllers
                 out warnings);
             return File(renderedBytes, mimeType);
         }
+        public ActionResult CustomersPaymentTotalUpdate()
+        {
+            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x => x.TBL_PAYMENT.Select(o => o.TBL_ACCOUNTS)).Include(s => s.TBL_SHIPMENT).Include(c => c.TBL_DAMAGE).Include(d => d.TBL_CUSTOMERSHARE.Select(u => u.TBL_TRADEORDER)).ToList();
 
+            foreach (TBL_CUSTOMER tBL_CUSTOMER in tBL_CUSTOMERs)
+            {
+                if(tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.Date.Value.Month == DateTime.Now.Month).Count() > 0)
+                {
+                    tBL_CUSTOMER.StockS = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.Date.Value.Month == DateTime.Now.Month).FirstOrDefault().QuantityS - tBL_CUSTOMER.TBL_SHIPMENT.Where(x => x.Item_ID == 1).Sum(x => x.Quantity);
+                    tBL_CUSTOMER.StockL = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.Date.Value.Month == DateTime.Now.Month).FirstOrDefault().QuantityL - tBL_CUSTOMER.TBL_SHIPMENT.Where(x => x.Item_ID == 2).Sum(x => x.Quantity);
+                    db.TBL_CUSTOMER.AddOrUpdate(tBL_CUSTOMER);
+                }
+
+            }
+
+            db.SaveChanges();
+
+            return RedirectToAction("Index","Home");
+        }
 
         public ActionResult CustomersShipmentTotal(string from, string to)
         {
@@ -334,51 +358,58 @@ namespace DynamicsTrade.Controllers
                 {
                     decimal wsrate = db.TBL_WS.FirstOrDefault().EquationRate.Value;
 
-                    if (tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).Count() > 0)
+                    if (tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Month == fromdate.Date.Month /*&& x.CreateDate.Date <= todate.Date*/).Count() > 0)
                     {
-                        
-                        cm.Add(new ReportModel()
+                        if (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed &&c.Deleted==false&& c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value > 0)
                         {
-                            ID = tBL_CUSTOMER.ID.ToString(),
-                            Date = DateTime.Now,
-                            Data = tBL_CUSTOMER.Customer,
-                            Datal = tBL_CUSTOMER.regionCity,
-                            Datall = "",
-                            Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
-                            Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
-                            Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
-                            Dec = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).LastOrDefault().QuantityS,
-                            Decl = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.CreateDate.Date >= fromdate.Date && x.CreateDate.Date <= todate.Date).LastOrDefault().QuantityL,
-                            Decll = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
-                                (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate),
-                            Name = "",
-                            
-                            Numberl = fromdate.ToString("d"),
-                            Numberll = todate.ToString("d")
 
-                        });
+
+                            cm.Add(new ReportModel()
+                            {
+                                ID = tBL_CUSTOMER.ID.ToString(),
+                                Date = DateTime.Now,
+                                Data = tBL_CUSTOMER.Customer,
+                                Datal = tBL_CUSTOMER.regionCity,
+                                Datall = "",
+                                Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
+                                Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
+                                Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
+                                Dec = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Month == fromdate.Date.Month /*&& x.CreateDate.Date <= todate.Date*/).LastOrDefault().QuantityS,
+                                Decl = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Month == fromdate.Date.Month /*&& x.CreateDate.Date <= todate.Date*/).LastOrDefault().QuantityL,
+                                Decll = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
+                                    (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate),
+                                Name = "",
+
+                                Numberl = fromdate.ToString("d"),
+                                Numberll = todate.ToString("d")
+
+                            });
+                        }
                     }
                     else
                     {
-                        cm.Add(new ReportModel()
+                        if (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value > 0)
                         {
-                            ID = tBL_CUSTOMER.ID.ToString(),
-                            Date = DateTime.Now,
-                            Data = tBL_CUSTOMER.Customer,
-                            Datal = tBL_CUSTOMER.regionCity,
-                            Datall = "",
-                            Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
-                            Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
-                            Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
-                            Dec = 0,
-                            Decl = 0,
-                            Number = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
-                                            (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate).ToString(),
-                            Name = "",
-                            Numberl = fromdate.ToString("d"),
-                            Numberll = todate.ToString("d")
+                            cm.Add(new ReportModel()
+                            {
+                                ID = tBL_CUSTOMER.ID.ToString(),
+                                Date = DateTime.Now,
+                                Data = tBL_CUSTOMER.Customer,
+                                Datal = tBL_CUSTOMER.regionCity,
+                                Datall = "",
+                                Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                                Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                                Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
+                                Dec = 0,
+                                Decl = 0,
+                                Number = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
+                                            (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate).ToString(),
+                                Name = "",
+                                Numberl = fromdate.ToString("d"),
+                                Numberll = todate.ToString("d")
 
-                        });
+                            });
+                        }
                     }
                 }
                    
@@ -447,7 +478,7 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x=> DbFunctions.TruncateTime(x.Date)>=fromdate.Date&& DbFunctions.TruncateTime(x.Date)<=todate.Date).ToList();
+            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x=> DbFunctions.TruncateTime(x.CreateDate) >=fromdate.Date&& DbFunctions.TruncateTime(x.CreateDate) <=todate.Date).ToList();
 
             foreach (TBL_INCOMINGGAS tBL_INCOMINGGAS in tBL_INCOMINGGAs)
             {
@@ -529,7 +560,7 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.Date) >= fromdate.Date && DbFunctions.TruncateTime(x.Date) <= todate.Date).ToList();
+            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date).ToList();
 
             foreach (TBL_INCOMINGGAS tBL_INCOMINGGAS in tBL_INCOMINGGAs)
             {
@@ -636,14 +667,14 @@ namespace DynamicsTrade.Controllers
                             {
                                 ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
                                 Date = tBL_CUSTOMERTRANSACTION.CreateDate,
-                                Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                                Data = tBL_CUSTOMERTRANSACTION.Note,
                                 Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
                                 Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
                                 Dec = tBL_CUSTOMERTRANSACTION.Quantity,
                                 Decl = 0,
                                 Name = creditb,
                                 Number = credita,
-
+                                Num = tBL_CUSTOMERTRANSACTION.Customer_ID,
                                 Numberl = fromdate.ToString("d"),
                                 Numberll = todate.ToString("d")
 
@@ -655,14 +686,14 @@ namespace DynamicsTrade.Controllers
                             {
                                 ID = tBL_CUSTOMERTRANSACTION.ID.ToString(),
                                 Date = tBL_CUSTOMERTRANSACTION.CreateDate,
-                                Data = tBL_CUSTOMERTRANSACTION.Customer_ID.ToString(),
+                                Data = tBL_CUSTOMERTRANSACTION.Note,
                                 Datal = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.Customer.ToString(),
                                 Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
                                 Decl = tBL_CUSTOMERTRANSACTION.Quantity,
                                 Dec = 0,
                                 Name = creditb,
                                 Number = credita,
-
+                                Num= tBL_CUSTOMERTRANSACTION.Customer_ID,
                                 Numberl = fromdate.ToString("d"),
                                 Numberll = todate.ToString("d")
 

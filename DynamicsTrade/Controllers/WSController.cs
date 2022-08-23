@@ -12,6 +12,8 @@ using Microsoft.AspNet.Identity;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class WSController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();

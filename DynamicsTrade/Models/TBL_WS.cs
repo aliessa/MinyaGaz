@@ -24,11 +24,11 @@ namespace DynamicsTrade.Models
         public long ID { get; set; }
         public string WS { get; set; }
         public decimal Quantity { get; set; }
-        public System.DateTime CreateDate { get; set; }
-        public string User_ID { get; set; }
         public Nullable<decimal> EquationRate { get; set; }
         public decimal GazCost { get; set; }
         public decimal CivilLiability { get; set; }
+        public string User_ID { get; set; }
+        public System.DateTime CreateDate { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

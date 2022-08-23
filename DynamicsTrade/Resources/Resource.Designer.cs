@@ -682,6 +682,15 @@ namespace DynamicsTrade.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to إيداعات اليوم.
+        /// </summary>
+        public static string PaymentDay {
+            get {
+                return ResourceManager.GetString("PaymentDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to الايداعات.
         /// </summary>
         public static string Payments {

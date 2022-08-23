@@ -13,6 +13,7 @@ using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "User")]
     public class PaymentController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -21,10 +22,15 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> Index()
         {
             DateTime date = DateTime.Now.Date;
-            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==date&&x.Deleted==false).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER).OrderByDescending(x=>x.ID);
+            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.Date)==date&&x.Deleted==false).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER).OrderByDescending(x=>x.ID);
             return View(await tBL_PAYMENT.ToListAsync());
         }
-
+        public async Task<ActionResult> AllIndex()
+        {
+            DateTime date = DateTime.Now.Date;
+            var tBL_PAYMENT = db.TBL_PAYMENT.Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER).OrderByDescending(x => x.ID);
+            return View(await tBL_PAYMENT.ToListAsync());
+        }
         public async Task<ActionResult> AccTrans(int id)
         {
             var tbl_accTrans = db.TBL_ACCOUNTSTRANSACTION.Where(i=>i.Account_ID==id).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER);
@@ -169,8 +175,16 @@ namespace DynamicsTrade.Controllers
                     db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID, CreateDate = DateTime.Now, User_ID = User.Identity.GetUserId(), Quantity = QS, QBefore = _Account, QAfter = _After, Note = " عمليه تعديل دفع رقم " + tBL_PAYMENT.ID + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account, Coustomer_ID = tBL_PAYMENT.Customer_ID });
                     await db.SaveChangesAsync();
                 }
-                
-                
+                else
+                {
+                    db.Entry(tBL_PAYMENT).State = EntityState.Modified;
+                    await db.SaveChangesAsync();
+                    tBL_PAYMENT.User_ID = User.Identity.GetUserId();
+                    tBL_PAYMENT.CreateDate = DateTime.Now.Date;
+
+                }
+
+
                 return RedirectToAction("Index");
             }
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_PAYMENT.User_ID);

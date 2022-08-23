@@ -11,6 +11,7 @@ using DynamicsTrade.Models;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ExtraFeesController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();

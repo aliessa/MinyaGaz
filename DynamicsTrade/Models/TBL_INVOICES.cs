@@ -30,6 +30,7 @@ namespace DynamicsTrade.Models
         public bool Send { get; set; }
         public Nullable<System.DateTime> CreateDate { get; set; }
         public string User_ID { get; set; }
+        public bool Deleted { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

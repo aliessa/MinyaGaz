@@ -11,6 +11,7 @@ using DynamicsTrade.Models;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class GazStoreController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -96,6 +97,10 @@ namespace DynamicsTrade.Controllers
 
                 tBL_GazStore.Total = tBL_GazStore.TotalX + tBL_GazStore.TotalY + tBL_GazStore.TotalZ;
                 tBL_GazStore.Date = DateTime.Now;
+                tBL_GazStore.WSQuantity = db.TBL_WS.FirstOrDefault().Quantity;
+                tBL_GazStore.DiffQuantity = tBL_GazStore.Total - tBL_GazStore.WSQuantity;
+                tBL_GazStore.Diffpercent = (tBL_GazStore.DiffQuantity / tBL_GazStore.Total)*100;
+                db.TBL_WS.FirstOrDefault().Quantity = tBL_GazStore.Total.GetValueOrDefault();
                 db.TBL_GazStore.Add(tBL_GazStore);
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
@@ -147,6 +152,7 @@ namespace DynamicsTrade.Controllers
         // GET: GazStore/Delete/5
         public async Task<ActionResult> Delete(long? id)
         {
+            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);

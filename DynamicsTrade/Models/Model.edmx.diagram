@@ -38,10 +38,6 @@
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_AspNetUsers" />
         <EntityTypeShape EntityType="DynamicsTradeModel.TBL_INCOMINGGAS" Width="1.875" PointX="10.5" PointY="33.125" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_AspNetUsers" />
-        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_WS" Width="1.5" PointX="5.25" PointY="38.125" />
-        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" />
-        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" />
-        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS" />
         <EntityTypeShape EntityType="DynamicsTradeModel.TBL_TRADEORDER" Width="1.5" PointX="5.25" PointY="30.375" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_TRADEORDER_AspNetUsers" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_CUSTOMERSHARE_TBL_TRADEORDER" />
@@ -52,11 +48,7 @@
         <EntityTypeShape EntityType="DynamicsTradeModel.TBL_EXTRAFEES" Width="1.5" PointX="7.5" PointY="49.625" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_CUSTOMERTYPE" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_EXTRAFEES_TBL_ITEMS" />
-        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_GazStore" Width="1.5" PointX="5.375" PointY="3.75" />
         <EntityTypeShape EntityType="DynamicsTradeModel.TBL_Temperature" Width="1.5" PointX="3.125" PointY="7.375" />
-        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX" />
-        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY" />
-        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ" />
         <EntityTypeShape EntityType="DynamicsTradeModel.TBL_SHIPMENT" Width="1.5" PointX="15" PointY="39" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_SHIPMENT_AspNetUsers" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_DAMAGE_TBL_SHIPMENT" />
@@ -95,6 +87,14 @@
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_AspNetUsers" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_ACCOUNTS" />
         <AssociationConnector Association="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_WS" Width="1.5" PointX="5.25" PointY="35.25" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WS_AspNetUsers" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_INCOMINGGAS_TBL_WS" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_WSTRANCACTION_TBL_WS" />
+        <EntityTypeShape EntityType="DynamicsTradeModel.TBL_GazStore" Width="1.5" PointX="5.375" PointY="4.75" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureX" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureY" />
+        <AssociationConnector Association="DynamicsTradeModel.FK_TBL_GazStore_TBL_TemperatureZ" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

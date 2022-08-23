@@ -12,6 +12,7 @@ using Microsoft.AspNet.Identity;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class CustomerShareController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -112,6 +113,7 @@ namespace DynamicsTrade.Controllers
                 db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareL += tBL_CUSTOMERSHARE.QuantityL;
                 tBL_CUSTOMERSHARE.User_ID= User.Identity.GetUserId();
                 tBL_CUSTOMERSHARE.CreateDate = DateTime.Now;
+                tBL_CUSTOMERSHARE.Date = db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().Date;
                 db.TBL_CUSTOMERSHARE.Add(tBL_CUSTOMERSHARE);
                 await db.SaveChangesAsync();
                 return RedirectToAction("Create", new { id = tBL_CUSTOMERSHARE.TradeOrder_ID });
@@ -173,6 +175,7 @@ namespace DynamicsTrade.Controllers
                 }
                 tBL_CUSTOMERSHARE.User_ID = User.Identity.GetUserId();
                 tBL_CUSTOMERSHARE.CreateDate = DateTime.Now;
+                tBL_CUSTOMERSHARE.Date = db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().Date;
                 db.Entry(tBL_CUSTOMERSHARE).State = EntityState.Modified;
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");

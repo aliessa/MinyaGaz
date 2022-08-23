@@ -10,9 +10,11 @@ using System.Web.Mvc;
 using DynamicsTrade.Models;
 using Microsoft.AspNet.Identity;
 using System.IO;
+using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
+    [Authorize(Roles = "User")]
     public class InvoicesController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
@@ -21,7 +23,7 @@ namespace DynamicsTrade.Controllers
         // GET: Invoices
         public async Task<ActionResult> Index()
         {
-            var tBL_INVOICES = db.TBL_INVOICES.Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
+            var tBL_INVOICES = db.TBL_INVOICES.Where(x=>x.Deleted==false).OrderByDescending(x=>x.ID).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_INVOICES.ToListAsync());
         }
 
@@ -29,7 +31,7 @@ namespace DynamicsTrade.Controllers
         {
             ViewBag.Error = TempData["Error"];
             ViewBag.Message = TempData["Message"];
-            var tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x=>x.Completed&&x.Invoiced!=true&&x.TBL_CUSTOMER.Type_ID!=4).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
+            var tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x=>x.Completed&&x.Invoiced==false&&x.Deleted==false&&x.TBL_CUSTOMER.Type_ID!=4).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_SHIPMENTs.ToListAsync());
         }
 
@@ -50,7 +52,7 @@ namespace DynamicsTrade.Controllers
         public ActionResult Creates()
         {
             ModelState.Clear();
-            var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(t => t.Completed == true&&t.Invoiced==false&&t.TBL_CUSTOMER.Type_ID==4)
+            var tBL_SHIPMENT = db.TBL_SHIPMENT.Where(t => t.Completed == true&&t.Invoiced==false&&t.Deleted==false&&t.TBL_CUSTOMER.Type_ID==4)
                 .Include(t => t.TBL_CUSTOMER).Include(t => t.TBL_ITEMS).ToList();
             //var tBL_INVOICE = db.TBL_INVOICE.Include(t => t.TBL_AGREEMENT).Include(t => t.TBL_USER);
             
@@ -67,7 +69,7 @@ namespace DynamicsTrade.Controllers
                 TBL_INVOICES tBL_INVOICES = new TBL_INVOICES();
                 tBL_INVOICES.Quantity=model.Where(x=>x.Invoiced==true).Sum(x=>x.ActQuantity).Value;
                 tBL_INVOICES.Total = model.Where(x => x.Invoiced == true).Sum(x=>x.TotalAmount).GetValueOrDefault();
-                tBL_INVOICES.Customer_ID = 2;
+                tBL_INVOICES.Customer_ID = 10001;
                 tBL_INVOICES.Item_ID = model.FirstOrDefault().Item_ID;
                 tBL_INVOICES.User_ID = User.Identity.GetUserId();
                 tBL_INVOICES.CreateDate = DateTime.Now;
@@ -75,11 +77,7 @@ namespace DynamicsTrade.Controllers
                 var id = await db.SaveChangesAsync();
                 foreach (TBL_SHIPMENT tBL_SHIPMENT in model)
                 {
-                    
-                    
-                    
-                    
-                    
+                
                     if (tBL_SHIPMENT.Invoiced )
                     {
                         db.TBL_SHIPMENT.Find(tBL_SHIPMENT.ID).Invoiced = true;
@@ -139,6 +137,13 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
+                if (db.TBL_SHIPMENT.Where(x=>x.ID==tBL_INVOICES.Shipment_ID).FirstOrDefault().Invoiced == true)
+                {
+                    TempData["Error"] = Resources.Resource.AreSorry;
+                    TempData["Message"] = "تم انشاء فاتوره مسبقاً";
+
+                    return RedirectToAction("WaitingOrder");
+                }
                 tBL_INVOICES.User_ID = User.Identity.GetUserId();
                 tBL_INVOICES.CreateDate = DateTime.Now;
                 db.TBL_INVOICES.Add(tBL_INVOICES);
@@ -240,7 +245,14 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
             TBL_INVOICES tBL_INVOICES = await db.TBL_INVOICES.FindAsync(id);
-            db.TBL_INVOICES.Remove(tBL_INVOICES);
+            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(tBL_INVOICES.Shipment_ID);
+            tBL_SHIPMENT.Invoiced=false;
+            tBL_SHIPMENT.Invoice_ID=null;
+            tBL_INVOICES.Deleted = true;
+            tBL_INVOICES.User_ID = User.Identity.GetUserId();
+            tBL_INVOICES.CreateDate = DateTime.Now;
+            db.TBL_SHIPMENT.AddOrUpdate(tBL_SHIPMENT);
+            db.TBL_INVOICES.AddOrUpdate(tBL_INVOICES);
             await db.SaveChangesAsync();
             return RedirectToAction("Index");
         }
@@ -289,6 +301,14 @@ namespace DynamicsTrade.Controllers
             long idtest = tBL_TempDocuments.FirstOrDefault().ID;
             if (Taxdb.TBL_TempDocument.Where(x=>x.ID==idtest).Count()>0)
             {
+                string url = "http://192.168.1.101/TDoc/allline/"+tBL_INVOICES.TBL_CUSTOMER.TaxID;
+                HttpWebRequest webReq = (HttpWebRequest)WebRequest.Create(string.Format(url));
+                webReq.Method = "GET";
+                HttpWebResponse webResponse = (HttpWebResponse)webReq.GetResponse();
+
+                //I don't use the response for anything right now. But I might log the response answer later on.   
+                Stream answer = webResponse.GetResponseStream();
+                StreamReader _recivedAnswer = new StreamReader(answer);
                 return RedirectToAction("Index","Invoices");
             }
             else
@@ -297,11 +317,11 @@ namespace DynamicsTrade.Controllers
                 
             }
 
-            
-            
+
+
 
             //string messageToCallInPatient = "The doctor is ready to see you in 5 minutes. Please wait outside room " + roomName;
-            //string url = "http://google.com" ;
+            //string url = "http://google.com";
             //HttpWebRequest webReq = (HttpWebRequest)WebRequest.Create(string.Format(url));
             //webReq.Method = "GET";
             //HttpWebResponse webResponse = (HttpWebResponse)webReq.GetResponse();

@@ -69,6 +69,7 @@
     <td>
         @Html.ActionLink(Resource.Edit, "Edit", new { id = item.ID }) |
         @Html.ActionLink(Resource.Details, "Details", new { id = item.ID }) |
+        @Html.ActionLink(Resource.Delete, "Delete", new { id = item.ID }) |
         @Html.ActionLink(Resource.Print, "Report", new { id = item.ID,type="pdf" })
     </td>
 </tr>

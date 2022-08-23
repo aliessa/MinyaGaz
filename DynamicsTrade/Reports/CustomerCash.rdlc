@@ -70,7 +70,6 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
@@ -631,7 +630,7 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>5.91667in</Height>
+    <Height>1.375in</Height>
     <Style>
       <Border>
         <Style>None</Style>
