@@ -23,6 +23,8 @@ namespace DynamicsTrade.Controllers
         // GET: Invoices
         public async Task<ActionResult> Index()
         {
+            ViewBag.Error = TempData["Error"];
+            ViewBag.Message = TempData["Message"];
             var tBL_INVOICES = db.TBL_INVOICES.Where(x=>x.Deleted==false).OrderByDescending(x=>x.ID).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
             return View(await tBL_INVOICES.ToListAsync());
         }
@@ -236,6 +238,12 @@ namespace DynamicsTrade.Controllers
             {
                 return HttpNotFound();
             }
+            if (tBL_INVOICES.Deleted)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حذف الفاتورة مسبقاً";
+                return RedirectToAction("Index");
+            }
             return View(tBL_INVOICES);
         }
 
@@ -245,6 +253,22 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
             TBL_INVOICES tBL_INVOICES = await db.TBL_INVOICES.FindAsync(id);
+            if (tBL_INVOICES.Shipment_ID == 0)
+            {
+                List<TBL_SHIPMENT> tBL_SHIPMENTs = db.TBL_SHIPMENT.Where(x => x.Invoice_ID == id).ToList();
+                foreach(TBL_SHIPMENT _SHIPMENT in tBL_SHIPMENTs)
+                {
+                    _SHIPMENT.Invoice_ID = null;
+                    _SHIPMENT.Invoiced = false;
+                    db.TBL_SHIPMENT.AddOrUpdate(_SHIPMENT);
+                }
+                tBL_INVOICES.Deleted = true;
+                tBL_INVOICES.User_ID = User.Identity.GetUserId();
+                tBL_INVOICES.CreateDate = DateTime.Now;
+                db.TBL_INVOICES.AddOrUpdate(tBL_INVOICES);
+                await db.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
             TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(tBL_INVOICES.Shipment_ID);
             tBL_SHIPMENT.Invoiced=false;
             tBL_SHIPMENT.Invoice_ID=null;

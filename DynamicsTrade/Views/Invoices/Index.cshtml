@@ -5,7 +5,8 @@
 }
 
 <h2>Index</h2>
-
+<h2 style="color:red;">@ViewBag.Error</h2>
+<h2 style="color:red;">@ViewBag.Message</h2>
 <p>
     @Html.ActionLink("Create New", "Create")
 </p>
@@ -38,39 +39,40 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-<tr>
-    <td>
-        @Html.DisplayFor(modelItem => item.ID)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.Quantity)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.Total)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.Shipment_ID)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.CreateDate)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.TBL_ITEMS.Item)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.TBL_CUSTOMER.Customer)
-    </td>
-    <td>
-        @Html.ActionLink(Resource.Print, "Invoice", "Shipment", new { id = item.ID, type = "pdf" }, null) |
-        @Html.ActionLink(Resource.SendInvoice, "sendtax", new { id = item.ID }) |
-        @Html.ActionLink(Resource.Delete, "Delete", new { id=item.ID })
-    </td>
-</tr>
-    
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shipment_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreateDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TBL_ITEMS.Item)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TBL_CUSTOMER.Customer)
+            </td>
+            <td>
+                @Html.ActionLink(Resource.Print, "Invoice", "Shipment", new { id = item.ID, type = "pdf" }, null) |
+                @Html.ActionLink(Resource.SendInvoice, "sendtax", new { id = item.ID }) |
+                @Html.ActionLink(Resource.Delete, "Delete", new { id = item.ID })
+            </td>
+        </tr>
+
+    }
 
 </table>

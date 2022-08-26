@@ -37,7 +37,8 @@ namespace WebApplication5.Controllers
             ViewBag.SalesMarkazL   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==3&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
             ViewBag.Saleskhareg    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
             ViewBag.SalesKhareg    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
-            ViewBag.EntagGas       = ViewBag.SalesS + (ViewBag.SalesL * 2) / db.TBL_WS.FirstOrDefault().EquationRate;
+            if(ViewBag.SalesS!=null&& ViewBag.SalesL!=null) ViewBag.EntagGas = (ViewBag.SalesS) + (ViewBag.SalesL * 2) / db.TBL_WS.FirstOrDefault().EquationRate;
+
             ViewBag.WSQuantity     = db.TBL_WS.FirstOrDefault().Quantity;
             return View();
         }

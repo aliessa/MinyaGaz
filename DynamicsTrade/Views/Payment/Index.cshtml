@@ -5,6 +5,8 @@
 }
 
 <h2>@Resource.Payments</h2>
+<h2 style="color:red;">@ViewBag.Error</h2>
+<h2 style="color:red;">@ViewBag.Message</h2>
 
 <p>
     @Html.ActionLink(Resource.CreateNew, "Create")
@@ -39,40 +41,41 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-<tr>
-    <td>
-        @Html.DisplayFor(modelItem => item.ID)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.Amount)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.Date)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.Note)
-    </td>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Note)
+            </td>
 
-    <td>
-        @*@Html.DisplayFor(modelItem => item.TBL_ACCOUNTS.Account)*@
-        @Html.ActionLink(item.TBL_ACCOUNTS.Account, "AccTrans", new { id = item.Account_ID })
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.TBL_CUSTOMER.Customer)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.CreateDate)
-    </td>
-    <td>
-        @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
-    </td>
-    <td>
-        @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
-        @Html.ActionLink("Details", "Details", new { id = item.ID }) |
-        @Html.ActionLink("Delete", "Delete", new { id = item.ID })
-    </td>
-</tr>
-}
+            <td>
+                @*@Html.DisplayFor(modelItem => item.TBL_ACCOUNTS.Account)*@
+                @Html.ActionLink(item.TBL_ACCOUNTS.Account, "AccTrans", new { id = item.Account_ID })
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TBL_CUSTOMER.Customer)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreateDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AspNetUser.UserName)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+            </td>
+        </tr>
+    }
 
 </table>
