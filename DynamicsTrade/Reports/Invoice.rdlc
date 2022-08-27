@@ -4627,6 +4627,13 @@
           <Source>Embedded</Source>
           <Value>LraterHead01</Value>
           <Sizing>FitProportional</Sizing>
+          <ActionInfo>
+            <Actions>
+              <Action>
+                <Hyperlink>http://192.168.1.101:8080/</Hyperlink>
+              </Action>
+            </Actions>
+          </ActionInfo>
           <Left>0.28347in</Left>
           <Height>0.73264in</Height>
           <Width>6.93292in</Width>
