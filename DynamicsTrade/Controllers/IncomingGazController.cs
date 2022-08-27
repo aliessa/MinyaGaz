@@ -100,7 +100,7 @@ namespace DynamicsTrade.Controllers
         // GET: IncomingGaz/Edit/5
         public async Task<ActionResult> Edit(long? id)
         {
-            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            //return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             if (id == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
