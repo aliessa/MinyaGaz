@@ -26,6 +26,13 @@ namespace DynamicsTrade.Controllers
             return View(await tBL_INCOMINGGAS.ToListAsync());
         }
 
+        public async Task<ActionResult> AllIncoming()
+        {
+            DateTime date = DateTime.Now.Date;
+            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
+            return View(await tBL_INCOMINGGAS.ToListAsync());
+        }
+
         // GET: IncomingGaz/Details/5
         public async Task<ActionResult> Details(long? id)
         {
@@ -121,7 +128,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Name,Date,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,Driver")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Name,Date,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,CreateDate,Driver")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
         {
             if (ModelState.IsValid)
             {
@@ -130,8 +137,21 @@ namespace DynamicsTrade.Controllers
                 {
 
                     decimal quantity = tBL_INCOMINGGAS.Quantity - _INCOMINGGAS.Quantity;
+                    var _WS = db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity;
                     db.TBL_TRADEORDER.Where(x => x.OrderType_ID == 1).OrderByDescending(x => x.ID).FirstOrDefault().FactoryUsedShare += quantity;
                     db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity += quantity;
+                    db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                    {
+                        Note = " عمليه تعديل غاز رقم " + tBL_INCOMINGGAS.ID + " تعدل فى المخازن ",
+                        Quantity = quantity,
+                        QBefore = _WS.ToString(),
+                        QAfter = db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity.ToString(),
+                        WS_ID = db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().ID,
+                        TransType = "تعديل",
+                        CreateDate = DateTime.Now,
+                        Date = tBL_INCOMINGGAS.Date,
+                        User_ID = User.Identity.GetUserId(),
+                    });
                     //if (_INCOMINGGAS.Quantity > tBL_INCOMINGGAS.Quantity)
                     //{
                     //    decimal quantity = _INCOMINGGAS.Quantity - tBL_INCOMINGGAS.Quantity;
@@ -148,7 +168,7 @@ namespace DynamicsTrade.Controllers
                 tBL_INCOMINGGAS.Price = db.TBL_WS.AsNoTracking().FirstOrDefault().CivilLiability + db.TBL_WS.AsNoTracking().FirstOrDefault().GazCost;
                 tBL_INCOMINGGAS.Total = tBL_INCOMINGGAS.Price * tBL_INCOMINGGAS.Quantity;
                 tBL_INCOMINGGAS.WS_ID = db.TBL_WS.AsNoTracking().FirstOrDefault().ID;
-                tBL_INCOMINGGAS.CreateDate = DateTime.Now.Date;
+                //tBL_INCOMINGGAS.CreateDate = DateTime.Now.Date;
                 tBL_INCOMINGGAS.User_ID = User.Identity.GetUserId();
                 db.TBL_INCOMINGGAS.AddOrUpdate(tBL_INCOMINGGAS);
                 //db.Entry(tBL_INCOMINGGAS).State = EntityState.Modified;
@@ -182,6 +202,23 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
             TBL_INCOMINGGAS tBL_INCOMINGGAS = await db.TBL_INCOMINGGAS.FindAsync(id);
+            var _WS = db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity;
+
+            db.TBL_TRADEORDER.Where(x => x.OrderType_ID == 1).OrderByDescending(x => x.ID).FirstOrDefault().FactoryUsedShare -= tBL_INCOMINGGAS.Quantity;
+            db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity -= tBL_INCOMINGGAS.Quantity;
+            db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+            {
+                Note = " عمليه حذف غاز رقم " + tBL_INCOMINGGAS.ID + " تخصم فى المخازن ",
+                Quantity = tBL_INCOMINGGAS.Quantity,
+                QBefore = _WS.ToString(),
+                QAfter = db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().Quantity.ToString(),
+                WS_ID = db.TBL_WS.Where(x => x.ID == 2).FirstOrDefault().ID,
+                TransType = "حذف",
+                CreateDate = DateTime.Now,
+                Date = tBL_INCOMINGGAS.Date,
+                User_ID = User.Identity.GetUserId(),
+            });
+            
             db.TBL_INCOMINGGAS.Remove(tBL_INCOMINGGAS);
             await db.SaveChangesAsync();
             return RedirectToAction("Index");

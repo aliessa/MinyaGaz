@@ -77,6 +77,13 @@ namespace DynamicsTrade.Controllers
                 {
                     _SHIPMENT.ActQuantity -= tBL_DAMAGE.Quantity;
                     _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
+                    if (_SHIPMENT.Item_ID == 1)
+                    {
+                        db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).FirstOrDefault().StockS+= tBL_DAMAGE.Quantity;
+                    }else if(_SHIPMENT.Item_ID == 2)
+                    {
+                        db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).FirstOrDefault().StockL+= tBL_DAMAGE.Quantity;
+                    }
                     db.TBL_SHIPMENT.AddOrUpdate(_SHIPMENT);
                 }
                 TBL_DAMAGETYPE _DAMAGETYPE = db.TBL_DAMAGETYPE.Where(x => x.ID == tBL_DAMAGE.DamageType_ID).FirstOrDefault();
@@ -143,22 +150,30 @@ namespace DynamicsTrade.Controllers
                 
                 TBL_DAMAGETYPE _DAMAGETYPE = db.TBL_DAMAGETYPE.Where(x => x.ID == tBL_DAMAGE.DamageType_ID).AsNoTracking().FirstOrDefault();
                 TBL_DAMAGE _DAMAGE = db.TBL_DAMAGE.Where(x => x.ID == tBL_DAMAGE.ID).FirstOrDefault();
-                if (_DAMAGE.Quantity > tBL_DAMAGE.Quantity)
+                if (_DAMAGE.Quantity != tBL_DAMAGE.Quantity)
                 {
                     var Q = _DAMAGE.Quantity - tBL_DAMAGE.Quantity;
                     _SHIPMENT.ActQuantity += Q;
                     _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
+                    if (_SHIPMENT.Item_ID == 1)
+                    {
+                        db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).FirstOrDefault().StockS += -Q;
+                    }
+                    else if (_SHIPMENT.Item_ID == 2)
+                    {
+                        db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).FirstOrDefault().StockL += -Q;
+                    }
                     //db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault().ActQuantity += Q;
 
                 }
-                else if (_DAMAGE.Quantity < tBL_DAMAGE.Quantity)
-                {
-                    var Q = tBL_DAMAGE.Quantity - _DAMAGE.Quantity;
-                    _SHIPMENT.ActQuantity -= Q;
-                    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
-                    //db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault().ActQuantity -= Q;
+                //else if (_DAMAGE.Quantity < tBL_DAMAGE.Quantity)
+                //{
+                //    var Q = tBL_DAMAGE.Quantity - _DAMAGE.Quantity;
+                //    _SHIPMENT.ActQuantity -= Q;
+                //    _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
+                //    //db.TBL_SHIPMENT.Where(x => x.ID == tBL_DAMAGE.Shipment_ID).FirstOrDefault().ActQuantity -= Q;
 
-                }
+                //}
                 else
                 {
                     _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
@@ -301,6 +316,15 @@ namespace DynamicsTrade.Controllers
                 _SHIPMENT.ActQuantity += tBL_DAMAGE.Quantity;
                 _SHIPMENT.TotalAmount = _SHIPMENT.ActQuantity * _price;
                 db.TBL_SHIPMENT.AddOrUpdate(_SHIPMENT);
+                if (_SHIPMENT.Item_ID == 1)
+                {
+                    db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).FirstOrDefault().StockS -= tBL_DAMAGE.Quantity;
+                }
+                else if (_SHIPMENT.Item_ID == 2)
+                {
+                    db.TBL_CUSTOMER.Where(x => x.ID == _SHIPMENT.Customer_ID).FirstOrDefault().StockL -= tBL_DAMAGE.Quantity;
+                }
+                
             }
             db.TBL_DAMAGE.Remove(tBL_DAMAGE);
             await db.SaveChangesAsync();

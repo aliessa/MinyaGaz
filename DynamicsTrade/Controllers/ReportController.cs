@@ -397,8 +397,8 @@ namespace DynamicsTrade.Controllers
                                 Data = tBL_CUSTOMER.Customer,
                                 Datal = tBL_CUSTOMER.regionCity,
                                 Datall = "",
-                                Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
-                                Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity),
+                                Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
+                                Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
                                 Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
                                 Dec = 0,
                                 Decl = 0,
@@ -568,7 +568,7 @@ namespace DynamicsTrade.Controllers
                 cm.Add(new ReportModel()
                 {
                     ID = tBL_INCOMINGGAS.ID.ToString(),
-                    Date = tBL_INCOMINGGAS.Date,
+                    Date = tBL_INCOMINGGAS.CreateDate,
                     Data=tBL_INCOMINGGAS.ShipmentNumber.ToString(),
                     Datal = tBL_INCOMINGGAS.InvoiceNumber.ToString(),
                     Num = tBL_INCOMINGGAS.Quantity,
@@ -649,7 +649,7 @@ namespace DynamicsTrade.Controllers
             {
                 List<TBL_CUSTOMERTRANSACTION> tBL_CUSTOMERTRANSACTIONs = _CUSTOMER.TBL_CUSTOMERTRANSACTION
                     .Where(x => x.CreateDate.Date >= fromdate.Date 
-                && x.CreateDate.Date <= todate.Date).ToList();
+                && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).ToList();
                 if (tBL_CUSTOMERTRANSACTIONs.Count() == 0)
                 {
                     continue;

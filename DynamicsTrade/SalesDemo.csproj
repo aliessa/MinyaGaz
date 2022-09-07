@@ -221,6 +221,7 @@
     <Compile Include="Models\AspNetUserLogin.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ClosingMetadata.cs" />
     <Compile Include="Models\CreateReport.cs" />
     <Compile Include="Models\CustomerMetadata.cs" />
     <Compile Include="Models\CustomerShareMetadata.cs" />
@@ -702,6 +703,7 @@
     <Content Include="Views\Report\CustomerAccount.cshtml" />
     <Content Include="Views\Report\Reporter.cshtml" />
     <Content Include="Views\Payment\AllIndex.cshtml" />
+    <Content Include="Views\IncomingGaz\AllIncoming.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

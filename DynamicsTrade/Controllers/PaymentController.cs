@@ -138,6 +138,11 @@ namespace DynamicsTrade.Controllers
                 if (_PAYMENT.Amount != tBL_PAYMENT.Amount)
                 {
                     var Q = tBL_PAYMENT.Amount - _PAYMENT.Amount;
+                    var Actiontype = false;
+                    if(Q > 0)
+                    {
+                        Actiontype = true;
+                    }
                     db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance += Q;
                     db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance += Q;
                     _After += Q;
@@ -155,7 +160,7 @@ namespace DynamicsTrade.Controllers
                         QBefore = _credit,
                         QAfter = _credit + Q,
                         Customer_ID = tBL_PAYMENT.Customer_ID,
-                        ActionType = true,
+                        ActionType = Actiontype,
                         CreateDate = DateTime.Now,
                         Date = tBL_PAYMENT.Date,
                         User_ID = User.Identity.GetUserId(),
@@ -238,11 +243,11 @@ namespace DynamicsTrade.Controllers
             db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
             {
                 ActionID = tBL_PAYMENT.ID,
-                Quantity = tBL_PAYMENT.Amount,
+                Quantity = -tBL_PAYMENT.Amount,
                 QBefore = _credit,
                 QAfter = _credit - tBL_PAYMENT.Amount,
                 Customer_ID = tBL_PAYMENT.Customer_ID,
-                ActionType = true,
+                ActionType = false,
                 Date = tBL_PAYMENT.Date,
                 CreateDate = DateTime.Now,
                 User_ID = User.Identity.GetUserId(),

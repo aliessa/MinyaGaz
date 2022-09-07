@@ -117,7 +117,7 @@ namespace DynamicsTrade.Controllers
                 db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
                 {
                     Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن ",
-                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                    Quantity = (tBL_SHIPMENT.Quantity*2) / tBL_WS.EquationRate.Value,
                     QBefore = _WS.ToString(),
                     QAfter = tBL_WS.Quantity.ToString(),
                     WS_ID = tBL_WS.ID,
@@ -377,20 +377,24 @@ namespace DynamicsTrade.Controllers
                     User_ID = User.Identity.GetUserId(),
                 });
             }
-            tBL_CUSTOMER.Balance += tBL_SHIPMENT.TotalAmount.Value;
-            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+            if (tBL_SHIPMENT.Completed)
             {
-                ActionID = tBL_SHIPMENT.ID,
-                Quantity = tBL_SHIPMENT.TotalAmount.Value,
-                QBefore = _Balance,
-                QAfter = tBL_CUSTOMER.Balance,
-                Customer_ID = tBL_CUSTOMER.ID,
-                ActionType = true,
-                CreateDate = DateTime.Now,
-                Date = tBL_SHIPMENT.Date,
-                User_ID = User.Identity.GetUserId(),
-                Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى حساب العميل " + tBL_CUSTOMER.Customer
-            });
+                tBL_CUSTOMER.Balance += tBL_SHIPMENT.TotalAmount.Value;
+                db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                {
+                    ActionID = tBL_SHIPMENT.ID,
+                    Quantity = tBL_SHIPMENT.TotalAmount.Value,
+                    QBefore = _Balance,
+                    QAfter = tBL_CUSTOMER.Balance,
+                    Customer_ID = tBL_CUSTOMER.ID,
+                    ActionType = true,
+                    CreateDate = DateTime.Now,
+                    Date = tBL_SHIPMENT.Date,
+                    User_ID = User.Identity.GetUserId(),
+                    Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى حساب العميل " + tBL_CUSTOMER.Customer
+                });
+            }
+            
             if (tBL_SHIPMENT.Invoice_ID != null)
             {
                 db.TBL_INVOICES.Find(tBL_SHIPMENT.Invoice_ID).Deleted=true;
@@ -400,6 +404,11 @@ namespace DynamicsTrade.Controllers
 
             db.TBL_SHIPMENT.AddOrUpdate(tBL_SHIPMENT);
             await db.SaveChangesAsync();
+            if (tBL_SHIPMENT.TBL_DAMAGE.Count > 0)
+            {
+                return RedirectToAction("Delete", "Damage", new { tBL_SHIPMENT.TBL_DAMAGE.FirstOrDefault().ID });
+            }
+
             return RedirectToAction("Index");
         }
 
