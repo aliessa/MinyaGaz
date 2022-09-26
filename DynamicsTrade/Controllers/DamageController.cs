@@ -45,9 +45,16 @@ namespace DynamicsTrade.Controllers
         // GET: Damage/Create
         public ActionResult Create(long id)
         {
+            TBL_SHIPMENT tBL_SHIPMENT = db .TBL_SHIPMENT.Find(id);
+            if (tBL_SHIPMENT.Completed)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حفظ اذن الشحن ";
+                return RedirectToAction("Index");
+            }
             ViewBag.DamageType_ID = new SelectList(db.TBL_DAMAGETYPE, "ID", "Damage");
             //ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email");
-            var cus = db.TBL_SHIPMENT.Find(id).Customer_ID;
+            var cus = tBL_SHIPMENT.Customer_ID;
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER.Where(x=>x.ID==cus), "ID", "Customer");
             ViewBag.Shipment_ID = id;
             return View();

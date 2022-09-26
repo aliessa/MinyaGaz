@@ -455,7 +455,7 @@
           </Key>
           <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Note" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Quantity" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="5" Nullable="false" />
           <Property Name="Date" Type="datetime" Nullable="false" />
           <Property Name="QAfter" Type="nchar" MaxLength="10" Nullable="false" />
           <Property Name="QBefore" Type="nchar" MaxLength="10" Nullable="false" />
@@ -1908,7 +1908,7 @@
           </Key>
           <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Note" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="5" />
           <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="QAfter" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
           <Property Name="QBefore" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />

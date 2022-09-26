@@ -11,6 +11,7 @@ using DynamicsTrade.Models;
 using System.IO;
 using System.Data.Entity.Validation;
 using Microsoft.AspNet.Identity;
+using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
@@ -25,7 +26,21 @@ namespace DynamicsTrade.Controllers
         {
             return View(await db.TBL_TRADEORDER.OrderByDescending(x=>x.ID).ToListAsync());
         }
+        public async Task<ActionResult> update()
+        {
+            List<TBL_TRADEORDER>tBL_TRADEORDERs = db.TBL_TRADEORDER.ToList();
+            foreach(TBL_TRADEORDER tBL_TRADEORDER in tBL_TRADEORDERs)
+            {
+                if (tBL_TRADEORDER.OrderType_ID == 1)
+                {
+                   tBL_TRADEORDER.FactoryUsedShare= db.TBL_INCOMINGGAS.Where(x=>x.Date.Month==tBL_TRADEORDER.Date.Month&&x.Date.Year==tBL_TRADEORDER.Date.Year).Sum(x=>x.Quantity);
+                    db.TBL_TRADEORDER.AddOrUpdate(tBL_TRADEORDER);
 
+                }
+            }
+            await db.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
         // GET: TradeOrder/Details/5
         public async Task<ActionResult> Details(long? id)
         {

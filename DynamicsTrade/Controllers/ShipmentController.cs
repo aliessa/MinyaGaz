@@ -96,11 +96,11 @@ namespace DynamicsTrade.Controllers
             if (tBL_SHIPMENT.Item_ID == 1)
             {
                 //tBL_CUSTOMER.StockS -= tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity -= Math.Round(tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value, 4); 
+                tBL_WS.Quantity -= Math.Round(tBL_SHIPMENT.ActQuantity.Value / tBL_WS.EquationRate.Value, 4); 
                 db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION ()
                 {
                     Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن " ,
-                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                    Quantity = Math.Round(tBL_SHIPMENT.ActQuantity.Value / tBL_WS.EquationRate.Value, 4),
                     QBefore = _WS.ToString(),
                     QAfter = tBL_WS.Quantity.ToString(),
                     WS_ID = tBL_WS.ID,
@@ -113,11 +113,11 @@ namespace DynamicsTrade.Controllers
             else if (tBL_SHIPMENT.Item_ID == 2)
             {
                 //tBL_CUSTOMER.StockL -= tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity -= Math.Round(((tBL_SHIPMENT.Quantity*2) / tBL_WS.EquationRate.Value),4);
+                tBL_WS.Quantity -= Math.Round(((tBL_SHIPMENT.ActQuantity.Value*2) / tBL_WS.EquationRate.Value),4);
                 db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
                 {
                     Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن ",
-                    Quantity = (tBL_SHIPMENT.Quantity*2) / tBL_WS.EquationRate.Value,
+                    Quantity = Math.Round(((tBL_SHIPMENT.ActQuantity.Value * 2) / tBL_WS.EquationRate.Value), 4),
                     QBefore = _WS.ToString(),
                     QAfter = tBL_WS.Quantity.ToString(),
                     WS_ID = tBL_WS.ID,
@@ -337,6 +337,12 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
             TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+            if (tBL_SHIPMENT.Deleted)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تم حذف اذن الشحن مسبقاً";
+                return RedirectToAction("Index");
+            }
             tBL_SHIPMENT.Deleted = true;
             TBL_WS tBL_WS = db.TBL_WS.FirstOrDefault();
             TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID).FirstOrDefaultAsync();
