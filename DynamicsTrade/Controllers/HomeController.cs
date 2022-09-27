@@ -44,8 +44,8 @@ namespace WebApplication5.Controllers
             {
                 ViewBag.IncamingGaz = 0;
             }
-            if (ViewBag.SalesS!=null&& ViewBag.SalesL!=null) ViewBag.EntagGas = (ViewBag.SalesS) + (ViewBag.SalesL * 2) / db.TBL_WS.FirstOrDefault().EquationRate;
-
+            if (ViewBag.SalesS!=null&& ViewBag.SalesL!=null) ViewBag.EntagGas = ((ViewBag.SalesS) + (ViewBag.SalesL * 2)) / db.TBL_WS.FirstOrDefault().EquationRate;
+            ViewBag.morningcredit = Math.Round( ViewBag.morningcredit = db.TBL_GazStore.OrderByDescending(x => x.Date).FirstOrDefault().Total,3);
             ViewBag.WSQuantity     = db.TBL_WS.FirstOrDefault().Quantity;
             return View();
         }

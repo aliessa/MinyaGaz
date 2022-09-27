@@ -8,6 +8,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using DynamicsTrade.Models;
+using Microsoft.AspNet.Identity;
 
 namespace DynamicsTrade.Controllers
 {
@@ -100,9 +101,28 @@ namespace DynamicsTrade.Controllers
                 tBL_GazStore.WSQuantity = db.TBL_WS.FirstOrDefault().Quantity;
                 tBL_GazStore.DiffQuantity = tBL_GazStore.Total - tBL_GazStore.WSQuantity;
                 tBL_GazStore.Diffpercent = (tBL_GazStore.DiffQuantity / tBL_GazStore.Total)*100;
-                db.TBL_WS.FirstOrDefault().Quantity = tBL_GazStore.Total.GetValueOrDefault();
+                var SalesS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+                var SalesL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+                var EntagGas = (SalesS + SalesL * 2) / db.TBL_WS.FirstOrDefault().EquationRate;
+                var IncamingGaz = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.Quantity);
+                var Q = (tBL_GazStore.Total + IncamingGaz - EntagGas).Value;
+                var B = db.TBL_WS.FirstOrDefault().Quantity;
+                db.TBL_WS.FirstOrDefault().Quantity = Q;
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                {
+                    Note = " عمليه إدخال معادلة الغاز " ,
+                    Quantity = Math.Round(Q, 4),
+                    QBefore = B.ToString(),
+                    QAfter = db.TBL_WS.FirstOrDefault().Quantity.ToString(),
+                    WS_ID = db.TBL_WS.FirstOrDefault().ID,
+                    TransType = "تعديل",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_GazStore.Date.Value,
+                    User_ID = User.Identity.GetUserId(),
+                });
                 db.TBL_GazStore.Add(tBL_GazStore);
                 await db.SaveChangesAsync();
+
                 return RedirectToAction("Index");
             }
 

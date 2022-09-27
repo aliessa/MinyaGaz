@@ -25,7 +25,7 @@
                         <i class="fa fa-comments fa-5x"></i>
                     </div>
                     <div class="col-xs-8 text-right">
-                        <div class="huge">@ViewBag.PaymentTotal</div>
+                        <div class="huge" style="font-size:21px;">@ViewBag.PaymentTotal</div>
                         <div>إيــداعـــات</div>
                     </div>
                 </div>
@@ -47,8 +47,8 @@
                         <i class="fa fa-tasks fa-5x"></i>
                     </div>
                     <div class="col-xs-8 text-right">
-                        <div class="huge">12</div>
-                        <div>New Tasks!</div>
+                        <div class="huge" style="font-size:21px;">@ViewBag.morningcredit</div>
+                        <div>رصيد الصباحى </div>
                     </div>
                 </div>
             </div>
@@ -77,7 +77,7 @@
             <a href="#">
                 <div class="panel-footer">
                     <span class="pull-left">View Details</span>
-                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <span class="pull-right" ><i class="fa fa-arrow-circle-right"></i></span>
                     <div class="clearfix"></div>
                 </div>
             </a>
@@ -445,6 +445,12 @@
                 <i class="fa fa-fire fa-fw"></i> @ViewBag.SaleskharegL
                 <span class="pull-right text-muted small">
                     <em>شباب خريجين تجارى</em>
+                </span>
+            </a>
+            <a href="#" class="list-group-item">
+                <i class="fa fa-fire fa-fw"></i>  @ViewBag.morningcredit
+                <span class="pull-right text-muted small">
+                    <em>الرصيد الصباحى  </em>
                 </span>
             </a>
             <a href="#" class="list-group-item">

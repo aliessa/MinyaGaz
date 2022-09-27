@@ -711,7 +711,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!Name.Value</Value>
+                              <Value>=Fields!Num.Value</Value>
                               <Style>
                                 <Format>0.00;(0.00)</Format>
                               </Style>
@@ -765,7 +765,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!Number.Value</Value>
+                              <Value>=Fields!Numl.Value</Value>
                               <Style>
                                 <Format>0.00;(0.00)</Format>
                               </Style>
@@ -1287,7 +1287,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value />
+                              <Value>=Sum(Fields!Num.Value)</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -1342,7 +1342,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value />
+                              <Value>=Sum(Fields!Numl.Value)</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -1439,7 +1439,7 @@
         <Top>0.26735in</Top>
         <Left>0.28749in</Left>
         <Height>1in</Height>
-        <Width>7.14523in</Width>
+        <Width>7.14521in</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>
@@ -1482,7 +1482,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>إجمالى حساب الغاز للمتهعدين عن الفترة</Value>
+                  <Value>إجمالى حساب الغاز للمتعهدين عن الفترة</Value>
                   <Style>
                     <FontSize>16pt</FontSize>
                     <FontWeight>Bold</FontWeight>

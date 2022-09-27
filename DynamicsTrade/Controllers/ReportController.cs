@@ -22,7 +22,7 @@ namespace DynamicsTrade.Controllers
         public ActionResult Index()
         {
             return RedirectToAction("Reporter");
-            ViewBag.Skills = new MultiSelectList(db.TBL_CUSTOMER,"ID","Customer") ;
+            ViewBag.Skills = new MultiSelectList(db.TBL_CUSTOMER,"ID","Customer");
             return View();
         }
         public ActionResult Reporter()
@@ -32,6 +32,7 @@ namespace DynamicsTrade.Controllers
             {
                 new SelectListItem { Text = "بيانات المتعدين", Value = "1"},
                 new SelectListItem { Text = "إجمالى إيداعات المتعهدين", Value = "2"},
+                new SelectListItem { Text = "تفصيلى إيداعات المتعهدين", Value = "5"},
                 new SelectListItem { Text = "  أجمالى مشحون المتعهدين   ", Value = "3"},
                 new SelectListItem { Text = "  تفصيلى مشحون المتعهدين   ", Value = "4"},
                 new SelectListItem { Text = "  إجمالى وارد الغاز   ", Value = "9"},
@@ -63,6 +64,11 @@ namespace DynamicsTrade.Controllers
             {
                 TempData["customersList"] = CreateReport.Customer;
                 return RedirectToAction("CustomersPaymentTotal", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy") });
+            }
+            if (CreateReport.ReportID == 5)
+            {
+                TempData["customersList"] = CreateReport.Customer;
+                return RedirectToAction("CustomersPayment", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy"),type = "pdf" });
             }
             if (CreateReport.ReportID == 3)
             {
@@ -903,8 +909,8 @@ namespace DynamicsTrade.Controllers
             List<TBL_CUSTOMERTRANSACTION> tBL_CUSTOMERTRANSACTIONs = db.TBL_CUSTOMERTRANSACTION
                 .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date)
                 .Include(x => x.TBL_CUSTOMER).ToList();
-            string creditb = tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
-            string credita = tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
+            var creditb = tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore;
+            var credita = tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter;
 
             foreach (TBL_CUSTOMERTRANSACTION tBL_CUSTOMERTRANSACTION in tBL_CUSTOMERTRANSACTIONs)
             {
@@ -921,8 +927,8 @@ namespace DynamicsTrade.Controllers
                             Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
                             Dec = tBL_CUSTOMERTRANSACTION.Quantity,
                             Decl = 0,
-                            Name = creditb,
-                            Number = credita,
+                            Num = creditb,
+                            Numl = credita,
 
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
@@ -940,8 +946,8 @@ namespace DynamicsTrade.Controllers
                             Datall = tBL_CUSTOMERTRANSACTION.TBL_CUSTOMER.regionCity.ToString(),
                             Decl = tBL_CUSTOMERTRANSACTION.Quantity,
                             Dec = 0,
-                            Name = creditb,
-                            Number = credita,
+                            Num = creditb,
+                            Numl = credita,
 
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
@@ -1019,13 +1025,13 @@ namespace DynamicsTrade.Controllers
                     if (tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
                     Where(x => x.CreateDate.Date >= fromdate.Date
                     && x.CreateDate.Date <= todate.Date).Count() == 0) { continue; }
-                    string creditb = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
+                    var creditb = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
                     Where(x => x.CreateDate.Date >= fromdate.Date
-                    && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).FirstOrDefault().QBefore.ToString();
+                    && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).FirstOrDefault().QBefore;
                     //tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
-                    string credita = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
+                    var credita = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
                         Where(x => x.CreateDate.Date >= fromdate.Date
-                        && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).LastOrDefault().QAfter.ToString();
+                        && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).LastOrDefault().QAfter;
                     //tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
                     foreach(TBL_PAYMENT tBL_PAYMENT in tBL_CUSTOMER.TBL_PAYMENT.Where(x => x.CreateDate.Date >= fromdate.Date
                     && x.CreateDate.Date <= todate.Date))
@@ -1039,8 +1045,8 @@ namespace DynamicsTrade.Controllers
                             Datall = tBL_CUSTOMER.regionCity.ToString(),
                             Dec = tBL_PAYMENT.Amount,
                             Decl = 0,
-                            Name = creditb,
-                            Number = credita,
+                            Num = creditb,
+                            Numl = credita,
 
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
@@ -1059,8 +1065,8 @@ namespace DynamicsTrade.Controllers
                             Datall = tBL_CUSTOMER.regionCity.ToString(),
                             Decl = tBL_SHIPMENT.TotalAmount.Value,
                             Dec = 0,
-                            Name = creditb,
-                            Number = credita,
+                            Num = creditb,
+                            Numl = credita,
 
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
@@ -1621,7 +1627,7 @@ namespace DynamicsTrade.Controllers
                             Data = _CUSTOMER.Customer,
                             Datal = _CUSTOMER.regionCity,
                             Datall = _CUSTOMER.TaxID,
-                            Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date < fromdate.Date).OrderByDescending(x=>x.ID).FirstOrDefault().QAfter,
+                            Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date).OrderByDescending(x=>x.ID).FirstOrDefault().QAfter,
                             Number = "",
                             Numberl = "رصيد المتعهدين حتى تاريخ" + fromdate.ToString("d")
 
@@ -1636,7 +1642,7 @@ namespace DynamicsTrade.Controllers
                             Data = _CUSTOMER.Customer,
                             Datal = _CUSTOMER.regionCity,
                             Datall = _CUSTOMER.TaxID,
-                            Num = 0,//_CUSTOMER.Balance,
+                            Num = _CUSTOMER.Balance,
                             Numl = 0,
                             Number = "",
                             Numberl = "رصيد المتعهدين حتى تاريخ" + fromdate.ToString("d")
