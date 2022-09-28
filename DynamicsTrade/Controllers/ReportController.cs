@@ -1616,7 +1616,7 @@ namespace DynamicsTrade.Controllers
             {
                 if (customersList == null || customersList.Contains(int.Parse(_CUSTOMER.ID.ToString())))
                 {
-                    if (_CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date < fromdate.Date).Count() > 0)
+                    if (_CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date).Count() > 0)
 
                     {
                         var testcus = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date).Count();
