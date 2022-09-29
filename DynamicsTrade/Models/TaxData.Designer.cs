@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\it2481\source\repos\SalesDemo\DynamicsTrade\Models\TaxData.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\Ali Eissa\source\repos\salesdemo\DynamicsTrade\Models\TaxData.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

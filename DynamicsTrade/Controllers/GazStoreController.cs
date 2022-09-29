@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using DynamicsTrade.Models;
+using Microsoft.AspNet.Identity;
+using System;
 using System.Data;
 using System.Data.Entity;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Net;
-using System.Web;
+using System.Threading.Tasks;
 using System.Web.Mvc;
-using DynamicsTrade.Models;
-using Microsoft.AspNet.Identity;
 
 namespace DynamicsTrade.Controllers
 {
@@ -58,20 +56,20 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                if(tBL_GazStore.TemperatureX == 0 || tBL_GazStore.TemperatureY == 0 || tBL_GazStore.TemperatureZ == 0)
+                if (tBL_GazStore.TemperatureX == 0 || tBL_GazStore.TemperatureY == 0 || tBL_GazStore.TemperatureZ == 0)
                 {
                     return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                 }
                 tBL_GazStore.TankTotal = 120;
-                tBL_GazStore.TBL_Temperature=db.TBL_Temperature.Where(x=>x.ID==tBL_GazStore.TemperatureX).FirstOrDefault();
-                tBL_GazStore.TBL_Temperature1=db.TBL_Temperature.Where(x=>x.ID==tBL_GazStore.TemperatureY).FirstOrDefault();
-                tBL_GazStore.TBL_Temperature2=db.TBL_Temperature.Where(x=>x.ID==tBL_GazStore.TemperatureZ).FirstOrDefault();
+                tBL_GazStore.TBL_Temperature = db.TBL_Temperature.Where(x => x.ID == tBL_GazStore.TemperatureX).FirstOrDefault();
+                tBL_GazStore.TBL_Temperature1 = db.TBL_Temperature.Where(x => x.ID == tBL_GazStore.TemperatureY).FirstOrDefault();
+                tBL_GazStore.TBL_Temperature2 = db.TBL_Temperature.Where(x => x.ID == tBL_GazStore.TemperatureZ).FirstOrDefault();
 
 
                 tBL_GazStore.LeqM2X = (tBL_GazStore.TankReadX * tBL_GazStore.TankTotal) / 100;
-                tBL_GazStore.LeqTonX = tBL_GazStore.LeqM2X *(decimal) 0.55 * tBL_GazStore.TBL_Temperature.NumVar;
+                tBL_GazStore.LeqTonX = tBL_GazStore.LeqM2X * (decimal)0.55 * tBL_GazStore.TBL_Temperature.NumVar;
                 tBL_GazStore.GazQuantityX = decimal.Round((((tBL_GazStore.TankTotal - tBL_GazStore.LeqM2X) * (tBL_GazStore.PressureX + 1) * 57)
-                    /((decimal)84.5*(tBL_GazStore.TemperatureX+273))).Value,5);
+                    / ((decimal)84.5 * (tBL_GazStore.TemperatureX + 273))).Value, 5);
 
                 tBL_GazStore.TotalX = tBL_GazStore.LeqTonX + tBL_GazStore.GazQuantityX;
 
@@ -81,7 +79,7 @@ namespace DynamicsTrade.Controllers
                 tBL_GazStore.LeqTonY = tBL_GazStore.LeqM2Y * (decimal)0.55 * tBL_GazStore.TBL_Temperature1.NumVar;
                 tBL_GazStore.GazQuantityY =
                     decimal.Round((((tBL_GazStore.TankTotal - tBL_GazStore.LeqM2Y) * (tBL_GazStore.PressureY + 1) * 57)
-                    / ((decimal)84.5 * (tBL_GazStore.TemperatureY + 273))).Value,5);
+                    / ((decimal)84.5 * (tBL_GazStore.TemperatureY + 273))).Value, 5);
 
                 tBL_GazStore.TotalY = tBL_GazStore.LeqTonY + tBL_GazStore.GazQuantityY;
 
@@ -91,7 +89,7 @@ namespace DynamicsTrade.Controllers
                 tBL_GazStore.LeqTonZ = tBL_GazStore.LeqM2Z * (decimal)0.55 * tBL_GazStore.TBL_Temperature2.NumVar;
                 tBL_GazStore.GazQuantityZ = decimal.Round((
                     ((tBL_GazStore.TankTotal - tBL_GazStore.LeqM2Z) * (tBL_GazStore.PressureZ + 1) * 57)
-                    / ((decimal)84.5 * (tBL_GazStore.TemperatureZ + 273))).Value,5);
+                    / ((decimal)84.5 * (tBL_GazStore.TemperatureZ + 273))).Value, 5);
 
                 tBL_GazStore.TotalZ = tBL_GazStore.LeqTonZ + tBL_GazStore.GazQuantityZ;
 
@@ -100,36 +98,34 @@ namespace DynamicsTrade.Controllers
                 tBL_GazStore.Date = DateTime.Now;
                 tBL_GazStore.WSQuantity = db.TBL_WS.FirstOrDefault().Quantity;
                 tBL_GazStore.DiffQuantity = tBL_GazStore.Total - tBL_GazStore.WSQuantity;
-                tBL_GazStore.Diffpercent = (tBL_GazStore.DiffQuantity / tBL_GazStore.Total)*100;
-                var SalesS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
-                var SalesL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity);
+                tBL_GazStore.Diffpercent = (tBL_GazStore.DiffQuantity / tBL_GazStore.Total) * 100;
+                var SalesS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity).GetValueOrDefault();
+                var SalesL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.ActQuantity).GetValueOrDefault();
                 var EntagGas = (SalesS + SalesL * 2) / db.TBL_WS.FirstOrDefault().EquationRate;
-                decimal IncamingGaz = 0 ;
-                if (db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Count() > 0)
-                IncamingGaz = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.Quantity);
+                decimal IncamingGaz = 0;
+                if (db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) == DbFunctions.TruncateTime(DateTime.Now)).Count() > 0)
+                    IncamingGaz = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) == DbFunctions.TruncateTime(DateTime.Now)).Sum(x => x.Quantity);
                 var Q = (tBL_GazStore.Total + IncamingGaz - EntagGas).Value;
                 var B = db.TBL_WS.FirstOrDefault().Quantity;
                 db.TBL_WS.FirstOrDefault().Quantity = Q;
-                //db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
-                //{
-                //    Note = " عمليه إدخال معادلة الغاز " ,
-                //    Quantity = Math.Round(Q, 4),
-                //    QBefore = B.ToString(),
-                //    QAfter = db.TBL_WS.FirstOrDefault().Quantity.ToString(),
-                //    WS_ID = db.TBL_WS.FirstOrDefault().ID,
-                //    TransType = "تعديل",
-                //    CreateDate = DateTime.Now,
-                //    Date = tBL_GazStore.Date.Value,
-                //    User_ID = User.Identity.GetUserId(),
-                //});
-                db.TBL_GazStore.Add(tBL_GazStore);
-                try { 
-                    await db.SaveChangesAsync();
-                }catch(Exception ex)
+                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
                 {
-
-                }
+                    Note = " عمليه إدخال معادلة الغاز ",
+                    Quantity = Math.Round(Q, 4),
+                    QBefore = B.ToString(),
+                    QAfter = Math.Round( db.TBL_WS.FirstOrDefault().Quantity,3).ToString(),
+                    WS_ID = db.TBL_WS.FirstOrDefault().ID,
+                    TransType = "معادلة",
+                    CreateDate = DateTime.Now,
+                    Date = tBL_GazStore.Date.Value,
+                    User_ID = User.Identity.GetUserId(),
+                });
+                db.TBL_GazStore.Add(tBL_GazStore);
                 
+                    await db.SaveChangesAsync();
+                
+                
+
 
                 return RedirectToAction("Index");
             }

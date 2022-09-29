@@ -99,12 +99,12 @@ namespace DynamicsTrade.Controllers
             if (CreateReport.ReportID == 12)
             {
                 TempData["customersList"] = CreateReport.Customer;
-                return RedirectToAction("CustomerAccountTotalNew", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy") });
+                return RedirectToAction("CustomerAccountTotalNew", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy"),type ="pdf" });
             }
             if (CreateReport.ReportID == 13)
             {
                 TempData["customersList"] = CreateReport.Customer;
-                return RedirectToAction("CustomerCash", new { from = CreateReport.from.ToString("dd/MM/yyyy") });
+                return RedirectToAction("CustomerCash", new { from = CreateReport.from.ToString("dd/MM/yyyy") , type ="pdf" });
             }
             if (CreateReport.ReportID == 14)
             {
@@ -993,12 +993,12 @@ namespace DynamicsTrade.Controllers
                 out warnings);
             return File(renderedBytes, mimeType);
         }
-        public ActionResult CustomerAccountTotalNew(string from, string to)
+        public ActionResult CustomerAccountTotalNew(string from, string to,string type)
         {
             List<int> customersList = TempData["customersList"] as List<int>;
             DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
             DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
-            string type = "pdf";
+            //string type = "pdf";
             LocalReport lr = new LocalReport();
             string path = Path.Combine(Server.MapPath("~/Reports"), "CustomerAccountTotal.rdlc");
             if (System.IO.File.Exists(path))
@@ -1045,8 +1045,8 @@ namespace DynamicsTrade.Controllers
                             Datall = tBL_CUSTOMER.regionCity.ToString(),
                             Dec = tBL_PAYMENT.Amount,
                             Decl = 0,
-                            Num = creditb,
-                            Numl = credita,
+                            Num = 0,
+                            Numl = 0,
 
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
@@ -1065,14 +1065,16 @@ namespace DynamicsTrade.Controllers
                             Datall = tBL_CUSTOMER.regionCity.ToString(),
                             Decl = tBL_SHIPMENT.TotalAmount.Value,
                             Dec = 0,
-                            Num = creditb,
-                            Numl = credita,
+                            Num = 0,
+                            Numl = 0,
 
                             Numberl = fromdate.ToString("d"),
                             Numberll = todate.ToString("d")
 
                         });
                     }
+                    cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).FirstOrDefault().Num = creditb;
+                    cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).FirstOrDefault().Numl = credita;
                     //if (tBL_CUSTOMERTRANSACTION.ActionType)
                     //{
                     //    cm.Add(new ReportModel()
@@ -1114,6 +1116,9 @@ namespace DynamicsTrade.Controllers
 
                 }
             }
+            var test = cm.Sum(x=>x.Num);
+            var testr = cm.Sum(x=>x.Numl);
+            var testrr = cm.Sum(x=>x.Decl);
             
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
@@ -1594,11 +1599,11 @@ namespace DynamicsTrade.Controllers
             return File(renderedBytes, mimeType);
         }
 
-        public ActionResult CustomerCash(string from)
+        public ActionResult CustomerCash(string from, string type)
         {
             List<int> customersList = TempData["customersList"] as List<int>;
             DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
-            string type = "pdf";
+            //string type = "pdf";
             LocalReport lr = new LocalReport();
             string path = Path.Combine(Server.MapPath("~/Reports"), "CustomerCash.rdlc");
             if (System.IO.File.Exists(path))
@@ -1653,7 +1658,8 @@ namespace DynamicsTrade.Controllers
             }
 
 
-
+            var test =cm.Sum(x=>x.Num);
+            var teest =cm.Sum(x=>x.Num);
 
 
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
