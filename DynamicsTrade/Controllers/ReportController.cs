@@ -1023,18 +1023,21 @@ namespace DynamicsTrade.Controllers
                 if (customersList == null || customersList.Contains(int.Parse(tBL_CUSTOMER.ID.ToString())))
                 {
                     if (tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
-                    Where(x => x.CreateDate.Date >= fromdate.Date
-                    && x.CreateDate.Date <= todate.Date).Count() == 0) { continue; }
+                    Where(x => x.Date.Date >= fromdate.Date
+                    && x.Date.Date <= todate.Date).Count() == 0) { continue; }
                     var creditb = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
-                    Where(x => x.CreateDate.Date >= fromdate.Date
-                    && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).FirstOrDefault().QBefore;
+                    Where(x => x.Date.Date >= fromdate.Date
+                    && x.Date.Date <= todate.Date).OrderBy(x=>x.ID).FirstOrDefault().QBefore;
+                    //var testtt = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
+                    //Where(x => x.CreateDate.Date >= fromdate.Date
+                    //&& x.CreateDate.Date <= todate.Date).OrderBy(x => x.ID).ToList();
                     //tBL_CUSTOMERTRANSACTIONs.FirstOrDefault().QBefore.ToString();
                     var credita = tBL_CUSTOMER.TBL_CUSTOMERTRANSACTION.
-                        Where(x => x.CreateDate.Date >= fromdate.Date
-                        && x.CreateDate.Date <= todate.Date).OrderBy(x=>x.ID).LastOrDefault().QAfter;
+                        Where(x => x.Date.Date >= fromdate.Date
+                        && x.Date.Date <= todate.Date).OrderBy(x=>x.ID).LastOrDefault().QAfter;
                     //tBL_CUSTOMERTRANSACTIONs.LastOrDefault().QAfter.ToString();
-                    foreach(TBL_PAYMENT tBL_PAYMENT in tBL_CUSTOMER.TBL_PAYMENT.Where(x => x.CreateDate.Date >= fromdate.Date
-                    && x.CreateDate.Date <= todate.Date))
+                    foreach(TBL_PAYMENT tBL_PAYMENT in tBL_CUSTOMER.TBL_PAYMENT.Where(x => x.Date.Date >= fromdate.Date
+                    && x.Date.Date <= todate.Date && x.Deleted==false))
                     {
                         cm.Add(new ReportModel()
                         {
@@ -1054,7 +1057,7 @@ namespace DynamicsTrade.Controllers
                         });
                     }
                     foreach(TBL_SHIPMENT tBL_SHIPMENT in tBL_CUSTOMER.TBL_SHIPMENT.Where(x => x.CreateDate.Date >= fromdate.Date
-                    && x.CreateDate.Date <= todate.Date))
+                    && x.CreateDate.Date <= todate.Date &&x.Deleted==false && x.Completed==true))
                     {
                         cm.Add(new ReportModel()
                         {
@@ -1072,9 +1075,30 @@ namespace DynamicsTrade.Controllers
                             Numberll = todate.ToString("d")
 
                         });
+                    }if(cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).Count() > 0)
+                    {
+                        cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).FirstOrDefault().Num = creditb;
+                        cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).FirstOrDefault().Numl = credita;
                     }
-                    cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).FirstOrDefault().Num = creditb;
-                    cm.Where(x => x.Data == tBL_CUSTOMER.ID.ToString()).FirstOrDefault().Numl = credita;
+                    //else
+                    //{
+                    //    cm.Add(new ReportModel()
+                    //    {
+                    //        ID = "",
+                    //        Date = DateTime.Now,
+                    //        Data = tBL_CUSTOMER.ID.ToString(),
+                    //        Datal = tBL_CUSTOMER.Customer.ToString(),
+                    //        Datall = tBL_CUSTOMER.regionCity.ToString(),
+                    //        Decl = 0,
+                    //        Dec = 0,
+                    //        Num = creditb,
+                    //        Numl = credita,
+
+                    //        Numberl = fromdate.ToString("d"),
+                    //        Numberll = todate.ToString("d")
+
+                    //    });
+                    //}
                     //if (tBL_CUSTOMERTRANSACTION.ActionType)
                     //{
                     //    cm.Add(new ReportModel()
