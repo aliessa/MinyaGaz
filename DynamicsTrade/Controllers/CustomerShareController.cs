@@ -157,25 +157,25 @@ namespace DynamicsTrade.Controllers
                 {
                     var Q = _CUSTOMERSHARE.QuantityS - tBL_CUSTOMERSHARE.QuantityS;
                     db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockS -= Q;
-                    db.TBL_TRADEORDER.Where(x=>x.ID==tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareS -= Q;
+                    db.TBL_TRADEORDER.Where(x=>x.ID==tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerShareS -= Q;
                 }
                 else if (_CUSTOMERSHARE.QuantityS < tBL_CUSTOMERSHARE.QuantityS)
                 {
                     var Q = tBL_CUSTOMERSHARE.QuantityS - _CUSTOMERSHARE.QuantityS;
                     db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockS += Q;
-                    db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareS += Q;
+                    db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerShareS += Q;
                 }
                 if (_CUSTOMERSHARE.QuantityL > tBL_CUSTOMERSHARE.QuantityL)
                 {
                     var Q = _CUSTOMERSHARE.QuantityL - tBL_CUSTOMERSHARE.QuantityL;
                     db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockL -= Q;
-                    db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareL -= Q;
+                    db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerShareL -= Q;
                 }
                 else if (_CUSTOMERSHARE.QuantityL < tBL_CUSTOMERSHARE.QuantityL)
                 {
                     var Q = tBL_CUSTOMERSHARE.QuantityL - _CUSTOMERSHARE.QuantityL;
                     db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockL += Q;
-                    db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareL += Q;
+                    db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerShareL += Q;
                 }
                 tBL_CUSTOMERSHARE.User_ID = User.Identity.GetUserId();
                 tBL_CUSTOMERSHARE.CreateDate = DateTime.Now;
