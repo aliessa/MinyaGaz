@@ -351,37 +351,42 @@ namespace DynamicsTrade.Controllers
             if (tBL_SHIPMENT.Item_ID == 1)
             {
                 tBL_CUSTOMER.StockS += tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity += Math.Round(( tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value),4);
-                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                if (tBL_SHIPMENT.Completed)
                 {
-                    Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى المخازن ",
-                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
-                    QBefore = _WS.ToString(),
-                    QAfter = tBL_WS.Quantity.ToString(),
-                    WS_ID = tBL_WS.ID,
-                    TransType = "إضافة",
-                    CreateDate = DateTime.Now,
-                    Date = tBL_SHIPMENT.Date,
-                    User_ID = User.Identity.GetUserId(),
-                });
-
+                    tBL_WS.Quantity += Math.Round((tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value), 4);
+                    db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                    {
+                        Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى المخازن ",
+                        Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                        QBefore = _WS.ToString(),
+                        QAfter = tBL_WS.Quantity.ToString(),
+                        WS_ID = tBL_WS.ID,
+                        TransType = "إضافة",
+                        CreateDate = DateTime.Now,
+                        Date = tBL_SHIPMENT.Date,
+                        User_ID = User.Identity.GetUserId(),
+                    });
+                }
             }
             else if (tBL_SHIPMENT.Item_ID == 2)
             {
                 tBL_CUSTOMER.StockL += tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity += Math.Round(((tBL_SHIPMENT.Quantity * 2) / tBL_WS.EquationRate.Value),4);
-                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                if (tBL_SHIPMENT.Completed)
                 {
-                    Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى المخازن ",
-                    Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
-                    QBefore = _WS.ToString(),
-                    QAfter = tBL_WS.Quantity.ToString(),
-                    WS_ID = tBL_WS.ID,
-                    TransType = "إضافة",
-                    CreateDate = DateTime.Now,
-                    Date = tBL_SHIPMENT.Date,
-                    User_ID = User.Identity.GetUserId(),
-                });
+                    tBL_WS.Quantity += Math.Round(((tBL_SHIPMENT.Quantity * 2) / tBL_WS.EquationRate.Value), 4);
+                    db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                    {
+                        Note = " عمليه حذف اذن شحن رقم " + tBL_SHIPMENT.ID + " تضاف الى المخازن ",
+                        Quantity = tBL_SHIPMENT.Quantity / tBL_WS.EquationRate.Value,
+                        QBefore = _WS.ToString(),
+                        QAfter = tBL_WS.Quantity.ToString(),
+                        WS_ID = tBL_WS.ID,
+                        TransType = "إضافة",
+                        CreateDate = DateTime.Now,
+                        Date = tBL_SHIPMENT.Date,
+                        User_ID = User.Identity.GetUserId(),
+                    });
+                }
             }
             if (tBL_SHIPMENT.Completed)
             {
