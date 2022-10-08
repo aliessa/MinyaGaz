@@ -44,6 +44,7 @@ namespace DynamicsTrade.Controllers
                 new SelectListItem { Text = "  أجمالى رسوم المحافظة  ", Value = "15"},
                 new SelectListItem { Text = "  اجمالى الضرائب  ", Value = "16"},
                 new SelectListItem { Text = "  كشف حساب  ", Value = "17"},
+                //new SelectListItem { Text = "  الشاشة الرئيسية  ", Value = "19"},
                 //new SelectListItem { Text = "  رسوم محافظة اجمالى  ", Value = "18"},
             }, "Value", "Text");
 
@@ -130,6 +131,11 @@ namespace DynamicsTrade.Controllers
             {
                 TempData["customersList"] = CreateReport.Customer;
                 return RedirectToAction("CustomersTaxNew", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy"), ttype = 2 });
+            }
+            if (CreateReport.ReportID == 19)
+            {
+                TempData["customersList"] = CreateReport.Customer;
+                return RedirectToAction("report","Home", new { date = CreateReport.from.ToString("dd/MM/yyyy") });
             }
             return null;
         }

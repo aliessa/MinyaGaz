@@ -704,6 +704,7 @@
     <Content Include="Views\Report\Reporter.cshtml" />
     <Content Include="Views\Payment\AllIndex.cshtml" />
     <Content Include="Views\IncomingGaz\AllIncoming.cshtml" />
+    <Content Include="Views\Home\report.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
