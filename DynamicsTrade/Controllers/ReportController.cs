@@ -34,7 +34,7 @@ namespace DynamicsTrade.Controllers
                 new SelectListItem { Text = "إجمالى إيداعات المتعهدين", Value = "2"},
                 new SelectListItem { Text = "تفصيلى إيداعات المتعهدين", Value = "5"},
                 new SelectListItem { Text = "  أجمالى مشحون المتعهدين   ", Value = "3"},
-                new SelectListItem { Text = "  تفصيلى مشحون المتعهدين   ", Value = "4"},
+                //new SelectListItem { Text = "  تفصيلى مشحون المتعهدين   ", Value = "4"},
                 new SelectListItem { Text = "  إجمالى وارد الغاز   ", Value = "9"},
                 new SelectListItem { Text = "  تفصيلى وارد الغاز   ", Value = "10"},
                 new SelectListItem { Text = "  كشف حساب تفصيليى  ", Value = "11"},
@@ -44,7 +44,7 @@ namespace DynamicsTrade.Controllers
                 new SelectListItem { Text = "  أجمالى رسوم المحافظة  ", Value = "15"},
                 new SelectListItem { Text = "  اجمالى الضرائب  ", Value = "16"},
                 new SelectListItem { Text = "  كشف حساب  ", Value = "17"},
-                //new SelectListItem { Text = "  الشاشة الرئيسية  ", Value = "19"},
+                new SelectListItem { Text = "  الشاشة الرئيسية  ", Value = "19"},
                 //new SelectListItem { Text = "  رسوم محافظة اجمالى  ", Value = "18"},
             }, "Value", "Text");
 
@@ -79,7 +79,7 @@ namespace DynamicsTrade.Controllers
             if (CreateReport.ReportID == 4)
             {
                 TempData["customersList"] = CreateReport.Customer;
-                return RedirectToAction("CustomersShipmentTotal", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy") });
+                return RedirectToAction("CustomersShipmentDetails", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy") });
             }
 
             if (CreateReport.ReportID == 9)

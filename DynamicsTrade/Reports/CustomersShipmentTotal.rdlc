@@ -4,6 +4,7 @@
     <ReportItems>
       <Line Name="Line1">
         <Top>0.06944in</Top>
+        <Left>1.75in</Left>
         <Height>0in</Height>
         <Width>7.15625in</Width>
         <Style>
@@ -424,7 +425,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=(((Fields!Num.Value+(Fields!Numl.Value*2))/(Fields!Dec.Value+(Fields!Decl.Value*2)))*100)</Value>
+                              <Value>=(((Fields!Num.Value+(Fields!Numl.Value*2))/(Fields!Dec.Value+(Fields!Decl.Value*2))))</Value>
                               <Style>
                                 <Format>0.00 %</Format>
                               </Style>
@@ -857,7 +858,6 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
