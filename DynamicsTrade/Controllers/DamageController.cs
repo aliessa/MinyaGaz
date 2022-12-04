@@ -23,7 +23,7 @@ namespace DynamicsTrade.Controllers
         // GET: Damage
         public async Task<ActionResult> Index()
         {
-            var tBL_DAMAGE = db.TBL_DAMAGE.Include(t => t.TBL_DAMAGETYPE).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER).Include(x=>x.TBL_SHIPMENT);
+            var tBL_DAMAGE = db.TBL_DAMAGE.Include(t => t.TBL_DAMAGETYPE).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER).Include(x=>x.TBL_SHIPMENT).Where(x=>x.Deleted==false);
             return View(await tBL_DAMAGE.ToListAsync());
         }
 
@@ -333,7 +333,8 @@ namespace DynamicsTrade.Controllers
                 }
                 
             }
-            db.TBL_DAMAGE.Remove(tBL_DAMAGE);
+            tBL_DAMAGE.Deleted = true;
+            db.TBL_DAMAGE.AddOrUpdate(tBL_DAMAGE);
             await db.SaveChangesAsync();
             return RedirectToAction("Index");
         }

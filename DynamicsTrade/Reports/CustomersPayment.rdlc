@@ -4,8 +4,9 @@
     <ReportItems>
       <Line Name="Line1">
         <Top>0.06944in</Top>
+        <Left>0.41926in</Left>
         <Height>0in</Height>
-        <Width>6.84375in</Width>
+        <Width>6.59375in</Width>
         <Style>
           <Border>
             <Style>Solid</Style>
@@ -16,22 +17,22 @@
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
-              <Width>0.96093in</Width>
+              <Width>0.67968in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.92449in</Width>
+              <Width>0.84773in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.70053in</Width>
+              <Width>2.10417in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.86718in</Width>
+              <Width>0.77343in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.90625in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.81511in</Width>
+              <Width>0.76303in</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -502,7 +503,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!Date.Value</Value>
+                              <Value>=Fields!Data.Value</Value>
                               <Style />
                             </TextRun>
                           </TextRuns>
@@ -523,7 +524,6 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
@@ -838,7 +838,7 @@
         <Top>0.13888in</Top>
         <Left>0.41926in</Left>
         <Height>1.25in</Height>
-        <Width>7.17449in</Width>
+        <Width>7.07428in</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>

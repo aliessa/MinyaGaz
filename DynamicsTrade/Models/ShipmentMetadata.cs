@@ -11,6 +11,8 @@ namespace DynamicsTrade.Models
     {
 
         public string customerName { get; set; }
+        public string dest { get; set; }
+        public string location { get; set; }
         public string itemName { get; set; }
         public Nullable<decimal> price { get; set; }
         public Nullable<decimal> amount { get; set; }

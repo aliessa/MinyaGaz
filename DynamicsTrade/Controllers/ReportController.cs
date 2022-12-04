@@ -45,6 +45,7 @@ namespace DynamicsTrade.Controllers
                 new SelectListItem { Text = "  اجمالى الضرائب  ", Value = "16"},
                 new SelectListItem { Text = "  كشف حساب  ", Value = "17"},
                 new SelectListItem { Text = "  الشاشة الرئيسية  ", Value = "19"},
+                new SelectListItem { Text = "  ,وارد الغاز بتاريخ الفاتورة  ", Value = "20"},
                 //new SelectListItem { Text = "  رسوم محافظة اجمالى  ", Value = "18"},
             }, "Value", "Text");
 
@@ -64,7 +65,7 @@ namespace DynamicsTrade.Controllers
             if (CreateReport.ReportID == 2)
             {
                 TempData["customersList"] = CreateReport.Customer;
-                return RedirectToAction("CustomersPaymentTotal", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy") });
+                return RedirectToAction("CustomersPaymentTotal", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy"), type = "pdf" });
             }
             if (CreateReport.ReportID == 5)
             {
@@ -136,6 +137,11 @@ namespace DynamicsTrade.Controllers
             {
                 TempData["customersList"] = CreateReport.Customer;
                 return RedirectToAction("report","Home", new { date = CreateReport.from.ToString("dd/MM/yyyy") });
+            }
+            if (CreateReport.ReportID == 20)
+            {
+                TempData["customersList"] = CreateReport.Customer;
+                return RedirectToAction("GazIncomeTotalInvdate", new { from = CreateReport.from.ToString("dd/MM/yyyy"), to = CreateReport.to.ToString("dd/MM/yyyy") });
             }
             return null;
         }
@@ -252,12 +258,12 @@ namespace DynamicsTrade.Controllers
         }
         
 
-        public ActionResult CustomersPaymentTotal(string from, string to)
+        public ActionResult CustomersPaymentTotal(string from, string to,string type)
         {
             List<int> customersList = TempData["customersList"] as List<int>;
             DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
             DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
-            string type = "pdf";
+            //string type = "pdf";
             LocalReport lr = new LocalReport();
             string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersPaymentTotal.rdlc");
             if (System.IO.File.Exists(path))
@@ -1979,5 +1985,87 @@ namespace DynamicsTrade.Controllers
                 out warnings);
             return File(renderedBytes, mimeType);
         }
+
+        public ActionResult GazIncomeTotalInvDate(string from, string to)
+        {
+            //List<int> customersList = TempData["customersList"] as List<int>;
+            DateTime fromdate = DateTime.ParseExact(from, "dd/MM/yyyy", null);
+            DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
+            string type = "pdf";
+            LocalReport lr = new LocalReport();
+            string path = Path.Combine(Server.MapPath("~/Reports"), "GazIncomeTotal.rdlc");
+            if (System.IO.File.Exists(path))
+            {
+                lr.ReportPath = path;
+                lr.EnableHyperlinks = true;
+            }
+            else
+            {
+                return View("Index");
+            }
+            List<ReportModel> cm = new List<ReportModel>();
+            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date).ToList();
+
+            foreach (TBL_INCOMINGGAS tBL_INCOMINGGAS in tBL_INCOMINGGAs)
+            {
+
+                cm.Add(new ReportModel()
+                {
+                    ID = tBL_INCOMINGGAS.ID.ToString(),
+                    Date = tBL_INCOMINGGAS.Date,
+                    Num = tBL_INCOMINGGAS.Quantity,
+                    Numl = tBL_INCOMINGGAS.Total.GetValueOrDefault(),
+                    Numberl = fromdate.ToString("d"),
+                    Numberll = todate.ToString("d")
+
+                });
+
+            }
+
+
+
+
+
+            ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
+
+            lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
+            //lr.DataSources
+            lr.DataSources.Add(rd);
+            //lr.SetParameters(new ReportParameter[] {num,name,date,rate,delivery,DeliveryPlace });
+            lr.Refresh();
+            string reportType = type;
+            string mimeType;
+            string encoding;
+            string fileNameExtension;
+
+
+
+            string deviceInfo =
+
+            "<DeviceInfo>" +
+            "  <OutputFormat>" + type + "</OutputFormat>" +
+            //"  <PageWidth>8.5in</PageWidth>" +
+            //"  <PageHeight>11in</PageHeight>" +
+            // "  <MarginTop>0.5in</MarginTop>" +
+            // "  <MarginLeft>0.5in</MarginLeft>" +
+            // "  <MarginRight>0.5in</MarginRight>" +
+            // "  <MarginBottom>0.5in</MarginBottom>" +
+            "</DeviceInfo>";
+
+            Warning[] warnings;
+            string[] streams;
+            byte[] renderedBytes;
+
+            renderedBytes = lr.Render(
+                reportType,
+                deviceInfo,
+                out mimeType,
+                out encoding,
+                out fileNameExtension,
+                out streams,
+                out warnings);
+            return File(renderedBytes, mimeType);
+        }
+
     }
 }

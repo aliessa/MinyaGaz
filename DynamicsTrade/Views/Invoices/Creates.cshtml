@@ -6,12 +6,13 @@
 }
 
 <h2>Creates</h2>
+<h2 style="color:red;">@ViewBag.Error</h2>
 
 @using (Html.BeginForm("Creates", "Invoices", FormMethod.Post))
 {
     @Html.AntiForgeryToken()
 
-
+    <input type="submit" value="Create" class="btn btn-default" />
     <div class="panel-container show">
         <div class="panel-content  table-responsive">
             @*<div class="panel-tag">
@@ -52,36 +53,36 @@
                         @Html.HiddenFor(model => Model[i].Item_ID);
                         @Html.HiddenFor(model => Model[i].ActQuantity);
 
-                    <tr>
+                        <tr>
 
-                        <td>
-                            @Html.DisplayFor(modelItem => Model[i].ID)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => Model[i].TBL_CUSTOMER.Customer)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => Model[i].Date)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => Model[i].ActQuantity)
-                        </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].ID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].TBL_CUSTOMER.Customer)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].Date)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].ActQuantity)
+                            </td>
 
-                        <td>
-                            @Html.DisplayFor(modelItem => Model[i].TotalAmount)
-                        </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].TotalAmount)
+                            </td>
 
-                        <td>
-                            @Html.DisplayFor(modelItem => Model[i].TBL_ITEMS.Item)
-                        </td>
-                        <td>
-                            @Html.CheckBoxFor(modelItem => Model[i].Invoiced)
-                        </td>
-                        <td>
-                            @Html.ActionLink(Resource.Delete, "Delete","Shipment", new { id = Model[i].ID },null)
-                        </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => Model[i].TBL_ITEMS.Item)
+                            </td>
+                            <td>
+                                @Html.CheckBoxFor(modelItem => Model[i].Invoiced)
+                            </td>
+                            <td>
+                                @Html.ActionLink(Resource.Delete, "Delete", "Shipment", new { id = Model[i].ID }, null)
+                            </td>
 
-                    </tr>
+                        </tr>
                     }
                 </tbody>
             </table>

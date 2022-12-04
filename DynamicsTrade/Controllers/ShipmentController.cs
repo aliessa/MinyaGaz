@@ -564,7 +564,9 @@ namespace DynamicsTrade.Controllers
                     customerName = tBL_INVOICES.TBL_CUSTOMER.Customer,
                     itemName = tBL_INVOICES.TBL_ITEMS.Item,
                     Customer_ID = tBL_INVOICES.Customer_ID,
-                    Invoice_ID = tBL_INVOICES.ID
+                    Invoice_ID = tBL_INVOICES.ID,
+                    location = tBL_INVOICES.TBL_CUSTOMER.governate,
+                    dest = tBL_INVOICES.TBL_CUSTOMER.regionCity
 
 
                 });
@@ -585,6 +587,8 @@ namespace DynamicsTrade.Controllers
                         CreateDate = tBL_INVOICES.CreateDate.Value,
                         customerName = tBL_INVOICES.TBL_CUSTOMER.Customer,
                         itemName = tBL_EXTRAFEES.ExtraFees,
+                        location = tBL_INVOICES.TBL_CUSTOMER.governate,
+                        dest = tBL_INVOICES.TBL_CUSTOMER.regionCity
 
 
                     });

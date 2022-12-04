@@ -67,8 +67,22 @@ namespace DynamicsTrade.Controllers
             var kk = model;
             if (ModelState.IsValid)
             {
-                //"ID,Quantity,Total,Customer_ID,Item_ID,Shipment_ID"
-                TBL_INVOICES tBL_INVOICES = new TBL_INVOICES();
+                foreach (TBL_SHIPMENT tBL_SHIPMENT in model)
+                {
+                    if (tBL_SHIPMENT.Invoiced)
+                    {
+                        if (db.TBL_SHIPMENT.Find(tBL_SHIPMENT.ID).Invoiced == true)
+                        {
+                            ModelState.Clear();
+                            var tBL_SHIPMENTnew = db.TBL_SHIPMENT.Where(t => t.Completed == true && t.Invoiced == false && t.Deleted == false && t.TBL_CUSTOMER.Type_ID == 4)
+                                .Include(t => t.TBL_CUSTOMER).Include(t => t.TBL_ITEMS).ToList();
+                            ViewBag.Error = "لم يتم الاصدار حاول مرة اخرى";
+                            return View(tBL_SHIPMENTnew);
+                        }
+                    }
+                }
+                        //"ID,Quantity,Total,Customer_ID,Item_ID,Shipment_ID"
+                        TBL_INVOICES tBL_INVOICES = new TBL_INVOICES();
                 tBL_INVOICES.Quantity=model.Where(x=>x.Invoiced==true).Sum(x=>x.ActQuantity).Value;
                 tBL_INVOICES.Total = model.Where(x => x.Invoiced == true).Sum(x=>x.TotalAmount).GetValueOrDefault();
                 tBL_INVOICES.Customer_ID = 10001;

@@ -352,6 +352,10 @@ namespace DynamicsTrade {
             
             private global::System.Data.DataColumn columnInvoice_ID;
             
+            private global::System.Data.DataColumn columndest;
+            
+            private global::System.Data.DataColumn columnlocation;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public TBL_SHIPMENTDataTable() {
@@ -539,6 +543,22 @@ namespace DynamicsTrade {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn destColumn {
+                get {
+                    return this.columndest;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn locationColumn {
+                get {
+                    return this.columnlocation;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -592,7 +612,9 @@ namespace DynamicsTrade {
                         string itemName, 
                         string price, 
                         string amount, 
-                        long Invoice_ID) {
+                        long Invoice_ID, 
+                        string dest, 
+                        string location) {
                 TBL_SHIPMENTRow rowTBL_SHIPMENTRow = ((TBL_SHIPMENTRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -613,7 +635,9 @@ namespace DynamicsTrade {
                         itemName,
                         price,
                         amount,
-                        Invoice_ID};
+                        Invoice_ID,
+                        dest,
+                        location};
                 rowTBL_SHIPMENTRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowTBL_SHIPMENTRow);
                 return rowTBL_SHIPMENTRow;
@@ -662,6 +686,8 @@ namespace DynamicsTrade {
                 this.columnprice = base.Columns["price"];
                 this.columnamount = base.Columns["amount"];
                 this.columnInvoice_ID = base.Columns["Invoice_ID"];
+                this.columndest = base.Columns["dest"];
+                this.columnlocation = base.Columns["location"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -705,6 +731,10 @@ namespace DynamicsTrade {
                 base.Columns.Add(this.columnamount);
                 this.columnInvoice_ID = new global::System.Data.DataColumn("Invoice_ID", typeof(long), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnInvoice_ID);
+                this.columndest = new global::System.Data.DataColumn("dest", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columndest);
+                this.columnlocation = new global::System.Data.DataColumn("location", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnlocation);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID}, true));
                 this.columnID.AutoIncrement = true;
@@ -1575,6 +1605,38 @@ namespace DynamicsTrade {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string dest {
+                get {
+                    try {
+                        return ((string)(this[this.tableTBL_SHIPMENT.destColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'dest\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.destColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string location {
+                get {
+                    try {
+                        return ((string)(this[this.tableTBL_SHIPMENT.locationColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'location\' in table \'TBL_SHIPMENT\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTBL_SHIPMENT.locationColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsActQuantityNull() {
                 return this.IsNull(this.tableTBL_SHIPMENT.ActQuantityColumn);
             }
@@ -1679,6 +1741,30 @@ namespace DynamicsTrade {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetInvoice_IDNull() {
                 this[this.tableTBL_SHIPMENT.Invoice_IDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsdestNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.destColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetdestNull() {
+                this[this.tableTBL_SHIPMENT.destColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IslocationNull() {
+                return this.IsNull(this.tableTBL_SHIPMENT.locationColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetlocationNull() {
+                this[this.tableTBL_SHIPMENT.locationColumn] = global::System.Convert.DBNull;
             }
         }
         

@@ -13,7 +13,7 @@ using System.Data.Entity.Migrations;
 
 namespace DynamicsTrade.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "User")]
     public class IncomingGazController : Controller
     {
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
