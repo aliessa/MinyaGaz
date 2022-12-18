@@ -339,7 +339,7 @@ namespace DynamicsTrade.Controllers
             long idtest = tBL_TempDocuments.FirstOrDefault().ID;
             if (Taxdb.TBL_TempDocument.Where(x=>x.ID==idtest).Count()>0)
             {
-                string url = "http://192.168.1.101/TDoc/allline/"+tBL_INVOICES.TBL_CUSTOMER.TaxID;
+                string url = "http://192.168.1.101:433/TDoc/allline/"+tBL_INVOICES.TBL_CUSTOMER.TaxID;
                 HttpWebRequest webReq = (HttpWebRequest)WebRequest.Create(string.Format(url));
                 webReq.Method = "GET";
                 HttpWebResponse webResponse = (HttpWebResponse)webReq.GetResponse();
