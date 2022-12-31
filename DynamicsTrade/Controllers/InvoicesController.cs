@@ -347,6 +347,8 @@ namespace DynamicsTrade.Controllers
                 //I don't use the response for anything right now. But I might log the response answer later on.   
                 Stream answer = webResponse.GetResponseStream();
                 StreamReader _recivedAnswer = new StreamReader(answer);
+                db.TBL_INVOICES.Find(invid).Send = true;
+                await db.SaveChangesAsync();
                 return RedirectToAction("Index","Invoices");
             }
             else
