@@ -508,6 +508,7 @@
     <Content Include="Reports\GazIncomeTotal.rdlc" />
     <Content Include="Reports\CustomerAccountTotal.rdlc" />
     <EmbeddedResource Include="Reports\CustomerCash.rdlc" />
+    <Content Include="Reports\PlanVsShipmentDate.rdlc" />
     <EmbeddedResource Include="Reports\CustomersTax.rdlc" />
     <EmbeddedResource Include="Reports\CustomersPayment.rdlc" />
     <EmbeddedResource Include="Reports\Customers.rdlc" />

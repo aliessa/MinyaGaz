@@ -34,6 +34,8 @@ namespace DynamicsTrade.Controllers
                 if (tBL_TRADEORDER.OrderType_ID == 1)
                 {
                    tBL_TRADEORDER.FactoryUsedShare= db.TBL_INCOMINGGAS.Where(x=>x.Date.Month==tBL_TRADEORDER.Date.Month&&x.Date.Year==tBL_TRADEORDER.Date.Year).Sum(x=>x.Quantity);
+                    tBL_TRADEORDER.CustomerUsedShareS = db.TBL_CUSTOMERSHARE.Where(x => x.TradeOrder_ID == tBL_TRADEORDER.ID).Sum(x => x.QuantityS);
+                    tBL_TRADEORDER.CustomerUsedShareL = db.TBL_CUSTOMERSHARE.Where(x => x.TradeOrder_ID == tBL_TRADEORDER.ID).Sum(x => x.QuantityL);
                     db.TBL_TRADEORDER.AddOrUpdate(tBL_TRADEORDER);
 
                 }
@@ -153,10 +155,12 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Data,OrderType_ID,Date,CustomerShareS,CustomerShareL,FactoryShare,Archive,User_ID,CreateDate")] TBL_TRADEORDER tBL_TRADEORDER)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Data,OrderType_ID,Date,CustomerShareS,CustomerShareL,FactoryShare,Archive")] TBL_TRADEORDER tBL_TRADEORDER)
         {
             if (ModelState.IsValid)
             {
+                tBL_TRADEORDER.User_ID = User.Identity.GetUserId();
+                tBL_TRADEORDER.CreateDate = DateTime.Now;
                 db.Entry(tBL_TRADEORDER).State = EntityState.Modified;
                 await db.SaveChangesAsync();
                 return RedirectToAction("Index");
