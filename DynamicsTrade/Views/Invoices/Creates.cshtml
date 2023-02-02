@@ -48,6 +48,7 @@
                 <tbody>
                     @for (int i = 0; i < Model.Count; i++)
                     {
+                        Model[i].Invoiced = true;
                         @Html.HiddenFor(model => Model[i].ID);
                         @Html.HiddenFor(model => Model[i].TotalAmount);
                         @Html.HiddenFor(model => Model[i].Item_ID);

@@ -155,7 +155,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Data,OrderType_ID,Date,CustomerShareS,CustomerShareL,FactoryShare,Archive")] TBL_TRADEORDER tBL_TRADEORDER)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Data,OrderType_ID,Date,CustomerShareS,CustomerShareL,FactoryShare,Archive,FactoryUsedShare,CustomerUsedShareS,CustomerUsedShareL")] TBL_TRADEORDER tBL_TRADEORDER)
         {
             if (ModelState.IsValid)
             {

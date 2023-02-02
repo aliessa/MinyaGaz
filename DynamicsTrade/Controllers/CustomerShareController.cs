@@ -190,31 +190,35 @@ namespace DynamicsTrade.Controllers
             return View(tBL_CUSTOMERSHARE);
         }
 
-        // GET: CustomerShare/Delete/5
-        //public async Task<ActionResult> Delete(long? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-        //    }
-        //    TBL_CUSTOMERSHARE tBL_CUSTOMERSHARE = await db.TBL_CUSTOMERSHARE.FindAsync(id);
-        //    if (tBL_CUSTOMERSHARE == null)
-        //    {
-        //        return HttpNotFound();
-        //    }
-        //    return View(tBL_CUSTOMERSHARE);
-        //}
+        //GET: CustomerShare/Delete/5
+        public async Task<ActionResult> Delete(long? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            TBL_CUSTOMERSHARE tBL_CUSTOMERSHARE = await db.TBL_CUSTOMERSHARE.FindAsync(id);
+            if (tBL_CUSTOMERSHARE == null)
+            {
+                return HttpNotFound();
+            }
+            return View(tBL_CUSTOMERSHARE);
+        }
 
-        //// POST: CustomerShare/Delete/5
-        //[HttpPost, ActionName("Delete")]
-        //[ValidateAntiForgeryToken]
-        //public async Task<ActionResult> DeleteConfirmed(long id)
-        //{
-        //    TBL_CUSTOMERSHARE tBL_CUSTOMERSHARE = await db.TBL_CUSTOMERSHARE.FindAsync(id);
-        //    db.TBL_CUSTOMERSHARE.Remove(tBL_CUSTOMERSHARE);
-        //    await db.SaveChangesAsync();
-        //    return RedirectToAction("Index");
-        //}
+        // POST: CustomerShare/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> DeleteConfirmed(long id)
+        {
+            TBL_CUSTOMERSHARE tBL_CUSTOMERSHARE = await db.TBL_CUSTOMERSHARE.FindAsync(id);
+            db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockS -= tBL_CUSTOMERSHARE.QuantityS;
+            db.TBL_CUSTOMER.Where(x => x.ID == tBL_CUSTOMERSHARE.Customer_ID).FirstOrDefault().StockL -= tBL_CUSTOMERSHARE.QuantityL;
+            db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareS -= tBL_CUSTOMERSHARE.QuantityS;
+            db.TBL_TRADEORDER.Where(x => x.ID == tBL_CUSTOMERSHARE.TradeOrder_ID).FirstOrDefault().CustomerUsedShareL -= tBL_CUSTOMERSHARE.QuantityL;
+            db.TBL_CUSTOMERSHARE.Remove(tBL_CUSTOMERSHARE);
+            await db.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
 
         protected override void Dispose(bool disposing)
         {

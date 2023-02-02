@@ -22,7 +22,7 @@ namespace DynamicsTrade.Controllers
         public ActionResult Index()
         {
             return RedirectToAction("Reporter");
-            ViewBag.Skills = new MultiSelectList(db.TBL_CUSTOMER,"ID","Customer");
+            ViewBag.Customer = new MultiSelectList(db.TBL_CUSTOMER,"ID","Customer");
             return View();
         }
         public ActionResult Reporter()
@@ -644,7 +644,7 @@ namespace DynamicsTrade.Controllers
                     cm.Add(new ReportModel()
                     {
                         ID = tBL_INCOMINGGAS.ID.ToString(),
-                        Date = tBL_INCOMINGGAS.Date,
+                        Date = tBL_INCOMINGGAS.CreateDate.Date,
                         Num = tBL_INCOMINGGAS.Quantity,
                         Numl = tBL_INCOMINGGAS.Total.GetValueOrDefault(),
                         Numberl = fromdate.ToString("d"),
@@ -726,7 +726,7 @@ namespace DynamicsTrade.Controllers
                 cm.Add(new ReportModel()
                 {
                     ID = tBL_INCOMINGGAS.ID.ToString(),
-                    Date = tBL_INCOMINGGAS.CreateDate,
+                    Date = tBL_INCOMINGGAS.CreateDate.Date,
                     Data=tBL_INCOMINGGAS.ShipmentNumber.ToString(),
                     Datal = tBL_INCOMINGGAS.InvoiceNumber.ToString(),
                     Num = tBL_INCOMINGGAS.Quantity,
@@ -1218,7 +1218,7 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_PAYMENT> tBL_PAYMENTs = db.TBL_PAYMENT.Where(x=> EntityFunctions.TruncateTime(x.Date)>=fromdate.Date&& EntityFunctions.TruncateTime(x.Date)<=todate.Date).ToList();
+            List<TBL_PAYMENT> tBL_PAYMENTs = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.Date)>=fromdate.Date&& DbFunctions.TruncateTime(x.Date)<=todate.Date).ToList();
             foreach (TBL_PAYMENT tBL_PAYMENT in tBL_PAYMENTs)
             {
                 cm.Add(new ReportModel()
@@ -1994,7 +1994,7 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date).ToList();
+            List<TBL_INCOMINGGAS> tBL_INCOMINGGAs = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.Date) >= fromdate.Date && DbFunctions.TruncateTime(x.Date) <= todate.Date).ToList();
             foreach (TBL_INCOMINGGAS tBL_INCOMINGGAS in tBL_INCOMINGGAs)
             {
                 cm.Add(new ReportModel()
@@ -2046,7 +2046,7 @@ namespace DynamicsTrade.Controllers
             DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
             string type = "pdf";
             LocalReport lr = new LocalReport();
-            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersShipmentTotal.rdlc");
+            string path = Path.Combine(Server.MapPath("~/Reports"), "PlanVsShipmentDate.rdlc");
             if (System.IO.File.Exists(path))
             {
                 lr.ReportPath = path;
@@ -2054,6 +2054,7 @@ namespace DynamicsTrade.Controllers
             }
             else
             {
+                return HttpNotFound();
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
