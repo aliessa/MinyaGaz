@@ -38,6 +38,11 @@ namespace DynamicsTrade.Controllers
                     tBL_TRADEORDER.CustomerUsedShareL = db.TBL_CUSTOMERSHARE.Where(x => x.TradeOrder_ID == tBL_TRADEORDER.ID).Sum(x => x.QuantityL);
                     db.TBL_TRADEORDER.AddOrUpdate(tBL_TRADEORDER);
 
+                }else if (tBL_TRADEORDER.OrderType_ID == 2)
+                {
+                    tBL_TRADEORDER.CustomerUsedShareS = db.TBL_CUSTOMERSHARE.Where(x => x.TradeOrder_ID == tBL_TRADEORDER.ID).Sum(x => x.QuantityS);
+                    tBL_TRADEORDER.CustomerUsedShareL = db.TBL_CUSTOMERSHARE.Where(x => x.TradeOrder_ID == tBL_TRADEORDER.ID).Sum(x => x.QuantityL);
+                    db.TBL_TRADEORDER.AddOrUpdate(tBL_TRADEORDER);
                 }
             }
             await db.SaveChangesAsync();

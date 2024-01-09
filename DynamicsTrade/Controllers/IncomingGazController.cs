@@ -29,7 +29,7 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> AllIncoming()
         {
             DateTime date = DateTime.Now.Date;
-            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
+            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Include(t => t.AspNetUser).Include(t => t.TBL_WS).OrderByDescending(x=>x.ID);//.GroupBy(x=>x.Date);
             return View(await tBL_INCOMINGGAS.ToListAsync());
         }
 
