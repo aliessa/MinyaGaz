@@ -64,7 +64,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Create([Bind(Include = "ID,Name,Date,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,Driver")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
+        public async Task<ActionResult> Create([Bind(Include = "ID,Name,Date,Quantity,InvoiceNumber,ShipmentNumber,CarNumber,Driver,CreateDate")] TBL_INCOMINGGAS tBL_INCOMINGGAS)
         {
             if (ModelState.IsValid)
             {
@@ -86,7 +86,7 @@ namespace DynamicsTrade.Controllers
                     QAfter = tBL_WS.Quantity.ToString(),
                     WS_ID = tBL_WS.ID,
                     TransType = "إضافة",
-                    CreateDate = DateTime.Now,
+                    //CreateDate = DateTime.Now,
                     Date = tBL_INCOMINGGAS.Date,
                     User_ID = User.Identity.GetUserId(),
                 });

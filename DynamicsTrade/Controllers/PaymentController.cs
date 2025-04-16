@@ -30,7 +30,13 @@ namespace DynamicsTrade.Controllers
         public async Task<ActionResult> AllIndex()
         {
             DateTime date = DateTime.Now.Date;
-            var tBL_PAYMENT = db.TBL_PAYMENT.Where(x =>  x.Deleted == false).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER).OrderByDescending(x => x.ID);
+            var tBL_PAYMENT = db.TBL_PAYMENT
+                .Where(x => x.Deleted == false)
+                .Include(t => t.AspNetUser)
+                .Include(t => t.TBL_ACCOUNTS)
+                .Include(t => t.TBL_CUSTOMER)
+                .OrderByDescending(x => x.ID)
+                .AsNoTracking(); // Added AsNoTracking for performance improvement
             return View(await tBL_PAYMENT.ToListAsync());
         }
         public async Task<ActionResult> AccTrans(int id)

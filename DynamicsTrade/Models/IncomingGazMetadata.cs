@@ -53,7 +53,8 @@ namespace DynamicsTrade.Models
         [Required]
         [Display(Name = "Driver", ResourceType = typeof(Resources.Resource))]
         public string Driver { get; set; }
-
+        [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         [Display(Name = "CreateDate", ResourceType = typeof(Resources.Resource))]
         public System.DateTime CreateDate { get; set; }
 

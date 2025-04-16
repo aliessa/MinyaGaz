@@ -57,6 +57,12 @@ namespace DynamicsTrade.Controllers
             {
                 return HttpNotFound();
             }
+            if (db.TBL_SHIPMENT.Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID &&x.TBL_CUSTOMER.Type_ID==2 && x.Completed && !x.Deleted && !x.Invoiced).Count() > 0)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "يوجد إذن شحن فى اصدار الفواتير  لم يكتمل !؟؟";
+                return RedirectToAction("Index");
+            }
             if (tBL_SHIPMENT.Completed)
             {
                 TempData["Error"] = Resources.Resource.AreSorry;
