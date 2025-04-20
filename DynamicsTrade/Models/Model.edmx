@@ -120,6 +120,8 @@
           <Property Name="StockS" Type="int" Nullable="false" />
           <Property Name="StockL" Type="int" Nullable="false" />
           <Property Name="Type_ID" Type="bigint" Nullable="false" />
+          <Property Name="CarID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Driver" Type="nvarchar" MaxLength="50" />
           <Property Name="country" Type="nvarchar(max)" />
           <Property Name="governate" Type="nvarchar(max)" />
           <Property Name="regionCity" Type="nvarchar(max)" />
@@ -2503,6 +2505,8 @@
           <NavigationProperty Name="TBL_SHIPMENT" Relationship="DynamicsTradeModel.FK_TBL_SHIPMENT_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_SHIPMENT" />
           <NavigationProperty Name="TBL_CUSTOMERTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_CUSTOMERTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_CUSTOMERTRANSACTION" />
           <NavigationProperty Name="TBL_ACCOUNTSTRANSACTION" Relationship="DynamicsTradeModel.FK_TBL_ACCOUNTSTRANSACTION_TBL_CUSTOMER" FromRole="TBL_CUSTOMER" ToRole="TBL_ACCOUNTSTRANSACTION" />
+          <Property Name="CarID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Driver" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_TBL_CUSTOMER_AspNetUsers">
           <End Type="DynamicsTradeModel.AspNetUser" Role="AspNetUser" Multiplicity="0..1" />
@@ -3267,6 +3271,8 @@
           <EntitySetMapping Name="TBL_CUSTOMER">
             <EntityTypeMapping TypeName="DynamicsTradeModel.TBL_CUSTOMER">
               <MappingFragment StoreEntitySet="TBL_CUSTOMER">
+                <ScalarProperty Name="Driver" ColumnName="Driver" />
+                <ScalarProperty Name="CarID" ColumnName="CarID" />
                 <ScalarProperty Name="User_ID" ColumnName="User_ID" />
                 <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
                 <ScalarProperty Name="Deleted" ColumnName="Deleted" />

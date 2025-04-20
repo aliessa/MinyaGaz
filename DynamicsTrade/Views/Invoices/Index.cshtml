@@ -68,8 +68,8 @@
             </td>
             <td>
                 @Html.ActionLink(Resource.Print, "Invoice", "Shipment", new { id = item.ID, type = "pdf" }, null) |
-                @if (!item.Send)
-                {@Html.ActionLink(Resource.SendInvoice, "sendtax", new { id = item.ID })  }
+                @*@if (!item.Send)
+                {@Html.ActionLink(Resource.SendInvoice, "sendtax", new { id = item.ID })  }*@
                 @Html.ActionLink(Resource.Delete, "Delete", new { id = item.ID })
             </td>
         </tr>

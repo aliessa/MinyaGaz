@@ -54,8 +54,10 @@ namespace DynamicsTrade.Models
         [Display(Name = "street", ResourceType = typeof(Resources.Resource))]
         public string street { get; set; }
 
-
-
+        [Display(Name = "CarID", ResourceType = typeof(Resources.Resource))]
+        public string CarID { get; set; }
+        [Display(Name = "Driver", ResourceType = typeof(Resources.Resource))]
+        public string Driver { get; set; }
 
 
         [Display(Name = "User_ID", ResourceType = typeof(Resources.Resource))]

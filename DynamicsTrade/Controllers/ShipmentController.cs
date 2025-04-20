@@ -164,10 +164,14 @@ namespace DynamicsTrade.Controllers
                 TempData["Message"] = Resources.Resource.ClosingError;
                 return RedirectToAction("Index","Closing");
             }
+            TBL_SHIPMENT tBL_SHIPMENT = new TBL_SHIPMENT();
+            tBL_SHIPMENT.Date = DateTime.Now;
+            tBL_SHIPMENT.CarID = db.TBL_CUSTOMER.Find(id).CarID;
+            tBL_SHIPMENT.Driver = db.TBL_CUSTOMER.Find(id).Driver;
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Name");
             ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item");
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER.Where(x => x.ID == id), "ID", "Customer");
-            return View();
+            return View(tBL_SHIPMENT);
         }
 
         // POST: Shipment/Create
