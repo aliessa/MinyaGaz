@@ -51,7 +51,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Create([Bind(Include = "ID,Customer,Credit,Stock,Type_ID,CreateDate,User_ID,CreditMode,street,regionCity,governate,country,TaxID")] TBL_CUSTOMER tBL_CUSTOMER)
+        public async Task<ActionResult> Create([Bind(Include = "ID,Customer,Credit,Stock,Type_ID,CarID,Driver,CreateDate,User_ID,CreditMode,street,regionCity,governate,country,TaxID")] TBL_CUSTOMER tBL_CUSTOMER)
         {
             if (ModelState.IsValid)
             {
@@ -86,7 +86,7 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Customer,Balance,StockS,StockL,TaxID,Type_ID,CreditMode,street,regionCity,governate,country")] TBL_CUSTOMER tBL_CUSTOMER)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Customer,Balance,StockS,StockL,TaxID,CarID,Driver,Type_ID,CreditMode,street,regionCity,governate,country")] TBL_CUSTOMER tBL_CUSTOMER)
         {
             if (ModelState.IsValid)
             {

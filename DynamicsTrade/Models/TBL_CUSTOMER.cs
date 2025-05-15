@@ -43,6 +43,8 @@ namespace DynamicsTrade.Models
         public bool Deleted { get; set; }
         public Nullable<System.DateTime> CreateDate { get; set; }
         public string User_ID { get; set; }
+        public string CarID { get; set; }
+        public string Driver { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual TBL_CUSTOMERTYPE TBL_CUSTOMERTYPE { get; set; }

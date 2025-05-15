@@ -961,7 +961,7 @@ namespace DynamicsTrade.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Type_ID.
+        ///   Looks up a localized string similar to التصنيف.
         /// </summary>
         public static string Type_ID {
             get {
