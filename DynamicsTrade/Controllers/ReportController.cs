@@ -34,12 +34,12 @@ namespace DynamicsTrade.Controllers
                 new SelectListItem { Text = "إجمالى إيداعات المتعهدين", Value = "2"},
                 new SelectListItem { Text = "تفصيلى إيداعات المتعهدين", Value = "5"},
                 new SelectListItem { Text = "  أجمالى مشحون المتعهدين   ", Value = "3"},
-                //new SelectListItem { Text = "  تفصيلى مشحون المتعهدين   ", Value = "4"},
+                new SelectListItem { Text = "  تفصيلى مشحون المتعهدين   ", Value = "4"},
                 new SelectListItem { Text = "  إجمالى وارد الغاز   ", Value = "9"},
                 new SelectListItem { Text = "  تفصيلى وارد الغاز   ", Value = "10"},
                 new SelectListItem { Text = "  كشف حساب تفصيليى  ", Value = "11"},
                 new SelectListItem { Text = "  كشف حساب إجمالى  ", Value = "12"},
-                new SelectListItem { Text = "  رصيد المتعهدين حتى  ", Value = "13"},
+                new SelectListItem { Text = "  رصيد المتعهدين فى  ", Value = "13"},
                 new SelectListItem { Text = "   إجمالى المسؤولية المدنية   ", Value = "14"},
                 new SelectListItem { Text = "  أجمالى رسوم المحافظة  ", Value = "15"},
                 new SelectListItem { Text = "  اجمالى الضرائب  ", Value = "16"},
@@ -521,7 +521,7 @@ namespace DynamicsTrade.Controllers
             DateTime todate = DateTime.ParseExact(to, "dd/MM/yyyy", null);
             string type = "pdf";
             LocalReport lr = new LocalReport();
-            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersShipmentTotal.rdlc");
+            string path = Path.Combine(Server.MapPath("~/Reports"), "CustomersShipmentDetails.rdlc");
             if (System.IO.File.Exists(path))
             {
                 lr.ReportPath = path;
@@ -531,71 +531,41 @@ namespace DynamicsTrade.Controllers
             {
                 return View("Index");
             }
+            
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_CUSTOMER> tBL_CUSTOMERs = db.TBL_CUSTOMER.Include(x => x.TBL_PAYMENT.Select(o => o.TBL_ACCOUNTS)).Include(s => s.TBL_SHIPMENT).Include(c => c.TBL_DAMAGE).Include(d => d.TBL_CUSTOMERSHARE.Select(u => u.TBL_TRADEORDER)).ToList();
+            
+            var shipments = db.TBL_SHIPMENT
+                .Include(s => s.TBL_CUSTOMER)
+                .Where(c => c.Completed && c.Deleted == false && DbFunctions.TruncateTime(c.Date) >= fromdate.Date && DbFunctions.TruncateTime(c.Date) <= todate.Date)
+                .ToList();
 
-            foreach (TBL_CUSTOMER tBL_CUSTOMER in tBL_CUSTOMERs)
+            if (customersList != null && customersList.Count > 0)
             {
-                if (customersList == null || customersList.Contains(int.Parse(tBL_CUSTOMER.ID.ToString())))
-                {
-                    decimal wsrate = db.TBL_WS.FirstOrDefault().EquationRate.Value;
-
-                    if (tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Month == fromdate.Date.Month /*&& x.CreateDate.Date <= todate.Date*/).Count() > 0)
-                    {
-                        if (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value > 0)
-                        {
-
-
-                            cm.Add(new ReportModel()
-                            {
-                                ID = tBL_CUSTOMER.ID.ToString(),
-                                Date = DateTime.Now,
-                                Data = tBL_CUSTOMER.Customer,
-                                Datal = tBL_CUSTOMER.regionCity,
-                                Datall = "",
-                                Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
-                                Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
-                                Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
-                                Dec = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Month == fromdate.Date.Month /*&& x.CreateDate.Date <= todate.Date*/).LastOrDefault().QuantityS,
-                                Decl = tBL_CUSTOMER.TBL_CUSTOMERSHARE.Where(x => x.TBL_TRADEORDER.OrderType_ID == 1 && x.Date.Value.Month == fromdate.Date.Month /*&& x.CreateDate.Date <= todate.Date*/).LastOrDefault().QuantityL,
-                                Decll = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
-                                    (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate),
-                                Name = "",
-
-                                Numberl = fromdate.ToString("d"),
-                                Numberll = todate.ToString("d")
-
-                            });
-                        }
-                    }
-                    else
-                    {
-                        if (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value > 0)
-                        {
-                            cm.Add(new ReportModel()
-                            {
-                                ID = tBL_CUSTOMER.ID.ToString(),
-                                Date = DateTime.Now,
-                                Data = tBL_CUSTOMER.Customer,
-                                Datal = tBL_CUSTOMER.regionCity,
-                                Datall = "",
-                                Num = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
-                                Numl = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.ActQuantity).GetValueOrDefault(),
-                                Numll = tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.TotalAmount).Value,
-                                Dec = 0,
-                                Decl = 0,
-                                Number = ((tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 1 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) +
-                                            (tBL_CUSTOMER.TBL_SHIPMENT.Where(c => c.Item_ID == 2 && c.Completed && c.Deleted == false && c.Date.Date >= fromdate.Date && c.Date.Date <= todate.Date).Sum(x => x.Quantity) * 2)) / wsrate).ToString(),
-                                Name = "",
-                                Numberl = fromdate.ToString("d"),
-                                Numberll = todate.ToString("d")
-
-                            });
-                        }
-                    }
-                }
-
+                shipments = shipments.Where(s => customersList.Contains((int)s.Customer_ID)).ToList();
             }
+
+            foreach (var shipment in shipments.OrderBy(s => s.Date).ThenBy(s => s.ID))
+            {
+                cm.Add(new ReportModel()
+                {
+                    ID = shipment.Customer_ID.ToString(),
+                    Data = shipment.TBL_CUSTOMER?.Customer ?? "",
+                    Datal = shipment.TBL_CUSTOMER?.regionCity ?? "",
+                    Datall = shipment.ID.ToString(),
+                    Name = shipment.Invoice_ID?.ToString() ?? "",
+                    Num = shipment.Item_ID == 1 ? shipment.ActQuantity.GetValueOrDefault() : 0,
+                    Numl = shipment.Item_ID == 2 ? shipment.ActQuantity.GetValueOrDefault() : 0,
+                    Numll = shipment.TotalAmount.GetValueOrDefault(),
+                    Numberl = shipment.Date.ToString("yyyy/MM/dd"),
+                    Numberll = todate.ToString("yyyy/MM/dd"),
+                    Date = shipment.Date,
+                    Dec = 0,
+                    Decl = 0,
+                    Decll = 0,
+                    Number = fromdate.ToString("yyyy/MM/dd")
+                });
+            }
+
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
             //lr.DataSources
@@ -751,10 +721,6 @@ namespace DynamicsTrade.Controllers
 
             }
 
-
-
-
-
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
@@ -871,16 +837,8 @@ namespace DynamicsTrade.Controllers
                             });
                         }
                     }
-
-
-
                 }
-
-
             }
-
-
-
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
@@ -991,16 +949,9 @@ namespace DynamicsTrade.Controllers
                             Numberll = todate.ToString("d")
 
                         });
-
-
-
                     }
-
-
                 }
-
             }
-
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
@@ -1353,7 +1304,7 @@ namespace DynamicsTrade.Controllers
                 return View("Index");
             }
             List<ReportModel> cm = new List<ReportModel>();
-            List<TBL_PAYMENT> tBL_PAYMENTs = db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.Date) >= fromdate.Date && DbFunctions.TruncateTime(x.Date) <= todate.Date).ToList();
+            List<TBL_PAYMENT> tBL_PAYMENTs = db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.Date) >= fromdate.Date && DbFunctions.TruncateTime(x.Date) <= todate.Date && !x.Deleted).ToList();
             foreach (TBL_PAYMENT tBL_PAYMENT in tBL_PAYMENTs)
             {
                 cm.Add(new ReportModel()
@@ -1371,10 +1322,6 @@ namespace DynamicsTrade.Controllers
                 });
 
             }
-
-
-
-
 
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
@@ -1453,12 +1400,12 @@ namespace DynamicsTrade.Controllers
                                   && db.TBL_EXTRAFEES.Where(x => x.CustomerType_ID == tBL_CUSTOMER.Type_ID
                                   && x.ExtraFeesType_ID == tType).Count() > 0)
                     {
-                        var priceSQ = db.TBL_EXTRAFEES.Where(x => x.ExtraFeesType_ID == tType && x.Item_ID == 1).FirstOrDefault().Amount;
+                        var priceSQ = db.TBL_EXTRAFEES.Where(x => x.ExtraFeesType_ID == tType && x.Item_ID == 1 && x.CustomerType_ID == tBL_CUSTOMER.Type_ID).FirstOrDefault()?.Amount ?? 0;
                         var itemSQ = tBL_CUSTOMER.TBL_SHIPMENT.Where(x => x.CreateDate.Date >= fromdate.Date
-                                  && x.CreateDate.Date <= todate.Date && x.Item_ID == 1 && x.Completed && x.Deleted == false).Sum(x => x.ActQuantity.Value);
-                        var priceLQ = db.TBL_EXTRAFEES.Where(x => x.ExtraFeesType_ID == tType && x.Item_ID == 2).FirstOrDefault().Amount;
+                                  && x.CreateDate.Date <= todate.Date && x.Item_ID == 1 && x.Completed && x.Deleted == false).Sum(x => (decimal?)x.ActQuantity) ?? 0;
+                        var priceLQ = db.TBL_EXTRAFEES.Where(x => x.ExtraFeesType_ID == tType && x.Item_ID == 2 && x.CustomerType_ID == tBL_CUSTOMER.Type_ID).FirstOrDefault()?.Amount ?? 0;
                         var itemLQ = tBL_CUSTOMER.TBL_SHIPMENT.Where(x => x.CreateDate.Date >= fromdate.Date
-                                  && x.CreateDate.Date <= todate.Date && x.Item_ID == 2 && x.Completed && x.Deleted == false).Sum(x => x.ActQuantity.Value);
+                                  && x.CreateDate.Date <= todate.Date && x.Item_ID == 2 && x.Completed && x.Deleted == false).Sum(x => (decimal?)x.ActQuantity) ?? 0;
                         var total = (itemSQ * priceSQ) + (itemLQ * priceLQ);
                         cm.Add(new ReportModel()
                         {
@@ -1502,9 +1449,6 @@ namespace DynamicsTrade.Controllers
             string mimeType;
             string encoding;
             string fileNameExtension;
-
-
-
             string deviceInfo =
 
             "<DeviceInfo>" +
@@ -1613,9 +1557,6 @@ namespace DynamicsTrade.Controllers
             string mimeType;
             string encoding;
             string fileNameExtension;
-
-
-
             string deviceInfo =
 
             "<DeviceInfo>" +
@@ -1682,7 +1623,6 @@ namespace DynamicsTrade.Controllers
                     Customer_ID = _customer.ID,
                     //Invoice_ID = tBL_INVOICES.ID
 
-
                 });
                 foreach (TBL_EXTRAFEES tBL_EXTRAFEES in _customer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == tBL_SHIPMENT.Item_ID))
                 {
@@ -1707,34 +1647,6 @@ namespace DynamicsTrade.Controllers
                 }
             }
 
-            //TBL_SHIPMENT tBL_SHIPMENTS = db.TBL_SHIPMENT.Where(x => x.ID == id).FirstOrDefault();
-            //if (tBL_SHIPMENTS.TBL_PORTS != null)
-            //{
-            //    cm.Add(new TBL_SalesReport()
-            //    {
-            //        ID = tBL_SHIPMENTS.ID.ToString(),
-            //        Num = tBL_SHIPMENTS.ID.ToString(),
-            //        Company = tBL_SHIPMENTS.TBL_XCOMPANY.Name,
-            //        Date = tBL_SHIPMENTS.Date.ToString(),
-            //        Delivery = tBL_SHIPMENTS.TBL_DELIVERYTYPE.Name,
-            //        DeliveryPlace = tBL_SHIPMENTS.DeliveryPlace,
-            //        Quantity = tBL_SHIPMENTS.Quantity.ToString(),
-            //        Rate = tBL_SHIPMENTS.TBL_RATES.Name,
-            //        Size = tBL_SHIPMENTS.TBL_Sizes.Name,
-            //        WS = tBL_SHIPMENTS.TBL_WS.Name,
-            //        Port = tBL_SHIPMENTS.TBL_PORTS.Name,
-            //        IsSigned = !tBL_SHIPMENTS.Signed,
-            //        UserName = tBL_SHIPMENTS.TBL_Users.Name,
-            //        Note = tBL_SHIPMENTS.DeliveryPlace
-            //    });
-            //}
-            //else
-            //{
-
-            //}
-
-
-
             ReportDataSource rd = new ReportDataSource("DataSetShipment", cm);
 
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
@@ -1746,9 +1658,6 @@ namespace DynamicsTrade.Controllers
             string mimeType;
             string encoding;
             string fileNameExtension;
-
-
-
             string deviceInfo =
 
             "<DeviceInfo>" +
@@ -1811,7 +1720,7 @@ namespace DynamicsTrade.Controllers
                             Datall = _CUSTOMER.TaxID,
                             Num = _CUSTOMER.TBL_CUSTOMERTRANSACTION.Where(x => x.Date <= fromdate.Date).OrderByDescending(x => x.ID).FirstOrDefault().QAfter,
                             Number = "",
-                            Numberl = "رصيد المتعهدين حتى تاريخ" + fromdate.ToString("d")
+                            Numberl = "رصيد المتعهدين فى تاريخ" + fromdate.ToString("d")
 
                         });
                     }
@@ -1833,12 +1742,8 @@ namespace DynamicsTrade.Controllers
                     }
                 }
             }
-
-
             var test = cm.Sum(x => x.Num);
             var teest = cm.Sum(x => x.Num);
-
-
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
 
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
@@ -1850,9 +1755,6 @@ namespace DynamicsTrade.Controllers
             string mimeType;
             string encoding;
             string fileNameExtension;
-
-
-
             string deviceInfo =
 
             "<DeviceInfo>" +
@@ -1879,7 +1781,6 @@ namespace DynamicsTrade.Controllers
                 out warnings);
             return File(renderedBytes, mimeType);
         }
-
         public ActionResult CustomerGaz(int id)
         {
             List<int> customersList = TempData["customersList"] as List<int>;
@@ -1915,12 +1816,7 @@ namespace DynamicsTrade.Controllers
 
             }
 
-
-
-
-
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
-
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
             //lr.DataSources
             lr.DataSources.Add(rd);
@@ -1930,9 +1826,6 @@ namespace DynamicsTrade.Controllers
             string mimeType;
             string encoding;
             string fileNameExtension;
-
-
-
             string deviceInfo =
 
             "<DeviceInfo>" +
@@ -2307,63 +2200,91 @@ namespace DynamicsTrade.Controllers
             
             List<ReportModel> cm = new List<ReportModel>();
             List<TBL_INVOICES> tBL_INVOICESs = db.TBL_INVOICES
-                .Include(x => x.TBL_EXTRATOTAL)
-                .Include(x => x.TBL_EXTRATOTAL.Select(e => e.TBL_EXTRAFEES))
+               
                 .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromdate.Date 
                          && DbFunctions.TruncateTime(x.CreateDate) <= todate.Date 
-                         && x.Deleted == false).ToList();
+                         && x.Deleted == false&&x.Customer_ID==10001).ToList();
 
             if (customersList != null && customersList.Count > 0)
             {
-                tBL_INVOICESs = tBL_INVOICESs.Where(x => customersList.Contains(int.Parse(x.Customer_ID.ToString()))).ToList();
+                tBL_INVOICESs = tBL_INVOICESs.Where(x => customersList.Contains(10001)).ToList();
             }
 
-            decimal domQty = tBL_INVOICESs.Where(x => x.Item_ID == 1).Sum(x => (decimal?)x.Quantity) ?? 0;
-            decimal comQty = tBL_INVOICESs.Where(x => x.Item_ID == 2).Sum(x => (decimal?)x.Quantity) ?? 0;
-            
-            // Value of Gas itself without extra fees
-            decimal gasValue = tBL_INVOICESs.Sum(x => (decimal?)x.Total) ?? 0;
-            
-            decimal civilLiability = 0;
-            decimal loading = 0;
-            decimal taxes = 0;
+            decimal domNetTotal = 0;
+            decimal domQty = 0;
+            decimal comNetTotal = 0;
+            decimal comQty = 0;
 
             foreach (var inv in tBL_INVOICESs)
             {
-                foreach (var extra in inv.TBL_EXTRATOTAL)
+                decimal invNetTotal = inv.Total;
+                
+                //foreach (var extra in inv.TBL_EXTRATOTAL)
+                //{
+                //    if (extra.TBL_EXTRAFEES != null)
+                //    {
+                //        if (extra.TBL_EXTRAFEES.ExtraFees.Contains("ضرائب"))
+                //        {
+                //            invNetTotal -= extra.Total;
+                //        }
+                //        else
+                //        {
+                //            // Automatically add any other extra fees defined in TBL_EXTRAFEES
+                //            invNetTotal += extra.Total;
+                //        }
+                //    }
+                //}
+
+                if (inv.Item_ID == 1)
                 {
-                    if (extra.TBL_EXTRAFEES != null)
-                    {
-                        if (extra.TBL_EXTRAFEES.ExtraFees.Contains("مسئولية مدنية") || extra.TBL_EXTRAFEES.ExtraFees.Contains("المسئولية المدنية"))
-                        {
-                            civilLiability += extra.Total;
-                        }
-                        else if (extra.TBL_EXTRAFEES.ExtraFees.Contains("تحميل"))
-                        {
-                            loading += extra.Total;
-                        }
-                        else if (extra.TBL_EXTRAFEES.ExtraFees.Contains("ضرائب"))
-                        {
-                            taxes += extra.Total;
-                        }
-                    }
+                    domNetTotal += invNetTotal;
+                    domQty += inv.Quantity;
+                }
+                else if (inv.Item_ID == 2)
+                {
+                    comNetTotal += invNetTotal;
+                    comQty += inv.Quantity;
                 }
             }
 
-            cm.Add(new ReportModel()
+            decimal grandTotal = domNetTotal + comNetTotal;
+            string tafqeetText = DynamicsTrade.Models.Tafqeet.ConvertNumberToArabicWords(grandTotal);
+
+            // Row 1: Domestic
+            if (domQty > 0 || domNetTotal > 0)
             {
-                ID = "1",
-                Date = DateTime.Now,
-                Data = "شركة بوتاجاسكو", // Name
-                Numberl = fromdate.ToString("yyyy/MM/dd"), // From Date
-                Numberll = todate.ToString("yyyy/MM/dd"), // To Date
-                Num = domQty, // Domestic 12.5 Qty
-                Numl = comQty, // Commercial 25 Qty
-                Numll = gasValue, // Gas Value
-                Dec = civilLiability, // Civil Liability
-                Decl = loading, // Loading
-                Decll = taxes // Taxes
-            });
+                cm.Add(new ReportModel()
+                {
+                    ID = "1",
+                    Date = DateTime.Now,
+                    Data = "صافى الكمية المشحونة لشركة بوتاجاسكو ( منزلى )", // البيان
+                    Numberl = fromdate.ToString("yyyy/MM/dd"), // من تاريخ
+                    Numberll = todate.ToString("yyyy/MM/dd"), // إلى تاريخ
+                    Num = domQty, // كمية
+                    Dec = domQty > 0 ? domNetTotal / domQty : 0, // قيمة
+                    Numll = domNetTotal, // الصافي
+                    Name = tafqeetText, // التفقيط
+                    Datall = grandTotal.ToString() // إجمالي المطالبة
+                });
+            }
+
+            // Row 2: Commercial
+            if (comQty > 0 || comNetTotal > 0)
+            {
+                cm.Add(new ReportModel()
+                {
+                    ID = "2",
+                    Date = DateTime.Now,
+                    Data = "صافى الكمية المشحونة لشركة بوتاجاسكو ( تجارى )", // البيان
+                    Numberl = fromdate.ToString("yyyy/MM/dd"), // من تاريخ
+                    Numberll = todate.ToString("yyyy/MM/dd"), // إلى تاريخ
+                    Num = comQty, // كمية
+                    Dec = comQty > 0 ? comNetTotal / comQty : 0, // قيمة
+                    Numll = comNetTotal, // الصافي
+                    Name = tafqeetText, // التفقيط
+                    Datall = grandTotal.ToString() // إجمالي المطالبة
+                });
+            }
 
             ReportDataSource rd = new ReportDataSource("DataSetReport", cm);
             lr.SetBasePermissionsForSandboxAppDomain(AppDomain.CurrentDomain.PermissionSet.Copy());
@@ -2405,7 +2326,10 @@ namespace DynamicsTrade.Controllers
             
             var ws = db.TBL_WS.FirstOrDefault();
             decimal equationRate = ws != null && ws.EquationRate.HasValue ? ws.EquationRate.Value : 1m;
-            decimal totalPlanned = ws != null ? ws.Quantity : 0m;
+            
+            decimal totalPlanned = db.TBL_TRADEORDER
+                .Where(x => x.OrderType_ID==1&&x.Date.Month == month.Value && x.Date.Year == year.Value)
+                .Sum(x => (decimal?)x.FactoryShare) ?? 0m;
 
             vm.TotalPlannedTons = totalPlanned;
 
@@ -2413,26 +2337,29 @@ namespace DynamicsTrade.Controllers
             var endDate = new DateTime(year.Value, month.Value, daysInMonth);
 
             var incomingGasData = db.TBL_INCOMINGGAS
-                .Where(x => DbFunctions.TruncateTime(x.Date) >= startDate && DbFunctions.TruncateTime(x.Date) <= endDate)
-                .Select(x => new { Date = x.Date, x.Quantity })
+                .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= startDate && DbFunctions.TruncateTime(x.CreateDate) <= endDate)
+                .Select(x => new { Date = x.Date,x.CreateDate, x.Quantity })
                 .ToList();
 
             var shipmentData = db.TBL_SHIPMENT
-                .Where(x => x.Completed && x.Deleted == false && DbFunctions.TruncateTime(x.Date) >= startDate && DbFunctions.TruncateTime(x.Date) <= endDate)
+                .Where(x => x.Completed && x.Deleted == false && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) >= startDate && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) <= endDate)
                 .Select(x => new { x.Date, x.Item_ID, x.TBL_CUSTOMER.Type_ID, x.ActQuantity })
                 .ToList();
+            
 
             for (int i = 1; i <= daysInMonth; i++)
             {
-                var currentDate = new DateTime(year.Value, month.Value, i);
                 
+                var currentDate = new DateTime(year.Value, month.Value, i);
+                var kActQuantity =  db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 
+                                    && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(currentDate)).AsNoTracking().Sum(x => x.ActQuantity) ?? 0;
                 var row = new FactoryProductionRow();
                 row.DateString = currentDate.ToString("dd-MMM", new System.Globalization.CultureInfo("en-US"));
                 row.PlannedTons = Math.Round(totalPlanned / daysInMonth, 3);
                 
-                row.ImportedGasTons = incomingGasData.Where(x => x.Date.Date == currentDate).Sum(x => x.Quantity);
+                row.ImportedGasTons = incomingGasData.Where(x => x.CreateDate.Date == currentDate).Sum(x => x.Quantity);
 
-                var totalS = (decimal)(shipmentData.Where(x => x.Date.Date == currentDate && x.Item_ID == 1).Sum(x => x.ActQuantity) ?? 0);
+                var totalS = (decimal)((shipmentData.Where(x => x.Date.Date == currentDate && x.Item_ID == 1).Sum(x => x.ActQuantity) ?? 0)+kActQuantity);
                 var totalL = (decimal)(shipmentData.Where(x => x.Date.Date == currentDate && x.Item_ID == 2).Sum(x => x.ActQuantity) ?? 0);
                 
                 row.ContractorDomestic = totalS;

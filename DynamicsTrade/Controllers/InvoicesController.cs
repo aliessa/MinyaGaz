@@ -161,6 +161,13 @@ namespace DynamicsTrade.Controllers
 
                 return RedirectToAction("WaitingOrder");
             }
+            if (tBL_SHIPMENT.Date.Date < DateTime.Now.Date)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تاريخ اذن الشحن غير صحيح برجاء تعديله لتاريخ اليوم";
+
+                return RedirectToAction("WaitingOrder");
+            }
             ViewBag.Item_ID = new SelectList(db.TBL_ITEMS.Where(x=>x.ID== tBL_SHIPMENT.Item_ID), "ID", "Item");
             ViewBag.Shipment_ID = new SelectList(db.TBL_SHIPMENT.Where(x => x.ID == tBL_SHIPMENT.ID), "ID", "ID");
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID), "ID", "Customer" );

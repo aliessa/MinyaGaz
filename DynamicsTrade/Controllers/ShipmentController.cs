@@ -50,6 +50,12 @@ namespace DynamicsTrade.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+            if (db.TBL_SHIPMENT.Find(id).Date.Date < DateTime.Now.Date)
+            {
+                TempData["Error"] = Resources.Resource.AreSorry;
+                TempData["Message"] = "تاريخ إذن شحن فى اليوم السابق !؟؟";
+                return RedirectToAction("Index");
+            }
 
             using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
             {
@@ -312,17 +318,112 @@ namespace DynamicsTrade.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Edit([Bind(Include = "ID,Date,Quantity,TotalAmount,ActQuantity,CarID,Driver,Customer_ID,Item_ID,Completed,Deleted")] TBL_SHIPMENT tBL_SHIPMENT)
+        public async Task<ActionResult> Edit([Bind(Include = "ID,Date,Quantity,CarID,Driver,Customer_ID,Item_ID")] TBL_SHIPMENT tBL_SHIPMENT)
         {
             if (ModelState.IsValid)
             {
-                tBL_SHIPMENT.CreateDate = DateTime.Now.Date;
-                tBL_SHIPMENT.User_ID = User.Identity.GetUserId();
-                db.Entry(tBL_SHIPMENT).State = EntityState.Modified;
-                await db.SaveChangesAsync();
-                return RedirectToAction("Index");
+                var originalShipment = await db.TBL_SHIPMENT.AsNoTracking().FirstOrDefaultAsync(x => x.ID == tBL_SHIPMENT.ID);
+                if (originalShipment == null)
+                {
+                    return HttpNotFound();
+                }
+                if (originalShipment.Completed)
+                {
+                    ViewBag.Error = Resources.Resource.AreSorry;
+                    ViewBag.Message = "تم الحفظ";
+                    return View("ErrorData");
+                }
+
+                var oldCustomer = await db.TBL_CUSTOMER.FirstOrDefaultAsync(x => x.ID == originalShipment.Customer_ID);
+                if (originalShipment.Item_ID == 1)
+                {
+                    oldCustomer.StockS += originalShipment.Quantity;
+                }
+                else if (originalShipment.Item_ID == 2)
+                {
+                    oldCustomer.StockL += originalShipment.Quantity;
+                }
+
+                var newCustomer = (originalShipment.Customer_ID == tBL_SHIPMENT.Customer_ID) ? oldCustomer : await db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).FirstOrDefaultAsync();
+                
+                if (newCustomer.TBL_CUSTOMERTYPE == null)
+                {
+                    newCustomer = await db.TBL_CUSTOMER.Where(x => x.ID == tBL_SHIPMENT.Customer_ID).Include(x => x.TBL_CUSTOMERTYPE).Include(x => x.TBL_CUSTOMERTYPE.TBL_EXTRAFEES).FirstOrDefaultAsync();
+                }
+
+                var newPrice = db.TBL_ITEMS.FirstOrDefault(x => x.ID == tBL_SHIPMENT.Item_ID).Price;
+                if (newCustomer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Count() > 0)
+                {
+                    foreach (TBL_EXTRAFEES tBL_EXTRAFEES in newCustomer.TBL_CUSTOMERTYPE.TBL_EXTRAFEES.Where(x => x.Item_ID == tBL_SHIPMENT.Item_ID))
+                    {
+                        newPrice += tBL_EXTRAFEES.Amount;
+                    }
+                }
+
+                decimal newTotalAmount = tBL_SHIPMENT.Quantity * newPrice;
+
+                decimal existingUncompletedSum = db.TBL_SHIPMENT
+                    .Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID && x.Completed == false && x.Deleted == false && x.ID != tBL_SHIPMENT.ID)
+                    .Sum(x => (decimal?)x.TotalAmount) ?? 0;
+
+                if (newTotalAmount <= newCustomer.Balance - existingUncompletedSum || newCustomer.CreditMode)
+                {
+                    if (tBL_SHIPMENT.Item_ID == 1)
+                    {
+                        if (tBL_SHIPMENT.Quantity <= newCustomer.StockS || DateTime.Now.Day < 15)
+                        {
+                            newCustomer.StockS -= tBL_SHIPMENT.Quantity;
+                        }
+                        else
+                        {
+                            ViewBag.Error = Resources.Resource.AreSorry;
+                            ViewBag.Message = "الحصة لا تكفي";
+                            return View("ErrorData");
+                        }
+                    }
+                    else if (tBL_SHIPMENT.Item_ID == 2)
+                    {
+                        if (tBL_SHIPMENT.Quantity <= newCustomer.StockL || DateTime.Now.Day < 15)
+                        {
+                            newCustomer.StockL -= tBL_SHIPMENT.Quantity;
+                        }
+                        else
+                        {
+                            ViewBag.Error = Resources.Resource.AreSorry;
+                            ViewBag.Message = "الحصة لا تكفي";
+                            return View("ErrorData");
+                        }
+                    }
+
+                    var shipmentToUpdate = await db.TBL_SHIPMENT.FindAsync(tBL_SHIPMENT.ID);
+                    shipmentToUpdate.Date = tBL_SHIPMENT.Date;
+                    shipmentToUpdate.Quantity = tBL_SHIPMENT.Quantity;
+                    shipmentToUpdate.ActQuantity = tBL_SHIPMENT.Quantity;
+                    shipmentToUpdate.CarID = tBL_SHIPMENT.CarID;
+                    shipmentToUpdate.Driver = tBL_SHIPMENT.Driver;
+                    shipmentToUpdate.Customer_ID = tBL_SHIPMENT.Customer_ID;
+                    shipmentToUpdate.Item_ID = tBL_SHIPMENT.Item_ID;
+                    shipmentToUpdate.TotalAmount = newTotalAmount;
+                    shipmentToUpdate.User_ID = User.Identity.GetUserId();
+
+                    db.Entry(shipmentToUpdate).State = EntityState.Modified;
+                    db.Entry(newCustomer).State = EntityState.Modified;
+                    if (oldCustomer.ID != newCustomer.ID)
+                    {
+                        db.Entry(oldCustomer).State = EntityState.Modified;
+                    }
+
+                    await db.SaveChangesAsync();
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ViewBag.Error = Resources.Resource.AreSorry;
+                    ViewBag.Message = Resources.Resource.NotHaveBalance;
+                    return View("ErrorData");
+                }
             }
-            //ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_SHIPMENT.User_ID);
+            
             ViewBag.Item_ID = new SelectList(db.TBL_ITEMS, "ID", "Item", tBL_SHIPMENT.Item_ID);
             ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_SHIPMENT.Customer_ID);
             return View(tBL_SHIPMENT);

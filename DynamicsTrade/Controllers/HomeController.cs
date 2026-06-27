@@ -18,27 +18,25 @@ namespace WebApplication5.Controllers
         {
             DateTime dateTime = DateTime.Now;   
             var ss = User.Identity.GetUserId();
-            ViewBag.Paymentlist = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==dateTime.Date).OrderByDescending(t=>t.ID).ToList();
+            ViewBag.Paymentlist = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.CreateDate)==dateTime.Date && !x.Deleted).OrderByDescending(t=>t.ID).ToList();
             if((ViewBag.Paymentlist as List<TBL_PAYMENT>).Count > 1)
             {
-                ViewBag.PaymentTotal = Math.Round(db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date).OrderByDescending(t => t.ID).Sum(x => x.Amount),3).ToString();
+                ViewBag.PaymentTotal = Math.Round(db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date&&!x.Deleted).OrderByDescending(t => t.ID).Sum(x => x.Amount),3).ToString();
             }
             else
             {
                 ViewBag.PaymentTotal = 0;
             }
-            ViewBag.SalesS         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesL         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesSN         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesLN         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMotaahedS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==2&& x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMotaahedL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==2&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesButaS     = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==1&& x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesButaL     = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==1&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMarkazS   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==3&& x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMarkazL   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false &&x.TBL_CUSTOMER.Type_ID==3&& x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SaleskharegS    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesKharegL    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
+            ViewBag.SalesS         = (db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0)
+                                    + db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0;
+            ViewBag.SalesL         = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesMotaahedS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 2 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0;
+            ViewBag.SalesMotaahedL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 2 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesButaS     = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 1 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesButaL     = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 1 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesMarkazS   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 3 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesMarkazL   = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 3 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SaleskharegS    = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
             if (db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) == DbFunctions.TruncateTime(dateTime)).Count() > 0)
             {
                 ViewBag.IncamingGaz = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.Quantity);
@@ -66,28 +64,26 @@ namespace WebApplication5.Controllers
         {
             DateTime dateTime = DateTime.ParseExact(date, "dd/MM/yyyy", null);
             var ss = User.Identity.GetUserId();
-            ViewBag.Paymentlist = db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date).OrderByDescending(t => t.ID).ToList();
+            ViewBag.Paymentlist = db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date && !x.Deleted).OrderByDescending(t => t.ID).ToList();
             if ((ViewBag.Paymentlist as List<TBL_PAYMENT>).Count > 1)
             {
-                ViewBag.PaymentTotal = Math.Round(db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date).OrderByDescending(t => t.ID).Sum(x => x.Amount), 3).ToString();
+                ViewBag.PaymentTotal = Math.Round(db.TBL_PAYMENT.Where(x => DbFunctions.TruncateTime(x.CreateDate) == dateTime.Date&&!x.Deleted).OrderByDescending(t => t.ID).Sum(x => x.Amount), 3).ToString();
             }
             else
             {
                 ViewBag.PaymentTotal = 0;
             }
             ViewBag.datehome = dateTime.ToString("dd/MM/yyyy");
-            ViewBag.SalesS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesSN = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesLN = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMotaahedS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 2 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMotaahedL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 2 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesButaS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 1 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesButaL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 1 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesMarkazS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 3 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime    )).Sum(x => x.ActQuantity);
-            ViewBag.SalesMarkazL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 3 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SaleskharegS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
-            ViewBag.SalesKharegL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.ActQuantity);
+            ViewBag.SalesS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0
+                                    + db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0;
+            ViewBag.SalesL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0;
+            ViewBag.SalesMotaahedS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 2 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity)??0;
+            ViewBag.SalesMotaahedL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 2 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity) ?? 0;
+            ViewBag.SalesButaS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 1 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesButaL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 1 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesMarkazS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 3 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SalesMarkazL = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 3 && x.Item_ID == 2 && DbFunctions.TruncateTime(x.TBL_INVOICES.CreateDate) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
+            ViewBag.SaleskharegS = db.TBL_SHIPMENT.Where(x => x.Completed && x.Deleted == false && x.TBL_CUSTOMER.Type_ID == 4 && x.Item_ID == 1 && DbFunctions.TruncateTime(x.Date) == DbFunctions.TruncateTime(dateTime)).AsNoTracking().Sum(x => x.ActQuantity);
             if (db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) == DbFunctions.TruncateTime(dateTime)).Count() > 0)
             {
                 ViewBag.IncamingGaz = db.TBL_INCOMINGGAS.Where(x => DbFunctions.TruncateTime(x.CreateDate) == DbFunctions.TruncateTime(dateTime)).Sum(x => x.Quantity);

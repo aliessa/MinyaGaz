@@ -1,4 +1,4 @@
-﻿@model IEnumerable<DynamicsTrade.Models.TBL_SHIPMENT>
+@model IEnumerable<DynamicsTrade.Models.TBL_SHIPMENT>
 @using DynamicsTrade.Resources
 @{
     ViewBag.Title = "Index";
@@ -60,7 +60,7 @@
     {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.ID)
+                <a href="@Url.Action("Edit", "Shipment", new { id = item.ID })" target="_blank">@Html.DisplayFor(modelItem => item.ID)</a>
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Date)

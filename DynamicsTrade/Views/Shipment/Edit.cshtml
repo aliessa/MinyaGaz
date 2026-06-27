@@ -1,4 +1,4 @@
-﻿@model DynamicsTrade.Models.TBL_SHIPMENT
+@model DynamicsTrade.Models.TBL_SHIPMENT
 
 @{
     ViewBag.Title = "Edit";
@@ -18,28 +18,24 @@
         @Html.HiddenFor(model => model.ID)
         @Html.HiddenFor(model => model.Deleted)
         @Html.HiddenFor(model => model.Completed)
-        @Html.HiddenFor(model => model.Date)
-        @Html.HiddenFor(model => model.Quantity)
         @Html.HiddenFor(model => model.ActQuantity)
-        @Html.HiddenFor(model => model.Customer_ID)
-        @Html.HiddenFor(model => model.Item_ID)
         @Html.HiddenFor(model => model.TotalAmount)
 
-        @*<div class="form-group">
+        <div class="form-group">
             @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
             </div>
-        </div>*@
+        </div>
 
-        @*<div class="form-group">
+        <div class="form-group">
             @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
             </div>
-        </div>*@
+        </div>
 
         @*<div class="form-group">
             @Html.LabelFor(model => model.ActQuantity, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -65,7 +61,7 @@
             </div>
         </div>
 
-        @*<div class="form-group">
+        <div class="form-group">
             @Html.LabelFor(model => model.Customer_ID, "Customer_ID", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.DropDownList("Customer_ID", null, htmlAttributes: new { @class = "form-control" })
@@ -79,7 +75,7 @@
                 @Html.DropDownList("Item_ID", null, htmlAttributes: new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Item_ID, "", new { @class = "text-danger" })
             </div>
-        </div>*@
+        </div>
 
         @*<div class="form-group">
             @Html.LabelFor(model => model.Completed, htmlAttributes: new { @class = "control-label col-md-2" })

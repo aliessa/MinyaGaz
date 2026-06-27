@@ -258,6 +258,7 @@
     <Compile Include="Models\sysdiagram.cs">
       <DependentUpon>TaxData.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Tafqeet.cs" />
     <Compile Include="Models\TaxData.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
