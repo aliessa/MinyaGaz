@@ -20,9 +20,9 @@
         </Paragraphs>
         <rd:DefaultName>ID</rd:DefaultName>
         <Top>0.10153in</Top>
-        <Left>3.62028in</Left>
+        <Left>3.87861in</Left>
         <Height>0.25in</Height>
-        <Width>1.40515in</Width>
+        <Width>1.14682in</Width>
         <Style>
           <Border>
             <Style>Solid</Style>
@@ -65,15 +65,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>ActQuantity</rd:DefaultName>
         <Top>0.75222in</Top>
-        <Left>4.82167in</Left>
+        <Left>4.26466in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83131in</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>
@@ -117,15 +117,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>CarID</rd:DefaultName>
         <Top>1.53694in</Top>
-        <Left>4.82167in</Left>
+        <Left>4.26466in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83131in</Width>
         <ZIndex>2</ZIndex>
         <Style>
           <Border>
@@ -169,15 +169,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Driver</rd:DefaultName>
         <Top>1.14111in</Top>
-        <Left>4.82167in</Left>
+        <Left>4.26466in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83131in</Width>
         <ZIndex>3</ZIndex>
         <Style>
           <Border>
@@ -1951,9 +1951,9 @@
         </Paragraphs>
         <rd:DefaultName>ID</rd:DefaultName>
         <Top>6.84132in</Top>
-        <Left>3.62028in</Left>
+        <Left>3.87861in</Left>
         <Height>0.25in</Height>
-        <Width>1.36111in</Width>
+        <Width>1.10278in</Width>
         <ZIndex>15</ZIndex>
         <Style>
           <Border>
@@ -1997,15 +1997,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>ActQuantity</rd:DefaultName>
         <Top>7.53403in</Top>
-        <Left>4.7355in</Left>
+        <Left>4.25633in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83964in</Width>
         <ZIndex>16</ZIndex>
         <Style>
           <Border>
@@ -2049,15 +2049,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>CarID</rd:DefaultName>
         <Top>8.31875in</Top>
-        <Left>4.7355in</Left>
+        <Left>4.25633in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83964in</Width>
         <ZIndex>17</ZIndex>
         <Style>
           <Border>
@@ -2101,15 +2101,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Driver</rd:DefaultName>
         <Top>7.92292in</Top>
-        <Left>4.7355in</Left>
+        <Left>4.25633in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83964in</Width>
         <ZIndex>18</ZIndex>
         <Style>
           <Border>
@@ -2210,10 +2210,10 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
-        <Top>7.53403in</Top>
-        <Left>6.07925in</Left>
+        <Top>7.54236in</Top>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>20</ZIndex>
         <Style>
           <Border>
@@ -2263,10 +2263,10 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
-        <Top>7.92292in</Top>
-        <Left>6.07925in</Left>
+        <Top>7.93125in</Top>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>21</ZIndex>
         <Style>
           <Border>
@@ -2317,9 +2317,9 @@
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
         <Top>8.31875in</Top>
-        <Left>6.07925in</Left>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>22</ZIndex>
         <Style>
           <Border>
@@ -3850,15 +3850,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>customerName</rd:DefaultName>
-        <Top>0.10153in</Top>
+        <Top>0.08889in</Top>
         <Left>0.28347in</Left>
         <Height>0.25in</Height>
-        <Width>3.10134in</Width>
+        <Width>2.86896in</Width>
         <ZIndex>26</ZIndex>
         <Style>
           <Border>
@@ -3940,9 +3940,9 @@
         </Paragraphs>
         <rd:DefaultName>ID</rd:DefaultName>
         <Top>3.53403in</Top>
-        <Left>3.62028in</Left>
+        <Left>3.87861in</Left>
         <Height>0.25in</Height>
-        <Width>1.40515in</Width>
+        <Width>1.14682in</Width>
         <ZIndex>28</ZIndex>
         <Style>
           <Border>
@@ -3986,15 +3986,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>ActQuantity</rd:DefaultName>
         <Top>4.19271in</Top>
-        <Left>4.7355in</Left>
+        <Left>4.26466in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83131in</Width>
         <ZIndex>29</ZIndex>
         <Style>
           <Border>
@@ -4038,15 +4038,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>CarID</rd:DefaultName>
         <Top>4.97743in</Top>
-        <Left>4.7355in</Left>
+        <Left>4.26466in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83131in</Width>
         <ZIndex>30</ZIndex>
         <Style>
           <Border>
@@ -4090,15 +4090,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Driver</rd:DefaultName>
         <Top>4.5816in</Top>
-        <Left>4.7355in</Left>
+        <Left>4.26466in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>1.83131in</Width>
         <ZIndex>31</ZIndex>
         <Style>
           <Border>
@@ -4200,9 +4200,9 @@
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
         <Top>4.19271in</Top>
-        <Left>6.07925in</Left>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>33</ZIndex>
         <Style>
           <Border>
@@ -4253,9 +4253,9 @@
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
         <Top>4.5816in</Top>
-        <Left>6.07925in</Left>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>34</ZIndex>
         <Style>
           <Border>
@@ -4306,9 +4306,9 @@
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
         <Top>4.97743in</Top>
-        <Left>6.07925in</Left>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>35</ZIndex>
         <Style>
           <Border>
@@ -4359,9 +4359,9 @@
         </Paragraphs>
         <rd:DefaultName>Textbox9</rd:DefaultName>
         <Top>5.35243in</Top>
-        <Left>6.07925in</Left>
+        <Left>6.16542in</Left>
         <Height>0.25in</Height>
-        <Width>1in</Width>
+        <Width>0.91383in</Width>
         <ZIndex>36</ZIndex>
         <Style>
           <Border>
@@ -5767,7 +5767,7 @@
         <Top>3.89271in</Top>
         <Left>0.73139in</Left>
         <Height>1.40972in</Height>
-        <Width>3.32292in</Width>
+        <Width>3.32293in</Width>
         <ZIndex>37</ZIndex>
         <Style>
           <Border>
@@ -5839,15 +5839,15 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>customerName</rd:DefaultName>
-        <Top>3.50625in</Top>
+        <Top>3.53402in</Top>
         <Left>0.28347in</Left>
         <Height>0.25in</Height>
-        <Width>3.10134in</Width>
+        <Width>2.85507in</Width>
         <ZIndex>39</ZIndex>
         <Style>
           <Border>
@@ -5962,7 +5962,7 @@
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Center</TextAlign>
+              <TextAlign>Right</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
@@ -5970,7 +5970,7 @@
         <Top>6.84132in</Top>
         <Left>0.28347in</Left>
         <Height>0.25in</Height>
-        <Width>3.10134in</Width>
+        <Width>2.88284in</Width>
         <ZIndex>44</ZIndex>
         <Style>
           <Border>
@@ -6244,14 +6244,360 @@
           <PaddingBottom>2pt</PaddingBottom>
         </Style>
       </Textbox>
+      <Textbox Name="dest2">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!dest.Value, "DataSetShipment")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>dest</rd:DefaultName>
+        <Top>2.81666in</Top>
+        <Left>5.66674in</Left>
+        <Height>0.25in</Height>
+        <Width>1in</Width>
+        <ZIndex>52</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox100">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>الجهة</Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Right</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox72</rd:DefaultName>
+        <Top>2.82707in</Top>
+        <Left>6.68063in</Left>
+        <Height>0.23959in</Height>
+        <Width>0.45834in</Width>
+        <ZIndex>53</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox101">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>المركز</Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Right</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox72</rd:DefaultName>
+        <Top>3.08055in</Top>
+        <Left>6.68063in</Left>
+        <Height>0.23959in</Height>
+        <Width>0.45834in</Width>
+        <ZIndex>54</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="location2">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!location.Value, "DataSetShipment")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>location</rd:DefaultName>
+        <Top>3.07014in</Top>
+        <Left>5.65285in</Left>
+        <Height>0.25in</Height>
+        <Width>1in</Width>
+        <ZIndex>55</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="dest3">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!dest.Value, "DataSetShipment")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>dest</rd:DefaultName>
+        <Top>6.12326in</Top>
+        <Left>5.59139in</Left>
+        <Height>0.25in</Height>
+        <Width>1in</Width>
+        <ZIndex>56</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox102">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>الجهة</Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Right</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox72</rd:DefaultName>
+        <Top>6.13367in</Top>
+        <Left>6.60528in</Left>
+        <Height>0.23959in</Height>
+        <Width>0.45834in</Width>
+        <ZIndex>57</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox103">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>المركز</Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Right</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox72</rd:DefaultName>
+        <Top>6.38715in</Top>
+        <Left>6.60528in</Left>
+        <Height>0.23959in</Height>
+        <Width>0.45834in</Width>
+        <ZIndex>58</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="location3">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!location.Value, "DataSetShipment")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>location</rd:DefaultName>
+        <Top>6.37674in</Top>
+        <Left>5.5775in</Left>
+        <Height>0.25in</Height>
+        <Width>1in</Width>
+        <ZIndex>59</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox7">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>اسم المتعهد :</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>0.08889in</Top>
+        <Left>3.1802in</Left>
+        <Height>0.25in</Height>
+        <Width>0.69841in</Width>
+        <ZIndex>60</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox104">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>اسم المتعهد :</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>3.53403in</Top>
+        <Left>3.16631in</Left>
+        <Height>0.25in</Height>
+        <Width>0.69841in</Width>
+        <ZIndex>61</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox105">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>اسم المتعهد :</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox7</rd:DefaultName>
+        <Top>6.85938in</Top>
+        <Left>3.1802in</Left>
+        <Height>0.25in</Height>
+        <Width>0.69841in</Width>
+        <ZIndex>62</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
     </ReportItems>
     <Height>9.3875in</Height>
     <Style />
   </Body>
-  <Width>7.69667in</Width>
+  <Width>7.26914in</Width>
   <Page>
     <PageHeader>
-      <Height>0.72431in</Height>
+      <Height>1.07987in</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -6260,7 +6606,7 @@
           <Value>LraterHead01</Value>
           <Sizing>FitProportional</Sizing>
           <Left>0.28347in</Left>
-          <Height>0.72431in</Height>
+          <Height>1.07987in</Height>
           <Width>6.84161in</Width>
           <Style>
             <Border>
@@ -6268,6 +6614,134 @@
             </Border>
           </Style>
         </Image>
+        <Textbox Name="Textbox98">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>الجهة</Value>
+                  <Style>
+                    <FontSize>12pt</FontSize>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style>
+                <TextAlign>Right</TextAlign>
+              </Style>
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox72</rd:DefaultName>
+          <Top>0.35417in</Top>
+          <Left>6.40847in</Left>
+          <Height>0.23959in</Height>
+          <Width>0.45834in</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="Textbox99">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>المركز</Value>
+                  <Style>
+                    <FontSize>12pt</FontSize>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style>
+                <TextAlign>Right</TextAlign>
+              </Style>
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox72</rd:DefaultName>
+          <Top>0.60765in</Top>
+          <Left>6.40847in</Left>
+          <Height>0.23959in</Height>
+          <Width>0.45834in</Width>
+          <ZIndex>2</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="location">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=First(Fields!location.Value, "DataSetShipment")</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>location</rd:DefaultName>
+          <Top>0.59724in</Top>
+          <Left>5.38069in</Left>
+          <Height>0.25in</Height>
+          <Width>1in</Width>
+          <ZIndex>3</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="dest">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=First(Fields!dest.Value, "DataSetShipment")</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>dest</rd:DefaultName>
+          <Top>0.34376in</Top>
+          <Left>5.39458in</Left>
+          <Height>0.25in</Height>
+          <Width>1in</Width>
+          <ZIndex>4</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
       </ReportItems>
       <Style>
         <Border>
@@ -6373,10 +6847,18 @@
           <DataField>Invoice_ID</DataField>
           <rd:TypeName>System.Int64</rd:TypeName>
         </Field>
+        <Field Name="dest">
+          <DataField>dest</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="location">
+          <DataField>location</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>DynamicsTradeDataSet</rd:DataSetName>
-        <rd:SchemaPath>C:\Users\it2481\source\repos\SalesDemo\DynamicsTrade\DynamicsTradeDataSet.xsd</rd:SchemaPath>
+        <rd:SchemaPath>C:\Users\Ali Eissa\source\repos\salesdemo\DynamicsTrade\DynamicsTradeDataSet.xsd</rd:SchemaPath>
         <rd:TableName>TBL_SHIPMENT</rd:TableName>
         <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
         <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>

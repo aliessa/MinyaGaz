@@ -176,7 +176,9 @@
                     <Style />
                   </TextRun>
                 </TextRuns>
-                <Style />
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>location</rd:DefaultName>
@@ -1392,7 +1394,7 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <Top>0.88416in</Top>
-        <Left>0.28347in</Left>
+        <Left>0.40847in</Left>
         <Height>1.5in</Height>
         <Width>2.5in</Width>
         <ZIndex>3</ZIndex>
@@ -1582,11 +1584,43 @@
               <PaddingBottom>2pt</PaddingBottom>
             </Style>
           </Textbox>
+          <Textbox Name="location2">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!location.Value, "DataSetShipment")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>location</rd:DefaultName>
+            <Top>0.07958in</Top>
+            <Left>0.11848in</Left>
+            <Height>0.23959in</Height>
+            <Width>1.00147in</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
         </ReportItems>
         <KeepTogether>true</KeepTogether>
         <Top>3.79472in</Top>
         <Left>0.38897in</Left>
-        <Height>0.31917in</Height>
+        <Height>0.41319in</Height>
         <Width>6.73611in</Width>
         <ZIndex>6</ZIndex>
         <Style>
@@ -2813,7 +2847,7 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <Top>4.20791in</Top>
-        <Left>0.28347in</Left>
+        <Left>0.40847in</Left>
         <Height>1.5in</Height>
         <Width>2.5in</Width>
         <ZIndex>10</ZIndex>
@@ -2989,7 +3023,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox72</rd:DefaultName>
             <Top>0.05715in</Top>
-            <Left>1.01947in</Left>
+            <Left>1.14447in</Left>
             <Height>0.23959in</Height>
             <Width>0.45834in</Width>
             <ZIndex>3</ZIndex>
@@ -3035,11 +3069,43 @@
               <PaddingBottom>2pt</PaddingBottom>
             </Style>
           </Textbox>
+          <Textbox Name="location3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!location.Value, "DataSetShipment")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>location</rd:DefaultName>
+            <Top>0.05715in</Top>
+            <Left>0.12911in</Left>
+            <Height>0.23959in</Height>
+            <Width>1.00147in</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
         </ReportItems>
         <KeepTogether>true</KeepTogether>
         <Top>7.04386in</Top>
         <Left>0.38897in</Left>
-        <Height>0.34375in</Height>
+        <Height>0.41319in</Height>
         <Width>6.73611in</Width>
         <ZIndex>13</ZIndex>
         <Style>
@@ -4266,7 +4332,7 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <Top>7.45705in</Top>
-        <Left>0.28347in</Left>
+        <Left>0.40847in</Left>
         <Height>1.5in</Height>
         <Width>2.5in</Width>
         <ZIndex>17</ZIndex>
@@ -4653,6 +4719,70 @@
         <Height>0.23959in</Height>
         <Width>0.95145in</Width>
         <ZIndex>29</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="dest2">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!dest.Value, "DataSetShipment")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>dest</rd:DefaultName>
+        <Top>3.45098in</Top>
+        <Left>0.55747in</Left>
+        <Height>0.24861in</Height>
+        <Width>0.95145in</Width>
+        <ZIndex>30</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="dest3">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!dest.Value, "DataSetShipment")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>dest</rd:DefaultName>
+        <Top>6.7015in</Top>
+        <Left>0.58202in</Left>
+        <Height>0.24861in</Height>
+        <Width>0.95145in</Width>
+        <ZIndex>31</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>

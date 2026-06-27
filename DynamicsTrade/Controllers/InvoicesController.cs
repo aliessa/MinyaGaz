@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -21,11 +21,36 @@ namespace DynamicsTrade.Controllers
         private TaxEntities Taxdb = new TaxEntities();
 
         // GET: Invoices
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(string from, string to)
         {
             ViewBag.Error = TempData["Error"];
             ViewBag.Message = TempData["Message"];
-            var tBL_INVOICES = db.TBL_INVOICES.Where(x=>x.Deleted==false).OrderByDescending(x=>x.ID).Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
+            
+            DateTime fromDate;
+            DateTime toDate;
+            
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to))
+            {
+                fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                toDate = DateTime.Now;
+            }
+            else
+            {
+                fromDate = DateTime.Parse(from);
+                toDate = DateTime.Parse(to);
+            }
+            
+            ViewBag.from = fromDate.ToString("yyyy-MM-dd");
+            ViewBag.to = toDate.ToString("yyyy-MM-dd");
+
+            var fromDateCompare = fromDate.Date;
+            var toDateCompare = toDate.Date;
+
+            var tBL_INVOICES = db.TBL_INVOICES
+                .Where(x => x.Deleted == false && DbFunctions.TruncateTime(x.CreateDate) >= fromDateCompare && DbFunctions.TruncateTime(x.CreateDate) <= toDateCompare)
+                .OrderByDescending(x => x.ID)
+                .Include(t => t.TBL_ITEMS).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER);
+                
             return View(await tBL_INVOICES.ToListAsync());
         }
 

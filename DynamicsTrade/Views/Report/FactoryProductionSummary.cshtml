@@ -1,0 +1,137 @@
+﻿@model DynamicsTrade.Models.FactoryProductionViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>ملخص إنتاج المصنع</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            margin: 20px;
+        }
+        .header-title {
+            text-align: right;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+            text-decoration: underline;
+        }
+        .header-subtitle {
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-top: 2px solid black;
+            padding-top: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 3px solid black;
+        }
+        th, td {
+            border: 2px solid black;
+            padding: 4px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        th {
+            background: repeating-linear-gradient(
+                45deg,
+                #e0e0e0,
+                #e0e0e0 5px,
+                #ffffff 5px,
+                #ffffff 10px
+            );
+        }
+        /* Except the text inside TH should be readable, maybe white bg for text? */
+        th span {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 2px;
+        }
+        .total-row td {
+            border-top: 4px solid black;
+            border-bottom: 4px solid black;
+        }
+        .signatures {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            padding: 0 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-title">عناية السيد المهندس / رئيس مجلس الادارة</div>
+    <div class="header-subtitle">ملخص انتاج المصنع عن شهر @Model.MonthName @Model.Year م</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2"><span>التاريخ</span></th>
+                <th rowspan="2"><span>المخطط بالطن</span></th>
+                <th rowspan="2"><span>الغاز الصب الوارد<br/>بالطن</span></th>
+                <th colspan="2"><span>الانتاج المنصرف</span></th>
+                <th rowspan="2"><span>الانتاج مكافئ</span></th>
+                <th rowspan="2"><span>ملاحظات</span></th>
+            </tr>
+            <tr>
+                <th><span>منزلى</span></th>
+                <th><span>تجارى</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var row in Model.DailyData)
+            {
+                <tr>
+                    <td>@row.DateString</td>
+                    <td>@row.PlannedTons.ToString("0.000")</td>
+                    <td>@(row.ImportedGasTons > 0 ? row.ImportedGasTons.ToString("0.000") : "")</td>
+                    <td>@(row.ContractorDomestic > 0 ? row.ContractorDomestic.ToString("0") : "")</td>
+                    <td>@(row.ContractorCommercial > 0 ? row.ContractorCommercial.ToString("0") : "")</td>
+                    <td>@(row.ProductionTons > 0 ? row.ProductionTons.ToString("0.000") : "")</td>
+                    <td>@row.Notes</td>
+                </tr>
+            }
+            <tr class="total-row">
+                <td>الإجمالى</td>
+                <td>@Model.TotalPlannedTons.ToString("0")</td>
+                <td>@Model.TotalImportedGasTons.ToString("0.000")</td>
+                <td>@Model.TotalContractorDomestic.ToString("0")</td>
+                <td>@Model.TotalContractorCommercial.ToString("0")</td>
+                <td>@Model.TotalProductionTons.ToString("0.000")</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="5">نسبة الغاز الوارد حتى تاريخه</td>
+                <td colspan="2" style="text-align: left; padding-left: 20px;">@Model.ImportedGasPercentage.ToString("0.00")</td>
+            </tr>
+            <tr>
+                <td colspan="5">نسبة التشغيل</td>
+                <td colspan="2" style="text-align: left; padding-left: 20px;">@Model.OperatingPercentage.ToString("0.00")</td>
+            </tr>
+            <tr>
+                <td colspan="5">نسبة التنفيذ من المخطط للمتعهدين</td>
+                <td colspan="2" style="text-align: left; padding-left: 20px;">@Model.ExecutionPercentage.ToString("0.00")</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="signatures">
+        <div style="text-align: center;">
+            <div>رئيس الشئون التجارية</div>
+            <div style="font-size: 14px; font-weight: normal;">م/ عثمان شريف</div>
+        </div>
+        <div style="text-align: center;">
+            <div>مدير عام المصنع</div>
+            <div style="font-size: 14px; font-weight: normal;">م/ وائل محمد عبدالسلام</div>
+        </div>
+    </div>
+</body>
+</html>

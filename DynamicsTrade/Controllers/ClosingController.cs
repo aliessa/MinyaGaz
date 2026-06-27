@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -21,11 +21,36 @@ namespace DynamicsTrade.Controllers
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
 
         // GET: Closing
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(string from, string to)
         {
             ViewBag.Error = TempData["Error"];
             ViewBag.Message = TempData["Message"];
-            var tBL_CLOSING = db.TBL_CLOSING.Include(t => t.AspNetUser);
+            
+            DateTime fromDate;
+            DateTime toDate;
+            
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to))
+            {
+                fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                toDate = DateTime.Now;
+            }
+            else
+            {
+                fromDate = DateTime.Parse(from);
+                toDate = DateTime.Parse(to);
+            }
+            
+            ViewBag.from = fromDate.ToString("yyyy-MM-dd");
+            ViewBag.to = toDate.ToString("yyyy-MM-dd");
+
+            var fromDateCompare = fromDate.Date;
+            var toDateCompare = toDate.Date;
+
+            var tBL_CLOSING = db.TBL_CLOSING
+                .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromDateCompare && DbFunctions.TruncateTime(x.CreateDate) <= toDateCompare)
+                .Include(t => t.AspNetUser)
+                .OrderByDescending(x => x.ID);
+                
             return View(await tBL_CLOSING.ToListAsync());
         }
 

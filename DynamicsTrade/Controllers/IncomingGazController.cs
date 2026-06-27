@@ -86,14 +86,14 @@ namespace DynamicsTrade.Controllers
                     QAfter = tBL_WS.Quantity.ToString(),
                     WS_ID = tBL_WS.ID,
                     TransType = "إضافة",
-                    //CreateDate = DateTime.Now,
+                    CreateDate = DateTime.Now,
                     Date = tBL_INCOMINGGAS.Date,
                     User_ID = User.Identity.GetUserId(),
                 });
                 tBL_INCOMINGGAS.Price = db.TBL_WS.AsNoTracking().FirstOrDefault().CivilLiability + db.TBL_WS.AsNoTracking().FirstOrDefault().GazCost;
                 tBL_INCOMINGGAS.Total = tBL_INCOMINGGAS.Price * tBL_INCOMINGGAS.Quantity;
                 tBL_INCOMINGGAS.WS_ID = db.TBL_WS.AsNoTracking().FirstOrDefault().ID;
-                tBL_INCOMINGGAS.CreateDate = DateTime.Now;
+                //tBL_INCOMINGGAS.CreateDate = DateTime.Now;
                 tBL_INCOMINGGAS.User_ID = User.Identity.GetUserId();
                 db.TBL_INCOMINGGAS.Add(tBL_INCOMINGGAS);
                 await db.SaveChangesAsync();

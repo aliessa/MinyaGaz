@@ -20,37 +20,37 @@
               <Width>0.95436in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1in</Width>
+              <Width>0.88489in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.58333in</Width>
+              <Width>0.95572in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.04564in</Width>
+              <Width>0.91492in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.55606in</Width>
+              <Width>0.88594in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1in</Width>
+              <Width>0.80345in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.53125in</Width>
+              <Width>0.64583in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.89186in</Width>
+              <Width>0.77519in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.81647in</Width>
+              <Width>0.7248in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.65488in</Width>
+              <Width>0.88893in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>2.04166in</Width>
+              <Width>2.12482in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.53125in</Width>
+              <Width>0.55625in</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -762,7 +762,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=((Fields!Num.Value)/(Fields!Dec.Value))</Value>
+                              <Value>=((Fields!Numl.Value*2)/(Fields!Decl.Value*2))</Value>
                               <Style>
                                 <Format>0.00 %</Format>
                               </Style>
@@ -828,7 +828,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=((Fields!Numl.Value*2)/(Fields!Decl.Value*2))</Value>
+                              <Value>=((Fields!Num.Value)/(Fields!Dec.Value))</Value>
                               <Style>
                                 <Format>0.00 %</Format>
                               </Style>
@@ -1530,10 +1530,10 @@
         <FixedRowHeaders>true</FixedRowHeaders>
         <KeepTogether>true</KeepTogether>
         <DataSetName>DataSetReport</DataSetName>
-        <Top>0.33333in</Top>
-        <Left>0.28262in</Left>
+        <Top>0.19166in</Top>
+        <Left>0.02429in</Left>
         <Height>1in</Height>
-        <Width>10.60677in</Width>
+        <Width>11.1151in</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>

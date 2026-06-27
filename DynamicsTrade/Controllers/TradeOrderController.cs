@@ -24,7 +24,7 @@ namespace DynamicsTrade.Controllers
         // GET: TradeOrder
         public async Task<ActionResult> Index()
         {
-            return View(await db.TBL_TRADEORDER.OrderByDescending(x=>x.ID).ToListAsync());
+            return View(await db.TBL_TRADEORDER.Where(x=>x.CreateDate.Value.Year==DateTime.Now.Year).OrderByDescending(x=>x.ID).ToListAsync());
         }
         public async Task<ActionResult> update()
         {

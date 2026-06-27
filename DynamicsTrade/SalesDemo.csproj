@@ -231,6 +231,8 @@
     </Compile>
     <Compile Include="Models\DamageMetadata.cs" />
     <Compile Include="Models\ExtraFeesMetadata.cs" />
+    <Compile Include="Models\FactoryProductionSummaryVM.cs" />
+    <Compile Include="Models\FactoryProductionViewModel.cs" />
     <Compile Include="Models\GazStoreMetadata.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\IncomingGazMetadata.cs" />
@@ -507,8 +509,10 @@
     <Content Include="Reports\CustomersShipmentTotal.rdlc" />
     <Content Include="Reports\GazIncomeTotal.rdlc" />
     <Content Include="Reports\CustomerAccountTotal.rdlc" />
+    <EmbeddedResource Include="Reports\ButagascoReport.rdlc" />
     <EmbeddedResource Include="Reports\CustomerCash.rdlc" />
     <Content Include="Reports\PlanVsShipmentDate.rdlc" />
+    <EmbeddedResource Include="Reports\CustomersShipmentDetails.rdlc" />
     <EmbeddedResource Include="Reports\CustomersTax.rdlc" />
     <EmbeddedResource Include="Reports\CustomersPayment.rdlc" />
     <EmbeddedResource Include="Reports\Customers.rdlc" />
@@ -706,6 +710,7 @@
     <Content Include="Views\Payment\AllIndex.cshtml" />
     <Content Include="Views\IncomingGaz\AllIncoming.cshtml" />
     <Content Include="Views\Home\report.cshtml" />
+    <Content Include="Views\Report\FactoryProductionSummary.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

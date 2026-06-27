@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -27,16 +27,35 @@ namespace DynamicsTrade.Controllers
             var tBL_PAYMENT = db.TBL_PAYMENT.Where(x=> DbFunctions.TruncateTime(x.Date)==date&&x.Deleted==false).Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_CUSTOMER).OrderByDescending(x=>x.ID);
             return View(await tBL_PAYMENT.ToListAsync());
         }
-        public async Task<ActionResult> AllIndex()
+        public async Task<ActionResult> AllIndex(string from, string to)
         {
-            DateTime date = DateTime.Now.Date;
+            DateTime fromDate;
+            DateTime toDate;
+            
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to))
+            {
+                fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                toDate = DateTime.Now;
+            }
+            else
+            {
+                fromDate = DateTime.Parse(from);
+                toDate = DateTime.Parse(to);
+            }
+            
+            ViewBag.from = fromDate.ToString("yyyy-MM-dd");
+            ViewBag.to = toDate.ToString("yyyy-MM-dd");
+
+            var fromDateCompare = fromDate.Date;
+            var toDateCompare = toDate.Date;
+
             var tBL_PAYMENT = db.TBL_PAYMENT
-                .Where(x => x.Deleted == false)
+                .Where(x => x.Deleted == false && DbFunctions.TruncateTime(x.Date) >= fromDateCompare && DbFunctions.TruncateTime(x.Date) <= toDateCompare)
                 .Include(t => t.AspNetUser)
                 .Include(t => t.TBL_ACCOUNTS)
                 .Include(t => t.TBL_CUSTOMER)
                 .OrderByDescending(x => x.ID)
-                .AsNoTracking(); // Added AsNoTracking for performance improvement
+                .AsNoTracking(); 
             return View(await tBL_PAYMENT.ToListAsync());
         }
         public async Task<ActionResult> AccTrans(int id)
@@ -78,29 +97,49 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _credit = db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance;
-                var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance;
-                db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance += tBL_PAYMENT.Amount;
-                db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance += tBL_PAYMENT.Amount;
-                tBL_PAYMENT.User_ID = User.Identity.GetUserId();
-                tBL_PAYMENT.CreateDate = DateTime.Now;
-                db.TBL_PAYMENT.Add(tBL_PAYMENT);
-                await db.SaveChangesAsync();
-                db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() {Account_ID=tBL_PAYMENT.Account_ID,CreateDate=DateTime.Now,User_ID= User.Identity.GetUserId(),Quantity=tBL_PAYMENT.Amount,QBefore=_Account,QAfter=_Account+tBL_PAYMENT.Amount,Note=" عمليه دفع رقم "+ (tBL_PAYMENT.ID)+" فى حساب "+tBL_PAYMENT.TBL_ACCOUNTS.Account,Coustomer_ID=tBL_PAYMENT.Customer_ID });
-                db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
                 {
-                    ActionID = tBL_PAYMENT.ID,
-                    Quantity = tBL_PAYMENT.Amount,
-                    QBefore = _credit,
-                    QAfter = _credit + tBL_PAYMENT.Amount,
-                    Customer_ID = tBL_PAYMENT.Customer_ID,ActionType=true,
-                    CreateDate = DateTime.Now,
-                    Date = tBL_PAYMENT.Date,
-                    User_ID = User.Identity.GetUserId(),
-                    Note = " عمليه إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account+" من العميل "+tBL_PAYMENT.TBL_CUSTOMER.Customer
-                });
-                await db.SaveChangesAsync();
-                return RedirectToAction("Index");
+                    try
+                    {
+                        var customer = await db.TBL_CUSTOMER.SqlQuery("SELECT * FROM TBL_CUSTOMER WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Customer_ID).SingleOrDefaultAsync();
+                        var account = await db.TBL_ACCOUNTS.SqlQuery("SELECT * FROM TBL_ACCOUNTS WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Account_ID).SingleOrDefaultAsync();
+
+                        var _credit = customer.Balance;
+                        var _Account = account.Balance;
+                        
+                        account.Balance += tBL_PAYMENT.Amount;
+                        customer.Balance += tBL_PAYMENT.Amount;
+                        
+                        tBL_PAYMENT.User_ID = User.Identity.GetUserId();
+                        tBL_PAYMENT.CreateDate = DateTime.Now;
+                        db.TBL_PAYMENT.Add(tBL_PAYMENT);
+                        await db.SaveChangesAsync();
+
+                        db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID, CreateDate = DateTime.Now, User_ID = User.Identity.GetUserId(), Quantity = tBL_PAYMENT.Amount, QBefore = _Account, QAfter = _Account + tBL_PAYMENT.Amount, Note = " عمليه دفع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + account.Account, Coustomer_ID = tBL_PAYMENT.Customer_ID });
+                        db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                        {
+                            ActionID = tBL_PAYMENT.ID,
+                            Quantity = tBL_PAYMENT.Amount,
+                            QBefore = _credit,
+                            QAfter = _credit + tBL_PAYMENT.Amount,
+                            Customer_ID = tBL_PAYMENT.Customer_ID,
+                            ActionType = true,
+                            CreateDate = DateTime.Now,
+                            Date = tBL_PAYMENT.Date,
+                            User_ID = User.Identity.GetUserId(),
+                            Note = " عمليه إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + account.Account + " من العميل " + customer.Customer
+                        });
+                        
+                        await db.SaveChangesAsync();
+                        transaction.Commit();
+                        return RedirectToAction("Index");
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
             }
 
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_PAYMENT.User_ID);
@@ -136,69 +175,177 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                TBL_PAYMENT _PAYMENT = db.TBL_PAYMENT.Where(w => w.ID == tBL_PAYMENT.ID).AsNoTracking().FirstOrDefault();
-                var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).AsNoTracking().FirstOrDefault().Balance;
-                var _credit = db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).AsNoTracking().FirstOrDefault().Balance;
-                var _After = _Account;
-                //decimal QS =0;
-                if (_PAYMENT.Amount != tBL_PAYMENT.Amount)
+                using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
                 {
-                    var Q = tBL_PAYMENT.Amount - _PAYMENT.Amount;
-                    var Actiontype = false;
-                    if(Q > 0)
+                    try
                     {
-                        Actiontype = true;
+                        TBL_PAYMENT _PAYMENT = db.TBL_PAYMENT.Where(w => w.ID == tBL_PAYMENT.ID).AsNoTracking().FirstOrDefault();
+
+                        bool isComplexEdit = (_PAYMENT.Customer_ID != tBL_PAYMENT.Customer_ID) || (_PAYMENT.Account_ID != tBL_PAYMENT.Account_ID);
+
+                        if (isComplexEdit)
+                        {
+                            // 1. Revert Old Transaction
+                            var oldCustomer = await db.TBL_CUSTOMER.SqlQuery("SELECT * FROM TBL_CUSTOMER WITH (UPDLOCK) WHERE ID = @p0", _PAYMENT.Customer_ID).SingleOrDefaultAsync();
+                            var oldAccount = await db.TBL_ACCOUNTS.SqlQuery("SELECT * FROM TBL_ACCOUNTS WITH (UPDLOCK) WHERE ID = @p0", _PAYMENT.Account_ID).SingleOrDefaultAsync();
+
+                            var _oldAccountBalance = oldAccount.Balance;
+                            var _oldCredit = oldCustomer.Balance;
+
+                            if (_oldAccountBalance - _PAYMENT.Amount < 0 || _oldCredit - _PAYMENT.Amount < 0)
+                            {
+                                transaction.Rollback();
+                                ViewBag.Error = "لا يمكن تعديل هذا الإيداع لأن الرصيد لا يكفي لخصم المبلغ القديم.";
+                                ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_PAYMENT.User_ID);
+                                ViewBag.Account_ID = new SelectList(db.TBL_ACCOUNTS, "ID", "Account", tBL_PAYMENT.Account_ID);
+                                ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_PAYMENT.Customer_ID);
+                                return View(tBL_PAYMENT);
+                            }
+
+                            oldAccount.Balance -= _PAYMENT.Amount;
+                            oldCustomer.Balance -= _PAYMENT.Amount;
+
+                            db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { 
+                                Account_ID = _PAYMENT.Account_ID, 
+                                CreateDate = DateTime.Now, 
+                                User_ID = User.Identity.GetUserId(), 
+                                Quantity = -_PAYMENT.Amount, 
+                                QBefore = _oldAccountBalance, 
+                                QAfter = oldAccount.Balance, 
+                                Note = " سحب لإلغاء إيداع (تعديل) رقم " + tBL_PAYMENT.ID + " من حساب " + oldAccount.Account, 
+                                Coustomer_ID = _PAYMENT.Customer_ID 
+                            });
+
+                            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                            {
+                                ActionID = tBL_PAYMENT.ID,
+                                Quantity = -_PAYMENT.Amount,
+                                QBefore = _oldCredit,
+                                QAfter = oldCustomer.Balance,
+                                Customer_ID = _PAYMENT.Customer_ID,
+                                ActionType = false,
+                                CreateDate = DateTime.Now,
+                                Date = tBL_PAYMENT.Date,
+                                User_ID = User.Identity.GetUserId(),
+                                Note = " سحب لإلغاء إيداع (تعديل) رقم " + (tBL_PAYMENT.ID) + " من حساب " + oldAccount.Account + " للعميل " + oldCustomer.Customer
+                            });
+
+                            // 2. Apply New Transaction
+                            var newCustomer = tBL_PAYMENT.Customer_ID == _PAYMENT.Customer_ID ? oldCustomer : await db.TBL_CUSTOMER.SqlQuery("SELECT * FROM TBL_CUSTOMER WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Customer_ID).SingleOrDefaultAsync();
+                            var newAccount = tBL_PAYMENT.Account_ID == _PAYMENT.Account_ID ? oldAccount : await db.TBL_ACCOUNTS.SqlQuery("SELECT * FROM TBL_ACCOUNTS WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Account_ID).SingleOrDefaultAsync();
+
+                            var _newAccountBalance = newAccount.Balance;
+                            var _newCredit = newCustomer.Balance;
+
+                            newAccount.Balance += tBL_PAYMENT.Amount;
+                            newCustomer.Balance += tBL_PAYMENT.Amount;
+
+                            tBL_PAYMENT.User_ID = User.Identity.GetUserId();
+                            tBL_PAYMENT.CreateDate = DateTime.Now.Date;
+                            db.Entry(tBL_PAYMENT).State = EntityState.Modified;
+
+                            db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { 
+                                Account_ID = tBL_PAYMENT.Account_ID, 
+                                CreateDate = DateTime.Now, 
+                                User_ID = User.Identity.GetUserId(), 
+                                Quantity = tBL_PAYMENT.Amount, 
+                                QBefore = _newAccountBalance, 
+                                QAfter = newAccount.Balance, 
+                                Note = " إيداع بعد التعديل رقم " + tBL_PAYMENT.ID + " فى حساب " + newAccount.Account, 
+                                Coustomer_ID = tBL_PAYMENT.Customer_ID 
+                            });
+
+                            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                            {
+                                ActionID = tBL_PAYMENT.ID,
+                                Quantity = tBL_PAYMENT.Amount,
+                                QBefore = _newCredit,
+                                QAfter = newCustomer.Balance,
+                                Customer_ID = tBL_PAYMENT.Customer_ID,
+                                ActionType = true,
+                                CreateDate = DateTime.Now,
+                                Date = tBL_PAYMENT.Date,
+                                User_ID = User.Identity.GetUserId(),
+                                Note = " إيداع بعد التعديل رقم " + (tBL_PAYMENT.ID) + " فى حساب " + newAccount.Account + " من العميل " + newCustomer.Customer
+                            });
+
+                            await db.SaveChangesAsync();
+                        }
+                        else
+                        {
+                            if (_PAYMENT.Amount != tBL_PAYMENT.Amount)
+                            {
+                                var Q = tBL_PAYMENT.Amount - _PAYMENT.Amount;
+                                var Actiontype = Q > 0;
+                                
+                                var customer = await db.TBL_CUSTOMER.SqlQuery("SELECT * FROM TBL_CUSTOMER WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Customer_ID).SingleOrDefaultAsync();
+                                var account = await db.TBL_ACCOUNTS.SqlQuery("SELECT * FROM TBL_ACCOUNTS WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Account_ID).SingleOrDefaultAsync();
+
+                                var _AccountBalance = account.Balance;
+                                var _Credit = customer.Balance;
+
+                                if (_AccountBalance + Q < 0 || _Credit + Q < 0)
+                                {
+                                    transaction.Rollback();
+                                    ViewBag.Error = "لا يمكن تعديل هذا الإيداع لأن الرصيد لا يكفي لخصم الفارق.";
+                                    ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_PAYMENT.User_ID);
+                                    ViewBag.Account_ID = new SelectList(db.TBL_ACCOUNTS, "ID", "Account", tBL_PAYMENT.Account_ID);
+                                    ViewBag.Customer_ID = new SelectList(db.TBL_CUSTOMER, "ID", "Customer", tBL_PAYMENT.Customer_ID);
+                                    return View(tBL_PAYMENT);
+                                }
+
+                                account.Balance += Q;
+                                customer.Balance += Q;
+
+                                tBL_PAYMENT.User_ID = User.Identity.GetUserId();
+                                tBL_PAYMENT.CreateDate = DateTime.Now.Date;
+                                db.Entry(tBL_PAYMENT).State = EntityState.Modified;
+
+                                db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { 
+                                    Account_ID = tBL_PAYMENT.Account_ID, 
+                                    CreateDate = DateTime.Now, 
+                                    User_ID = User.Identity.GetUserId(), 
+                                    Quantity = Q, 
+                                    QBefore = _AccountBalance, 
+                                    QAfter = account.Balance, 
+                                    Note = " تعديل مبلغ إيداع رقم " + tBL_PAYMENT.ID + " فى حساب " + account.Account, 
+                                    Coustomer_ID = tBL_PAYMENT.Customer_ID 
+                                });
+
+                                db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                                {
+                                    ActionID = tBL_PAYMENT.ID,
+                                    Quantity = Q,
+                                    QBefore = _Credit,
+                                    QAfter = customer.Balance,
+                                    Customer_ID = tBL_PAYMENT.Customer_ID,
+                                    ActionType = Actiontype,
+                                    CreateDate = DateTime.Now,
+                                    Date = tBL_PAYMENT.Date,
+                                    User_ID = User.Identity.GetUserId(),
+                                    Note = " تعديل مبلغ إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + account.Account + " من العميل " + customer.Customer
+                                });
+
+                                await db.SaveChangesAsync();
+                            }
+                            else
+                            {
+                                db.Entry(tBL_PAYMENT).State = EntityState.Modified;
+                                await db.SaveChangesAsync();
+                                tBL_PAYMENT.User_ID = User.Identity.GetUserId();
+                                tBL_PAYMENT.CreateDate = DateTime.Now.Date;
+                            }
+                        }
+
+                        transaction.Commit();
+                        return RedirectToAction("Index");
                     }
-                    db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance += Q;
-                    db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance += Q;
-                    _After += Q;
-                    //QS = Q*-1;
-                    tBL_PAYMENT.User_ID = User.Identity.GetUserId();
-                    tBL_PAYMENT.CreateDate = DateTime.Now.Date;
-                    db.Entry(tBL_PAYMENT).State = EntityState.Modified;
-                    db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID,
-                        CreateDate = DateTime.Now, User_ID = User.Identity.GetUserId(),
-                        Quantity = Q, QBefore = _Account, QAfter = _After, Note = " عمليه تعديل دفع رقم " + tBL_PAYMENT.ID + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account, Coustomer_ID = tBL_PAYMENT.Customer_ID });
-                    db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                    catch (Exception)
                     {
-                        ActionID = tBL_PAYMENT.ID,
-                        Quantity = Q,
-                        QBefore = _credit,
-                        QAfter = _credit + Q,
-                        Customer_ID = tBL_PAYMENT.Customer_ID,
-                        ActionType = Actiontype,
-                        CreateDate = DateTime.Now,
-                        Date = tBL_PAYMENT.Date,
-                        User_ID = User.Identity.GetUserId(),
-                        Note = " عمليه تعديل إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account + " من العميل " + tBL_PAYMENT.TBL_CUSTOMER.Customer
-                    });
-                    await db.SaveChangesAsync();
-
+                        transaction.Rollback();
+                        throw;
+                    }
                 }
-                //else if (_PAYMENT.Amount < tBL_PAYMENT.Amount)
-                //{
-                //    var Q = tBL_PAYMENT.Amount - _PAYMENT.Amount;
-                //    db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance += Q;
-                //    db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance += Q;
-                //    _After += Q;
-                //    QS = Q;
-                //    tBL_PAYMENT.User_ID = User.Identity.GetUserId();
-                //    tBL_PAYMENT.CreateDate = DateTime.Now.Date;
-                //    db.Entry(tBL_PAYMENT).State = EntityState.Modified;
-                //    db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID, CreateDate = DateTime.Now, User_ID = User.Identity.GetUserId(), Quantity = QS, QBefore = _Account, QAfter = _After, Note = " عمليه تعديل دفع رقم " + tBL_PAYMENT.ID + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account, Coustomer_ID = tBL_PAYMENT.Customer_ID });
-                //    await db.SaveChangesAsync();
-                //}
-                else
-                {
-                    db.Entry(tBL_PAYMENT).State = EntityState.Modified;
-                    await db.SaveChangesAsync();
-                    tBL_PAYMENT.User_ID = User.Identity.GetUserId();
-                    tBL_PAYMENT.CreateDate = DateTime.Now.Date;
-
-                }
-
-
-                return RedirectToAction("Index");
             }
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_PAYMENT.User_ID);
             ViewBag.Account_ID = new SelectList(db.TBL_ACCOUNTS, "ID", "Account", tBL_PAYMENT.Account_ID);
@@ -234,35 +381,69 @@ namespace DynamicsTrade.Controllers
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> DeleteConfirmed(long id)
         {
-            TBL_PAYMENT tBL_PAYMENT = await db.TBL_PAYMENT.FindAsync(id);
-            var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance;
-            var _credit = db.TBL_CUSTOMER.Where(x => x.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance;
-            db.TBL_ACCOUNTS.Where(x => x.ID == tBL_PAYMENT.Account_ID).FirstOrDefault().Balance -= tBL_PAYMENT.Amount;
-            db.TBL_CUSTOMER.Where(c => c.ID == tBL_PAYMENT.Customer_ID).FirstOrDefault().Balance -= tBL_PAYMENT.Amount;
-            db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID,
-                CreateDate = DateTime.Now,
-                User_ID = User.Identity.GetUserId(),
-                Quantity = tBL_PAYMENT.Amount,
-                QBefore = _Account, QAfter = _Account - tBL_PAYMENT.Amount,
-                Note = " حذف عمليه دفع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account,
-                Coustomer_ID = tBL_PAYMENT.Customer_ID });
-            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+            using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
             {
-                ActionID = tBL_PAYMENT.ID,
-                Quantity = -tBL_PAYMENT.Amount,
-                QBefore = _credit,
-                QAfter = _credit - tBL_PAYMENT.Amount,
-                Customer_ID = tBL_PAYMENT.Customer_ID,
-                ActionType = false,
-                Date = tBL_PAYMENT.Date,
-                CreateDate = DateTime.Now,
-                User_ID = User.Identity.GetUserId(),
-                Note = " عمليه حذف إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + tBL_PAYMENT.TBL_ACCOUNTS.Account + " من العميل " + tBL_PAYMENT.TBL_CUSTOMER.Customer
-            });
-            tBL_PAYMENT.Deleted = true;
-            db.TBL_PAYMENT.AddOrUpdate(tBL_PAYMENT);
-            await db.SaveChangesAsync();
-            return RedirectToAction("Index");
+                try
+                {
+                    TBL_PAYMENT tBL_PAYMENT = await db.TBL_PAYMENT.FindAsync(id);
+                    var customer = await db.TBL_CUSTOMER.SqlQuery("SELECT * FROM TBL_CUSTOMER WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Customer_ID).SingleOrDefaultAsync();
+                    var account = await db.TBL_ACCOUNTS.SqlQuery("SELECT * FROM TBL_ACCOUNTS WITH (UPDLOCK) WHERE ID = @p0", tBL_PAYMENT.Account_ID).SingleOrDefaultAsync();
+
+                    var _Account = account.Balance;
+                    var _credit = customer.Balance;
+                    
+                    if (_Account - tBL_PAYMENT.Amount < 0)
+                    {
+                        TempData["Error"] = "عفواً";
+                        TempData["Message"] = "لا يمكن حذف الإيداع لأن رصيد الحساب سيصبح بالسالب.";
+                        transaction.Rollback();
+                        return RedirectToAction("Index");
+                    }
+                    if (_credit - tBL_PAYMENT.Amount < 0)
+                    {
+                        TempData["Error"] = "عفواً";
+                        TempData["Message"] = "لا يمكن حذف الإيداع لأن رصيد العميل سيصبح بالسالب.";
+                        transaction.Rollback();
+                        return RedirectToAction("Index");
+                    }
+
+                    account.Balance -= tBL_PAYMENT.Amount;
+                    customer.Balance -= tBL_PAYMENT.Amount;
+                    
+                    db.TBL_ACCOUNTSTRANSACTION.Add(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_PAYMENT.Account_ID,
+                        CreateDate = DateTime.Now,
+                        User_ID = User.Identity.GetUserId(),
+                        Quantity = tBL_PAYMENT.Amount,
+                        QBefore = _Account, QAfter = _Account - tBL_PAYMENT.Amount,
+                        Note = " حذف عمليه دفع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + account.Account,
+                        Coustomer_ID = tBL_PAYMENT.Customer_ID });
+                    db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                    {
+                        ActionID = tBL_PAYMENT.ID,
+                        Quantity = -tBL_PAYMENT.Amount,
+                        QBefore = _credit,
+                        QAfter = _credit - tBL_PAYMENT.Amount,
+                        Customer_ID = tBL_PAYMENT.Customer_ID,
+                        ActionType = false,
+                        Date = tBL_PAYMENT.Date,
+                        CreateDate = DateTime.Now,
+                        User_ID = User.Identity.GetUserId(),
+                        Note = " عمليه حذف إيداع رقم " + (tBL_PAYMENT.ID) + " فى حساب " + account.Account + " من العميل " + customer.Customer
+                    });
+                    
+                    tBL_PAYMENT.Deleted = true;
+                    db.TBL_PAYMENT.AddOrUpdate(tBL_PAYMENT);
+                    await db.SaveChangesAsync();
+                    
+                    transaction.Commit();
+                    return RedirectToAction("Index");
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         protected override void Dispose(bool disposing)

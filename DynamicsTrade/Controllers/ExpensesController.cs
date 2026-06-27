@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -18,9 +18,35 @@ namespace DynamicsTrade.Controllers
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
 
         // GET: Expenses
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(string from, string to)
         {
-            var tBL_EXPENSES = db.TBL_EXPENSES.Include(t => t.AspNetUser).Include(t => t.TBL_ACCOUNTS).Include(t => t.TBL_EXPENSESTYPE);
+            DateTime fromDate;
+            DateTime toDate;
+            
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to))
+            {
+                fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                toDate = DateTime.Now;
+            }
+            else
+            {
+                fromDate = DateTime.Parse(from);
+                toDate = DateTime.Parse(to);
+            }
+            
+            ViewBag.from = fromDate.ToString("yyyy-MM-dd");
+            ViewBag.to = toDate.ToString("yyyy-MM-dd");
+
+            var fromDateCompare = fromDate.Date;
+            var toDateCompare = toDate.Date;
+
+            var tBL_EXPENSES = db.TBL_EXPENSES
+                .Where(x => DbFunctions.TruncateTime(x.Date) >= fromDateCompare && DbFunctions.TruncateTime(x.Date) <= toDateCompare)
+                .Include(t => t.AspNetUser)
+                .Include(t => t.TBL_ACCOUNTS)
+                .Include(t => t.TBL_EXPENSESTYPE)
+                .OrderByDescending(x => x.ID);
+                
             return View(await tBL_EXPENSES.ToListAsync());
         }
 
@@ -57,30 +83,37 @@ namespace DynamicsTrade.Controllers
         {
             if (ModelState.IsValid)
             {
-                TBL_ACCOUNTSTRANSACTION tBL_ACCOUNTSTRANSACTION= new TBL_ACCOUNTSTRANSACTION();
-                var _Account = db.TBL_ACCOUNTS.Where(x => x.ID == tBL_EXPENSES.Account_ID).FirstOrDefault().Balance;
-                tBL_EXPENSES.TBL_EXPENSESTYPE= db.TBL_EXPENSESTYPE.Where(x => x.ID == tBL_EXPENSES.ExpensesType_ID).FirstOrDefault();
-                db.TBL_ACCOUNTS.Where(x => x.ID == tBL_EXPENSES.Account_ID).FirstOrDefault().Balance -= tBL_EXPENSES.Amount;
-                tBL_EXPENSES.User_ID = User.Identity.GetUserId();
-                tBL_EXPENSES.CreateDate = DateTime.Now.Date;
-                db.TBL_EXPENSES.Add(tBL_EXPENSES);
-                await db.SaveChangesAsync();
-                try { tBL_ACCOUNTSTRANSACTION =(new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_EXPENSES.Account_ID, CreateDate = DateTime.Now,
-                    User_ID = User.Identity.GetUserId(), Quantity = tBL_EXPENSES.Amount, QBefore = _Account, QAfter = _Account - tBL_EXPENSES.Amount,
-                    Note = " عمليه صرف رقم " + (tBL_EXPENSES.ID) + " تحت بند " + tBL_EXPENSES.TBL_EXPENSESTYPE.ExpensesType+" من حساب "+tBL_EXPENSES.TBL_ACCOUNTS.Account,  });
-                    //if (db.GetValidationErrors().Count() == 0)
-                        db.TBL_ACCOUNTSTRANSACTION.Add(tBL_ACCOUNTSTRANSACTION);
-                    await db.SaveChangesAsync(); 
-                }catch(Exception ex) 
+                using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
                 {
-                    db.TBL_ACCOUNTSTRANSACTION.Remove(tBL_ACCOUNTSTRANSACTION);
-                    db.TBL_ACCOUNTS.Where(x => x.ID == tBL_EXPENSES.Account_ID).FirstOrDefault().Balance += tBL_EXPENSES.Amount;
-                    db.TBL_EXPENSES.Remove(tBL_EXPENSES);
-                    await db.SaveChangesAsync();
-
+                    try
+                    {
+                        var account = await db.TBL_ACCOUNTS.SqlQuery("SELECT * FROM TBL_ACCOUNTS WITH (UPDLOCK) WHERE ID = @p0", tBL_EXPENSES.Account_ID).SingleOrDefaultAsync();
+                        tBL_EXPENSES.TBL_EXPENSESTYPE = await db.TBL_EXPENSESTYPE.FindAsync(tBL_EXPENSES.ExpensesType_ID);
+                        
+                        var _Account = account.Balance;
+                        account.Balance -= tBL_EXPENSES.Amount;
+                        
+                        tBL_EXPENSES.User_ID = User.Identity.GetUserId();
+                        tBL_EXPENSES.CreateDate = DateTime.Now.Date;
+                        db.TBL_EXPENSES.Add(tBL_EXPENSES);
+                        await db.SaveChangesAsync();
+                        
+                        var tBL_ACCOUNTSTRANSACTION = new TBL_ACCOUNTSTRANSACTION() { Account_ID = tBL_EXPENSES.Account_ID, CreateDate = DateTime.Now,
+                            User_ID = User.Identity.GetUserId(), Quantity = tBL_EXPENSES.Amount, QBefore = _Account, QAfter = _Account - tBL_EXPENSES.Amount,
+                            Note = " عمليه صرف رقم " + (tBL_EXPENSES.ID) + " تحت بند " + tBL_EXPENSES.TBL_EXPENSESTYPE.ExpensesType + " من حساب " + account.Account,  };
+                            
+                        db.TBL_ACCOUNTSTRANSACTION.Add(tBL_ACCOUNTSTRANSACTION);
+                        await db.SaveChangesAsync(); 
+                        
+                        transaction.Commit();
+                        return RedirectToAction("Index");
+                    }
+                    catch(Exception ex) 
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
                 }
-                
-                return RedirectToAction("Index");
             }
 
             ViewBag.User_ID = new SelectList(db.AspNetUsers, "Id", "Email", tBL_EXPENSES.User_ID);

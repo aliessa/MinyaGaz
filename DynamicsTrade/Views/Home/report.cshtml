@@ -180,7 +180,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Date</th>
-                                        <th>Time</th>
+                                        <th>Customer</th>
                                         <th>Amount</th>
                                     </tr>
                                 </thead>
@@ -190,7 +190,7 @@
                                         <tr>
                                             <td>@tBL_PAYMENT.ID</td>
                                             <td>@tBL_PAYMENT.Date.ToString("dd/MM/yyyy")</td>
-                                            <td>@tBL_PAYMENT.CreateDate.ToString("hh:mm:ss tt")</td>
+                                            <td>@tBL_PAYMENT.TBL_CUSTOMER.Customer</td>
                                             <td>@tBL_PAYMENT.Amount</td>
                                         </tr>
 
@@ -397,6 +397,18 @@
                 <i class="fa fa-envelope fa-fw"></i> @ViewBag.SalesL
                 <span class="pull-right text-muted small">
                     <em>انتاج تجارى</em>
+                </span>
+            </a>
+            <a href="#" class="list-group-item">
+                <i class="fa fa-twitter fa-fw"></i> @ViewBag.SalesSN
+                <span class="pull-right text-muted small">
+                    <em>انتاج منزلى دفترى</em>
+                </span>
+            </a>
+            <a href="#" class="list-group-item">
+                <i class="fa fa-envelope fa-fw"></i> @ViewBag.SalesLN
+                <span class="pull-right text-muted small">
+                    <em>انتاج تجارى دفترى</em>
                 </span>
             </a>
             <a href="#" class="list-group-item">

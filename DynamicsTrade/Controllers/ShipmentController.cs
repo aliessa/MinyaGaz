@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -50,109 +50,117 @@ namespace DynamicsTrade.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            
-            TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
-            
-            if (tBL_SHIPMENT == null)
-            {
-                return HttpNotFound();
-            }
-            if (db.TBL_SHIPMENT.Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID &&x.TBL_CUSTOMER.Type_ID==2 && x.Completed && !x.Deleted && !x.Invoiced).Count() > 0)
-            {
-                TempData["Error"] = Resources.Resource.AreSorry;
-                TempData["Message"] = "يوجد إذن شحن فى اصدار الفواتير  لم يكتمل !؟؟";
-                return RedirectToAction("Index");
-            }
-            if (tBL_SHIPMENT.Completed)
-            {
-                TempData["Error"] = Resources.Resource.AreSorry;
-                TempData["Message"] = "تم حفظ اذن الشحن مسبقاً";
-                return RedirectToAction("Index");
-            }
-            TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.FindAsync(tBL_SHIPMENT.Customer_ID);
-            if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value && tBL_CUSTOMER.CreditMode==false)
-            {
-                TempData["Error"] = Resources.Resource.AreSorry +"   ["+tBL_SHIPMENT.ID+"]   ";
-                TempData["Message"] = Resources.Resource.NotHaveBalance;
-                return RedirectToAction("Index");
-                //return View("Index");
-            }
-            TBL_WS tBL_WS = db.TBL_WS.AsNoTracking().FirstOrDefault();
-            if (tBL_WS.EquationRate == null)
-            {
-                TempData["Error"]   = Resources.Resource.AreSorry;
-                TempData["Message"] = Resources.Resource.NotHaveGazRate;
-                return RedirectToAction("Index");
-                //return View("ErrorData");
-            }
-            if (tBL_WS.Quantity < tBL_SHIPMENT.Quantity / tBL_WS.EquationRate)
-            {
-                TempData["Error"]   =  Resources.Resource.AreSorry;
-                TempData["Message"] = Resources.Resource.NotHaveGazInStation;
-                return RedirectToAction("Index");
-                //return View("ErrorData");
-            }
-            
-            
-            tBL_SHIPMENT.Completed = true;
-            var _Balance = tBL_CUSTOMER.Balance;
-            var _WS = tBL_WS.Quantity;
-            tBL_CUSTOMER.Balance -= tBL_SHIPMENT.TotalAmount.Value;
 
-            if (tBL_SHIPMENT.Item_ID == 1)
+            using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.ReadCommitted))
             {
-                //tBL_CUSTOMER.StockS -= tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity -= Math.Round(tBL_SHIPMENT.ActQuantity.Value / tBL_WS.EquationRate.Value, 4); 
-                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION ()
+                try
                 {
-                    Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن " ,
-                    Quantity = Math.Round(tBL_SHIPMENT.ActQuantity.Value / tBL_WS.EquationRate.Value, 4),
-                    QBefore = _WS.ToString(),
-                    QAfter = tBL_WS.Quantity.ToString(),
-                    WS_ID = tBL_WS.ID,
-                    TransType = "خصم",
-                    CreateDate = DateTime.Now,
-                    Date = tBL_SHIPMENT.Date,
-                    User_ID = User.Identity.GetUserId(),
-                });
-            }
-            else if (tBL_SHIPMENT.Item_ID == 2)
-            {
-                //tBL_CUSTOMER.StockL -= tBL_SHIPMENT.Quantity;
-                tBL_WS.Quantity -= Math.Round(((tBL_SHIPMENT.ActQuantity.Value*2) / tBL_WS.EquationRate.Value),4);
-                db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                    TBL_SHIPMENT tBL_SHIPMENT = await db.TBL_SHIPMENT.FindAsync(id);
+
+                    if (tBL_SHIPMENT == null)
+                    {
+                        return HttpNotFound();
+                    }
+                    if (db.TBL_SHIPMENT.Where(x => x.Customer_ID == tBL_SHIPMENT.Customer_ID && x.TBL_CUSTOMER.Type_ID == 2 && x.Completed && !x.Deleted && !x.Invoiced).Count() > 0)
+                    {
+                        TempData["Error"] = Resources.Resource.AreSorry;
+                        TempData["Message"] = "يوجد إذن شحن فى اصدار الفواتير  لم يكتمل !؟؟";
+                        return RedirectToAction("Index");
+                    }
+                    if (tBL_SHIPMENT.Completed)
+                    {
+                        TempData["Error"] = Resources.Resource.AreSorry;
+                        TempData["Message"] = "تم حفظ اذن الشحن مسبقاً";
+                        return RedirectToAction("Index");
+                    }
+                    
+                    TBL_CUSTOMER tBL_CUSTOMER = await db.TBL_CUSTOMER.SqlQuery("SELECT * FROM TBL_CUSTOMER WITH (UPDLOCK) WHERE ID = @p0", tBL_SHIPMENT.Customer_ID).SingleOrDefaultAsync();
+                    if (tBL_CUSTOMER.Balance < tBL_SHIPMENT.TotalAmount.Value && tBL_CUSTOMER.CreditMode == false)
+                    {
+                        TempData["Error"] = Resources.Resource.AreSorry + "   [" + tBL_SHIPMENT.ID + "]   ";
+                        TempData["Message"] = Resources.Resource.NotHaveBalance;
+                        return RedirectToAction("Index");
+                    }
+                    
+                    TBL_WS tBL_WS = await db.TBL_WS.SqlQuery("SELECT TOP 1 * FROM TBL_WS WITH (UPDLOCK)").SingleOrDefaultAsync();
+                    if (tBL_WS.EquationRate == null)
+                    {
+                        TempData["Error"] = Resources.Resource.AreSorry;
+                        TempData["Message"] = Resources.Resource.NotHaveGazRate;
+                        return RedirectToAction("Index");
+                    }
+                    if (tBL_WS.Quantity < tBL_SHIPMENT.Quantity / tBL_WS.EquationRate)
+                    {
+                        TempData["Error"] = Resources.Resource.AreSorry;
+                        TempData["Message"] = Resources.Resource.NotHaveGazInStation;
+                        return RedirectToAction("Index");
+                    }
+
+
+                    tBL_SHIPMENT.Completed = true;
+                    var _Balance = tBL_CUSTOMER.Balance;
+                    var _WS = tBL_WS.Quantity;
+                    tBL_CUSTOMER.Balance -= tBL_SHIPMENT.TotalAmount.Value;
+
+                    if (tBL_SHIPMENT.Item_ID == 1)
+                    {
+                        tBL_WS.Quantity -= Math.Round(tBL_SHIPMENT.ActQuantity.Value / tBL_WS.EquationRate.Value, 4);
+                        db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                        {
+                            Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن ",
+                            Quantity = Math.Round(tBL_SHIPMENT.ActQuantity.Value / tBL_WS.EquationRate.Value, 4),
+                            QBefore = _WS.ToString(),
+                            QAfter = tBL_WS.Quantity.ToString(),
+                            WS_ID = tBL_WS.ID,
+                            TransType = "خصم",
+                            CreateDate = DateTime.Now,
+                            Date = tBL_SHIPMENT.Date,
+                            User_ID = User.Identity.GetUserId(),
+                        });
+                    }
+                    else if (tBL_SHIPMENT.Item_ID == 2)
+                    {
+                        tBL_WS.Quantity -= Math.Round(((tBL_SHIPMENT.ActQuantity.Value * 2) / tBL_WS.EquationRate.Value), 4);
+                        db.TBL_WSTRANCACTION.Add(new TBL_WSTRANCACTION()
+                        {
+                            Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن ",
+                            Quantity = Math.Round(((tBL_SHIPMENT.ActQuantity.Value * 2) / tBL_WS.EquationRate.Value), 4),
+                            QBefore = _WS.ToString(),
+                            QAfter = tBL_WS.Quantity.ToString(),
+                            WS_ID = tBL_WS.ID,
+                            TransType = "خصم",
+                            CreateDate = DateTime.Now,
+                            Date = tBL_SHIPMENT.Date,
+                            User_ID = User.Identity.GetUserId(),
+                        });
+                    }
+                    db.TBL_WS.AddOrUpdate(tBL_WS);
+                    db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
+                    {
+                        ActionID = tBL_SHIPMENT.ID,
+                        Quantity = tBL_SHIPMENT.TotalAmount.Value,
+                        QBefore = _Balance,
+                        QAfter = tBL_CUSTOMER.Balance,
+                        Customer_ID = tBL_CUSTOMER.ID,
+                        ActionType = false,
+                        CreateDate = DateTime.Now,
+                        Date = tBL_SHIPMENT.Date,
+                        User_ID = User.Identity.GetUserId(),
+                        Note = " عمليه شحن رقم " + tBL_SHIPMENT.ID + " تخصم من حساب العميل " + tBL_CUSTOMER.Customer
+                    });
+
+
+                    await db.SaveChangesAsync();
+                    transaction.Commit();
+
+                    return RedirectToAction("Create", "Invoices", new { id = tBL_SHIPMENT.ID });
+                }
+                catch (Exception)
                 {
-                    Note = " عمليه خروج اذن شحن رقم " + tBL_SHIPMENT.ID + " تخصم من المخازن ",
-                    Quantity = Math.Round(((tBL_SHIPMENT.ActQuantity.Value * 2) / tBL_WS.EquationRate.Value), 4),
-                    QBefore = _WS.ToString(),
-                    QAfter = tBL_WS.Quantity.ToString(),
-                    WS_ID = tBL_WS.ID,
-                    TransType = "خصم",
-                    CreateDate = DateTime.Now,
-                    Date = tBL_SHIPMENT.Date,
-                    User_ID = User.Identity.GetUserId(),
-                });
+                    transaction.Rollback();
+                    throw;
+                }
             }
-            db.TBL_WS.AddOrUpdate(tBL_WS);
-            db.TBL_CUSTOMERTRANSACTION.Add(new TBL_CUSTOMERTRANSACTION()
-            {
-                ActionID = tBL_SHIPMENT.ID,
-                Quantity = tBL_SHIPMENT.TotalAmount.Value,
-                QBefore = _Balance,
-                QAfter = tBL_CUSTOMER.Balance ,
-                Customer_ID = tBL_CUSTOMER.ID,
-                ActionType = false,
-                CreateDate = DateTime.Now,
-                Date = tBL_SHIPMENT.Date,
-                User_ID = User.Identity.GetUserId(),
-                Note = " عمليه شحن رقم " + tBL_SHIPMENT.ID + " تخصم من حساب العميل " + tBL_CUSTOMER.Customer 
-            });
-            
-            
-                await db.SaveChangesAsync();
-            
-            return new RedirectResult(Url.Action("Create", "Invoices", new { id }) );
-            return RedirectToAction("Create","Invoices", new { id = tBL_SHIPMENT.ID});
         }
 
         // GET: Shipment/Create
@@ -492,8 +500,11 @@ namespace DynamicsTrade.Controllers
                     Completed = tBL_SHIPMENTS.Completed,
                     CreateDate = tBL_SHIPMENTS.CreateDate,
                     customerName = tBL_SHIPMENTS.TBL_CUSTOMER.Customer,
-                    itemName = tBL_SHIPMENTS.TBL_ITEMS.Item
-                    
+                    itemName = tBL_SHIPMENTS.TBL_ITEMS.Item,
+                    dest = tBL_SHIPMENTS.TBL_CUSTOMER.street,
+                    location = tBL_SHIPMENTS.TBL_CUSTOMER.country,
+
+
                 });
             //}
 
@@ -575,8 +586,8 @@ namespace DynamicsTrade.Controllers
                     itemName = tBL_INVOICES.TBL_ITEMS.Item,
                     Customer_ID = tBL_INVOICES.Customer_ID,
                     Invoice_ID = tBL_INVOICES.ID,
-                    location = tBL_INVOICES.TBL_CUSTOMER.governate,
-                    dest = tBL_INVOICES.TBL_CUSTOMER.regionCity
+                    location = tBL_INVOICES.TBL_CUSTOMER.country,
+                    dest = tBL_INVOICES.TBL_CUSTOMER.street
 
 
                 });
@@ -597,8 +608,8 @@ namespace DynamicsTrade.Controllers
                         CreateDate = tBL_INVOICES.CreateDate.Value,
                         customerName = tBL_INVOICES.TBL_CUSTOMER.Customer,
                         itemName = tBL_EXTRAFEES.ExtraFees,
-                        location = tBL_INVOICES.TBL_CUSTOMER.governate,
-                        dest = tBL_INVOICES.TBL_CUSTOMER.regionCity
+                        location = tBL_INVOICES.TBL_CUSTOMER.country,
+                        dest = tBL_INVOICES.TBL_CUSTOMER.street
 
 
                     });
@@ -626,7 +637,9 @@ namespace DynamicsTrade.Controllers
                         customerName = tBL_SHIPMENT.TBL_CUSTOMER.Customer,
                         itemName = tBL_SHIPMENT.TBL_ITEMS.Item,
                         Customer_ID = _customer.ID,
-                        Invoice_ID = tBL_INVOICES.ID
+                        Invoice_ID = tBL_INVOICES.ID,
+                        location = tBL_INVOICES.TBL_CUSTOMER.country,
+                        dest = tBL_INVOICES.TBL_CUSTOMER.street
 
 
                     });
@@ -647,6 +660,8 @@ namespace DynamicsTrade.Controllers
                             CreateDate = tBL_INVOICES.CreateDate.Value,
                             customerName = tBL_SHIPMENT.TBL_CUSTOMER.Customer,
                             itemName = tBL_EXTRAFEES.ExtraFees,
+                            location = tBL_INVOICES.TBL_CUSTOMER.country,
+                            dest = tBL_INVOICES.TBL_CUSTOMER.street
 
 
                         });
