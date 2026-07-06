@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
@@ -510,6 +510,7 @@
     <Content Include="Reports\CustomersShipmentTotal.rdlc" />
     <Content Include="Reports\GazIncomeTotal.rdlc" />
     <Content Include="Reports\CustomerAccountTotal.rdlc" />
+    <EmbeddedResource Include="Reports\ButagascoClaimReport.rdlc" />
     <EmbeddedResource Include="Reports\ButagascoReport.rdlc" />
     <EmbeddedResource Include="Reports\CustomerCash.rdlc" />
     <Content Include="Reports\PlanVsShipmentDate.rdlc" />
@@ -712,6 +713,7 @@
     <Content Include="Views\IncomingGaz\AllIncoming.cshtml" />
     <Content Include="Views\Home\report.cshtml" />
     <Content Include="Views\Report\FactoryProductionSummary.cshtml" />
+    <Content Include="Views\Report\InternalAudit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -738,8 +740,13 @@
     <Content Include="Reports\GazIncomeDetails.rdlc" />
     <Content Include="Reports\CustomerAccountDetails.rdlc" />
     <EmbeddedResource Include="Reports\Damage.rdlc" />
+    <EmbeddedResource Include="Reports\IncomingGasReport.rdlc" />
     <EmbeddedResource Include="Reports\Invoice.rdlc" />
+    <EmbeddedResource Include="Reports\MonthlyPackedReport.rdlc" />
+    <EmbeddedResource Include="Reports\TotalContractorsReport.rdlc" />
+    <EmbeddedResource Include="Reports\GasMovementReport.rdlc" />
     <EmbeddedResource Include="Reports\Shipment.rdlc" />
+    <EmbeddedResource Include="Reports\StationExecutionComparison.rdlc" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
@@ -789,9 +796,12 @@
   </Target>
   <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
+       Other similar extension points exist, see Microsoft.Common.targets. -->
   <Target Name="BeforeBuild">
+    <Exec Command="powershell.exe -ExecutionPolicy Bypass -File &quot;$(ProjectDir)FixReportSchema.ps1&quot;" />
   </Target>
+  <!--
   <Target Name="AfterBuild">
-  </Target> -->
+  </Target>
+  -->
 </Project>

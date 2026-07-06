@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      
+      <!-- Top Text Left -->
+      <Textbox Name="HeaderLeft">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>مصنع منيا جاز</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>12pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>لتعبئة الغازات البترولية</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>12pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.2in</Top>
+        <Left>0.2in</Left>
+        <Height>0.5in</Height>
+        <Width>2in</Width>
+      </Textbox>
+      
+      <!-- Title -->
+      <Textbox Name="Title">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>مـطـالـبـة</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>18pt</FontSize><TextDecoration>Underline</TextDecoration></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.8in</Top>
+        <Left>2in</Left>
+        <Height>0.4in</Height>
+        <Width>3.5in</Width>
+      </Textbox>
+
+      <!-- Salutation -->
+      <Textbox Name="Salutation1">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>السادة / شركة بوتاجاسكو</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>14pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Right</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.2in</Top>
+        <Left>5in</Left>
+        <Height>0.3in</Height>
+        <Width>2.5in</Width>
+      </Textbox>
+      
+      <Textbox Name="Salutation2">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>تحية طيبة .. وبعد ،،،</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>14pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.6in</Top>
+        <Left>2.5in</Left>
+        <Height>0.3in</Height>
+        <Width>2.5in</Width>
+      </Textbox>
+      
+      <!-- Main Text -->
+      <Textbox Name="MainText">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>="نرجو من سيادتكم التكرم بموافاتنا بمبلغ ( " &amp; Code.ToEastern(Parameters!Total.Value) &amp; " ) " &amp; Parameters!TafqeetString.Value &amp; vbCrLf &amp; "وذلك مقابل الشحن والتفريغ عن مسحوبات الفترة من " &amp; Code.ToEastern(Parameters!FromDate.Value) &amp; " وحتى " &amp; Code.ToEastern(Parameters!ToDate.Value) &amp; " م وبيانها كالتالى :-"</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>12pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Right</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>2.1in</Top>
+        <Left>0.2in</Left>
+        <Height>0.6in</Height>
+        <Width>7.3in</Width>
+      </Textbox>
+
+      <!-- Table -->
+      <Tablix Name="TablixSummary">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn><Width>1in</Width></TablixColumn>
+            <TablixColumn><Width>1in</Width></TablixColumn>
+            <TablixColumn><Width>1in</Width></TablixColumn>
+            <TablixColumn><Width>1in</Width></TablixColumn>
+            <TablixColumn><Width>1in</Width></TablixColumn>
+            <TablixColumn><Width>1in</Width></TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.3in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="H6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>الصافى</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>LightCyan</BackgroundColor></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>ضريبة 3%</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>LightCyan</BackgroundColor></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>الاجمالى</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>LightCyan</BackgroundColor></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>سعر الوحدة</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>LightCyan</BackgroundColor></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>تجارى</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>LightCyan</BackgroundColor></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>منزلى</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>LightCyan</BackgroundColor></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.3in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="D6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Code.ToEastern(Parameters!Net.Value)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="D5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Code.ToEastern(Parameters!Tax.Value)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="D4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Code.ToEastern(Parameters!Total.Value)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="D3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Code.ToEastern(Parameters!UnitPrice.Value)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="D2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Code.ToEastern(Parameters!CommercialQty.Value)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="D1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Code.ToEastern(Parameters!DomesticQty.Value)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember><KeepWithGroup>After</KeepWithGroup></TablixMember>
+            <TablixMember><Group Name="Details" /></TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <Top>2.9in</Top>
+        <Left>0.75in</Left>
+        <Height>0.6in</Height>
+        <Width>6in</Width>
+      </Tablix>
+
+      <!-- Footer Text -->
+      <Textbox Name="FooterText1">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>وذلك طبقا للاتفاق المبرم مع سيادتكم</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>11pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Right</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>3.8in</Top>
+        <Left>0.5in</Left>
+        <Height>0.3in</Height>
+        <Width>6.8in</Width>
+      </Textbox>
+
+      <Textbox Name="FooterText2">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>لذا نرجو من سيادتكم سرعة اصدار الشيك بمستحقاتنا باسم شركة منيا جاز</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>11pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Right</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>4.2in</Top>
+        <Left>0.5in</Left>
+        <Height>0.3in</Height>
+        <Width>6.8in</Width>
+      </Textbox>
+
+      <Textbox Name="FooterText3">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>وتفضلو بقبول فائق الاحترام والتقدير ،،</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>11pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>4.6in</Top>
+        <Left>1.5in</Left>
+        <Height>0.3in</Height>
+        <Width>4.5in</Width>
+      </Textbox>
+      
+      <!-- Signatures -->
+      <Textbox Name="SigRight">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>رئيس الشئون التجارية</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>11pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>5.3in</Top>
+        <Left>5in</Left>
+        <Height>0.3in</Height>
+        <Width>2in</Width>
+      </Textbox>
+      
+      <Textbox Name="SigLeft">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>مدير عام المصنع</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>11pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Center</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>5.3in</Top>
+        <Left>0.5in</Left>
+        <Height>0.3in</Height>
+        <Width>2in</Width>
+      </Textbox>
+
+      <!-- Issue Date -->
+      <Textbox Name="IssueDate">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>="تحريراً فى " &amp; Code.ToEastern(Parameters!IssueDate.Value)</Value>
+                <Style><FontWeight>Bold</FontWeight><FontSize>10pt</FontSize></Style>
+              </TextRun>
+            </TextRuns>
+            <Style><TextAlign>Right</TextAlign></Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>5.7in</Top>
+        <Left>5in</Left>
+        <Height>0.3in</Height>
+        <Width>2.3in</Width>
+      </Textbox>
+      
+    </ReportItems>
+    <Height>6.5in</Height>
+  </Body>
+  <Width>7.5in</Width>
+  <Page>
+    <PageHeight>11.69in</PageHeight>
+    <PageWidth>8.27in</PageWidth>
+    <LeftMargin>0.25in</LeftMargin>
+    <RightMargin>0.25in</RightMargin>
+    <TopMargin>0.25in</TopMargin>
+    <BottomMargin>0.25in</BottomMargin>
+  </Page>
+  <DataSources>
+    <DataSource Name="ReportDS">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet1">
+      <Query>
+        <DataSourceName>ReportDS</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <!-- Dummy field to bind a single row dataset if needed -->
+        <Field Name="DummyField"><DataField>DummyField</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportParameters>
+    <ReportParameter Name="FromDate"><DataType>String</DataType><Prompt>FromDate</Prompt></ReportParameter>
+    <ReportParameter Name="ToDate"><DataType>String</DataType><Prompt>ToDate</Prompt></ReportParameter>
+    <ReportParameter Name="IssueDate"><DataType>String</DataType><Prompt>IssueDate</Prompt></ReportParameter>
+    <ReportParameter Name="DomesticQty"><DataType>String</DataType><Prompt>DomesticQty</Prompt></ReportParameter>
+    <ReportParameter Name="CommercialQty"><DataType>String</DataType><Prompt>CommercialQty</Prompt></ReportParameter>
+    <ReportParameter Name="UnitPrice"><DataType>String</DataType><Prompt>UnitPrice</Prompt></ReportParameter>
+    <ReportParameter Name="Total"><DataType>String</DataType><Prompt>Total</Prompt></ReportParameter>
+    <ReportParameter Name="Tax"><DataType>String</DataType><Prompt>Tax</Prompt></ReportParameter>
+    <ReportParameter Name="Net"><DataType>String</DataType><Prompt>Net</Prompt></ReportParameter>
+    <ReportParameter Name="TafqeetString"><DataType>String</DataType><Prompt>TafqeetString</Prompt></ReportParameter>
+  </ReportParameters>
+  <Code>
+    Public Function ToEastern(ByVal num As Object) As String
+        If IsNothing(num) Then Return ""
+        Dim result As String = CStr(num)
+        Return result.Replace("0", "٠").Replace("1", "١").Replace("2", "٢").Replace("3", "٣").Replace("4", "٤").Replace("5", "٥").Replace("6", "٦").Replace("7", "٧").Replace("8", "٨").Replace("9", "٩")
+    End Function
+  </Code>
+</Report>

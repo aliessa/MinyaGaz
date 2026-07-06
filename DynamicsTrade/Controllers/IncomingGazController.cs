@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -19,10 +19,33 @@ namespace DynamicsTrade.Controllers
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
 
         // GET: IncomingGaz
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(string from, string to)
         {
-            DateTime date = DateTime.Now.Date;
-            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS.Where(x=>DbFunctions.TruncateTime(x.CreateDate)==date.Date).Include(t => t.AspNetUser).Include(t => t.TBL_WS);//.GroupBy(x=>x.Date);
+            DateTime fromDate;
+            DateTime toDate;
+            
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to))
+            {
+                fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                toDate = DateTime.Now;
+            }
+            else
+            {
+                fromDate = DateTime.Parse(from);
+                toDate = DateTime.Parse(to);
+            }
+            
+            ViewBag.from = fromDate.ToString("yyyy-MM-dd");
+            ViewBag.to = toDate.ToString("yyyy-MM-dd");
+
+            var fromDateCompare = fromDate.Date;
+            var toDateCompare = toDate.Date;
+
+            var tBL_INCOMINGGAS = db.TBL_INCOMINGGAS
+                .Where(x => DbFunctions.TruncateTime(x.CreateDate) >= fromDateCompare && DbFunctions.TruncateTime(x.CreateDate) <= toDateCompare)
+                .OrderByDescending(x => x.ID)
+                .Include(t => t.AspNetUser).Include(t => t.TBL_WS);
+
             return View(await tBL_INCOMINGGAS.ToListAsync());
         }
 

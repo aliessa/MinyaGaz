@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -21,9 +21,33 @@ namespace DynamicsTrade.Controllers
         private DynamicsTradeEntities db = new DynamicsTradeEntities();
 
         // GET: Damage
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(string from, string to)
         {
-            var tBL_DAMAGE = db.TBL_DAMAGE.Include(t => t.TBL_DAMAGETYPE).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER).Include(x=>x.TBL_SHIPMENT).Where(x=>x.Deleted==false);
+            DateTime fromDate;
+            DateTime toDate;
+            
+            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to))
+            {
+                fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                toDate = DateTime.Now;
+            }
+            else
+            {
+                fromDate = DateTime.Parse(from);
+                toDate = DateTime.Parse(to);
+            }
+            
+            ViewBag.from = fromDate.ToString("yyyy-MM-dd");
+            ViewBag.to = toDate.ToString("yyyy-MM-dd");
+
+            var fromDateCompare = fromDate.Date;
+            var toDateCompare = toDate.Date;
+
+            var tBL_DAMAGE = db.TBL_DAMAGE
+                .Where(x => x.Deleted == false && DbFunctions.TruncateTime(x.CreateDate) >= fromDateCompare && DbFunctions.TruncateTime(x.CreateDate) <= toDateCompare)
+                .OrderByDescending(x => x.ID)
+                .Include(t => t.TBL_DAMAGETYPE).Include(t => t.AspNetUser).Include(t => t.TBL_CUSTOMER).Include(x => x.TBL_SHIPMENT);
+
             return View(await tBL_DAMAGE.ToListAsync());
         }
 
