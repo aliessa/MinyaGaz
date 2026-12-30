@@ -30,6 +30,7 @@ namespace DynamicsTrade.Controllers
             return View(await tBL_SHIPMENT.ToListAsync());
         }
 
+
         // GET: Shipment/Details/5
         public async Task<ActionResult> Details(long? id)
         {
